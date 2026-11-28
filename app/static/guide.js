@@ -1,0 +1,107 @@
+"use strict";
+
+// "What to mention": a checklist for the chosen document, shown beside the
+// microphone so the speaker knows what to say and fewer boxes are left blank.
+// Each item lists the document fields it covers.
+const Guide = (() => {
+  const $ = (id) => document.getElementById(id);
+  const people = (who, ...extra) => [
+    ["name", [`${who}_name`]], ["address", [`${who}_address`]], ...extra];
+  const witnesses = ["witnesses", [["twoWitnesses", ["witness1_name", "witness2_name"]]]];
+  const signing = (place, date) => ["letter", [["placeDate", [place, date]]]];
+
+  const GUIDES = {
+    rental: {
+      groups: [
+        ["owner", people("owner")],
+        ["tenant", people("tenant", ["phone", ["tenant_contact"]])],
+        ["property", [["propertyAddress", ["property_address"]], ["homeDetails", ["property_description"]]]],
+        ["money", [["rent", ["monthly_rent"]], ["dueDay", ["rent_due_day"]], ["advance", ["advance_amount"]]]],
+        ["period", [["months", ["term_months"]], ["startEnd", ["start_date", "end_date"]], ["noticeMonths", ["notice_period_months"]], ["agreementDate", ["agreement_date"]]]],
+        witnesses,
+      ],
+      extras: ["relationAge", "commonCharges", "furniture"],
+    },
+    police: {
+      groups: [
+        ["you", people("complainant", ["phone", ["complainant_phone"]])],
+        ["station", [["stationName", ["police_station_name"]], ["townDistrict", ["police_station_place"]]]],
+        ["incident", [["whatHappened", ["incident_description"]], ["when", ["incident_date"]], ["where", ["incident_place"]]]],
+        signing("complaint_place", "complaint_date"),
+      ],
+      extras: ["otherPerson", "loss", "idNumbers", "witnessNames", "actionWanted"],
+    },
+    address: {
+      groups: [
+        ["you", [["name", ["applicant_name"]], ["phone", ["applicant_phone"]], ["accountNumber", ["reference_number"]]]],
+        ["sendTo", [["officerTitle", ["recipient_designation"]], ["officeBranch", ["recipient_office_name"]], ["town", ["recipient_office_place"]]]],
+        ["addresses", [["oldAddress", ["old_address"]], ["newAddress", ["new_address"]]]],
+        ["proof", [["proofType", ["address_proof_type"]]]],
+        signing("letter_place", "letter_date"),
+      ],
+      extras: ["changeReason", "effectiveDate"],
+    },
+    sale: {
+      groups: [
+        ["buyer", people("buyer")],
+        ["seller", people("seller")],
+        ["history", [["howGot", ["title_history"]], ["deedNumberYear", ["parent_deed_number", "parent_deed_year"]]]],
+        ["money", [["salePrice", ["sale_price"]], ["advancePaid", ["advance_amount"]], ["marketValue", ["market_value"]], ["completionMonths", ["completion_period_months"]]]],
+        ["property", [["districtOffice", ["registration_district", "sub_registrar_office"]], ["villageTaluk", ["property_district", "property_taluk", "property_village"]], ["surveyNumber", ["survey_number"]], ["landArea", ["land_area"]], ["fourSides", ["boundary_north", "boundary_south", "boundary_east", "boundary_west"]]]],
+        ["signing", [["agreementDatePlace", ["agreement_date", "execution_place"]]]],
+        witnesses,
+      ],
+      extras: ["relationAge", "doorNumber", "builtArea"],
+    },
+    petition: {
+      groups: [
+        ["you", people("petitioner")],
+        ["sendTo", [["officerTitle", ["recipient_designation"]], ["officeAddress", ["recipient_office_address"]]]],
+        ["problem", [["whatProblem", ["grievance_description"]], ["whatYouWant", ["request_details"]]]],
+        signing("petition_place", "petition_date"),
+      ],
+      extras: ["phone", "surveyNumber", "earlierPetition"],
+    },
+  };
+
+  let shown; // the document type whose checklist is on screen
+
+  function node(tag, className, ...children) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.append(...children);
+    return element;
+  }
+  // Text that follows the screen language by itself.
+  function words(tag, key, className) {
+    const element = node(tag, className);
+    I18n.setText(element, key);
+    return element;
+  }
+
+  function render() {
+    const type = Documents.chosen();
+    if (type === shown) return;
+    shown = type;
+    const guide = GUIDES[type];
+    $("guide-empty").hidden = Boolean(guide);
+    $("guide-content").hidden = !guide;
+    // The microphone shrinks a little to make room for the checklist.
+    $("dictation-card").classList.toggle("has-guide", Boolean(guide));
+    if (!guide) return;
+
+    $("guide-groups").replaceChildren(...guide.groups.map(([group, items]) =>
+      node("section", "guide-group",
+        words("h4", `group_${group}`),
+        node("ul", "", ...items.map(([item]) => words("li", `say_${item}`))))));
+    $("guide-extras").replaceChildren(
+      ...guide.extras.map((item) => words("li", `say_${item}`)));
+  }
+
+  function init() {
+    document.addEventListener("choice-changed", render);
+    document.addEventListener("language-changed", render);
+  }
+
+  return { init, GUIDES };
+})();

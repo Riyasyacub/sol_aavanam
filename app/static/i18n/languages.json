@@ -1,0 +1,9 @@
+{
+  "default": "ta",
+  "languages": [
+    { "code": "ta", "speechCode": "ta-IN", "name": "Tamil", "nativeName": "தமிழ்" },
+    { "code": "te", "speechCode": "te-IN", "name": "Telugu", "nativeName": "తెలుగు" },
+    { "code": "hi", "speechCode": "hi-IN", "name": "Hindi", "nativeName": "हिन्दी" },
+    { "code": "kn", "speechCode": "kn-IN", "name": "Kannada", "nativeName": "ಕನ್ನಡ" }
+  ]
+}

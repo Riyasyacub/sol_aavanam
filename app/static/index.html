@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sol Aavanam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load from Google when online; the system fonts are used otherwise. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Serif+Telugu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Kannada:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- English is written here. The second language fills each data-i18n element. -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12"/>
+        <path d="M10 17v6M15 12v16M20 15v10M25 10v20M30 17v6"/>
+      </svg>
+      <h1><span data-i18n="appName">Sol Aavanam</span></h1>
+    </div>
+    <div class="toolbar">
+      <div class="view-switch" role="group" aria-label="Screen language">
+        <button id="view-en" type="button" aria-pressed="true">English</button>
+        <button id="view-regional" type="button" aria-pressed="false">…</button>
+      </div>
+      <label class="language-picker">
+        <span><span data-i18n="languageLabel">Regional language</span></span>
+        <select id="language-select" disabled></select>
+      </label>
+      <button id="status-button" type="button" aria-expanded="false" aria-controls="status-panel">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="statusTitle">System status</span></button>
+    </div>
+
+    <section id="status-panel" class="status-panel" aria-label="System status" hidden>
+      <dl class="status">
+        <dt><span data-i18n="server">App server</span></dt>
+        <dd id="status-server" aria-live="polite"></dd>
+        <dt><span data-i18n="apiKey">Sarvam API key</span></dt>
+        <dd id="status-key" aria-live="polite"></dd>
+      </dl>
+      <button id="refresh-button" type="button" class="secondary">
+        <span data-i18n="checkAgain">Check again</span></button>
+    </section>
+  </header>
+
+  <ol id="stepper" class="stepper">
+    <li data-for="1"><span data-i18n="step1Title">Speak and check</span></li>
+    <li data-for="2"><span data-i18n="step3Title">Document</span></li>
+  </ol>
+
+  <main data-step="1">
+    <div id="key-notice" class="notice" role="status" hidden>
+      <strong><span data-i18n="keyNotSetTitle">Key not set</span></strong>
+      <p><span data-i18n="keyNotSetBody">Voice features are off. Add SARVAM_API_KEY to a .env file, then run docker compose up -d again.</span></p>
+    </div>
+
+    <!-- Step 1: speak, correct the words, confirm. -->
+    <section id="dictation-card" class="dictation">
+      <div class="voice-stage">
+        <h2><span data-i18n="speakHeading">Speak your details</span></h2>
+  <p class="speaking"><span data-i18n="speakingLanguage">Speaking language</span>: <strong id="speaking-language">—</strong></p>
+
+        <button id="record-button" type="button" class="record" disabled>Record</button>
+        <div id="meter-row" class="meter-row" hidden>
+          <div id="wave" class="wave" aria-hidden="true"></div>
+          <span id="timer">0:00</span>
+        </div>
+        <p id="dictation-status" class="hint" role="status" hidden></p>
+
+        <aside id="speak-guide" class="guide" aria-labelledby="guide-title">
+          <h3 id="guide-title"><span data-i18n="guideTitle">What to mention</span></h3>
+          <p id="guide-empty" class="guide-empty">
+            <span data-i18n="guideEmpty">Choose a document to see what to say.</span></p>
+          <div id="guide-content" hidden>
+            <p class="guide-tip"><span data-i18n="guideTip">Say it in your own words, in any order. Missed something? Record again.</span></p>
+            <div id="guide-groups" class="guide-groups"></div>
+            <div class="guide-more">
+              <h4><span data-i18n="guideExtras">Also helpful, if you have it</span></h4>
+              <ul id="guide-extras"></ul>
+            </div>
+          </div>
+        </aside>
+
+      <div id="queue-error" class="error-box" role="alert" hidden>
+        <p id="queue-error-text"></p>
+        <button id="retry-button" type="button">
+          <span data-i18n="retry">Retry</span></button>
+        <button id="discard-button" type="button" class="secondary">
+          <span data-i18n="discard">Discard this recording</span></button>
+      </div>
+
+      <details class="help">
+        <summary><span data-i18n="help">Help</span></summary>
+        <p><span data-i18n="step1Body">Explain the details in your own words, in any order. You can record more than once.</span></p>
+        <p><span data-i18n="changeLanguageHint">To change the speaking language, use the Language list at the top right.</span></p>
+        <p><span data-i18n="transcriptMicHint">The microphone button beside the text adds your words at the cursor. Select words first to replace them.</span></p>
+      </details>
+      </div>
+
+      <div class="text-side">
+      <fieldset id="type-picker">
+        <legend><span data-i18n="chooseDocument">Which document are you creating?</span></legend>
+        <div id="document-choices" class="choices"></div>
+      </fieldset>
+      <div id="transcript-block">
+        <label class="transcript-label" for="transcript">
+          <span data-i18n="transcriptHint">Your text. Check names, numbers and places, and fix any mistakes.</span></label>
+        <textarea id="transcript" rows="6" spellcheck="false" readonly></textarea>
+      </div>
+
+      <div id="grammar-option" class="grammar-option">
+        <label class="switch">
+          <input id="grammar-toggle" type="checkbox">
+          <span><span data-i18n="grammarSetting">Check grammar when I confirm</span></span>
+        </label>
+        <p id="grammar-disclaimer" class="disclaimer">
+          <span data-i18n="grammarDisclaimer">It can miss mistakes or change your meaning, names or legal terms. You review the changes first. Uses extra Sarvam credits.</span></p>
+      </div>
+
+      <div id="correction-review" class="review" hidden>
+        <p id="review-message" role="status"></p>
+        <p id="review-rejected" class="hint" hidden>
+          <span data-i18n="partsKept">Some parts were left as you wrote them, because the correction changed numbers or too much of the text.</span></p>
+        <div id="review-changes" class="changes"></div>
+        <p id="review-disclaimer" class="notice">
+          <span data-i18n="reviewDisclaimer">Correction can miss mistakes or change your meaning. Check every change.</span></p>
+        <div class="actions">
+          <button id="cancel-review-button" type="button" class="secondary">
+            <span data-i18n="backToEditing">Back to editing</span></button>
+          <button id="keep-original-button" type="button" class="secondary">
+            <span data-i18n="keepOriginal">Confirm my own text</span></button>
+          <button id="retry-correction-button" type="button">
+            <span data-i18n="retry">Retry</span></button>
+          <button id="use-corrected-button" type="button">
+            <span data-i18n="useCorrected">Use corrected text</span></button>
+        </div>
+      </div>
+
+      <p id="choose-type-note" class="hint choose-type-note" role="status" hidden>
+        <span data-i18n="chooseFirst">Choose a document at the top to continue.</span></p>
+
+      <div id="step-actions" class="step-actions">
+        <button id="restore-button" type="button" class="link" hidden>
+          <span data-i18n="restoreOriginal">Restore my text from before correction</span></button>
+        <button id="confirm-button" type="button" class="primary" disabled>
+          <span data-i18n="confirmGrammar">Check grammar and confirm</span></button>
+      </div>
+
+      </div>
+    </section>
+
+    <section id="document-card" class="card" aria-labelledby="document-title" hidden>
+      <button id="edit-button" type="button" class="secondary back-top">
+        ← <span data-i18n="backToText">Back to your text</span></button>
+      <h2 id="document-title"><span data-i18n="documentTitle">Your document</span></h2>
+
+      <p id="document-status" class="hint" role="status" hidden></p>
+      <div id="document-chooser">
+        <button id="create-button" type="button" class="primary" disabled>
+          <span data-i18n="createDocument">Create document</span></button>
+      </div>
+
+      <div id="document-result" hidden>
+        <div class="document-heading">
+          <h3 id="document-name"></h3>
+        </div>
+        <p id="stale-note" class="notice" hidden>
+          <span data-i18n="staleDocument">This document does not match your latest text or document type. Press “Create document” to remake it.</span></p>
+        <!-- One notice that gathers everything to check. -->
+        <div class="notice">
+          <p><span data-i18n="draftWarning">Draft only. Check every name, number and sentence before you use it.</span></p>
+          <p id="legal-warning" hidden>
+            <span data-i18n="legalWarning">Check the stamp duty and registration rules with the office before you sign.</span></p>
+          <p id="deposit-warning" hidden>
+            <span data-i18n="depositWarning">The deposit is more than three months' rent. Check whether this is allowed.</span></p>
+        </div>
+
+        <div class="print-bar">
+          <button id="print-button" type="button">
+            <span data-i18n="printButton">Print / Save as PDF</span></button>
+          <p class="hint"><span data-i18n="printHint">In the print window, choose your printer or “Save as PDF”. Turn off “Headers and footers”.</span></p>
+        </div>
+
+        <div class="document-layout">
+          <div class="details-column">
+            <h3><span data-i18n="detailsTitle">Details</span></h3>
+            <p id="missing-note" class="bad-text"><span data-i18n="blankCount">Required boxes still empty</span>: <strong id="missing-count"></strong></p>
+            <details class="help">
+              <summary><span data-i18n="help">Help</span></summary>
+              <p><span data-i18n="missingFields">Red boxes are required and still empty. Marked * means required.</span></p>
+              <p><span data-i18n="fieldMicHint">The microphone button speaks into a box. Short boxes: your words replace the text. Large boxes: they are added at the cursor. Select words first to replace only those.</span></p>
+            </details>
+            <div id="clause-options" class="clause-options" hidden>
+              <p><span data-i18n="optionalClauses">Optional terms. Turn on only what both sides agreed.</span></p>
+              <div id="clause-list"></div>
+            </div>
+            <div id="document-fields"></div>
+            <details id="optional-fields" class="help optional-fields">
+              <summary><span data-i18n="moreDetails">More details (optional)</span></summary>
+              <div id="optional-field-list"></div>
+            </details>
+          </div>
+          <div class="preview-column">
+            <h3><span data-i18n="previewTitle">Preview</span></h3>
+            <article id="preview" class="paper"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="start-over">
+      <button id="reset-button" type="button" class="link" hidden>
+        <span data-i18n="startOver">Start over</span></button>
+    </p>
+  </main>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/audio.js"></script>
+  <script src="/static/queue.js"></script>
+  <script src="/static/recorder.js"></script>
+  <script src="/static/wave.js"></script>
+  <script src="/static/textdiff.js"></script>
+  <script src="/static/settings.js"></script>
+  <script src="/static/review.js"></script>
+  <script src="/static/fielddictation.js"></script>
+  <script src="/static/dictation.js"></script>
+  <script src="/static/docrender.js"></script>
+  <script src="/static/documents.js"></script>
+  <script src="/static/guide.js"></script>
+  <script src="/static/printing.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

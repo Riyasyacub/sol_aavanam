@@ -1,0 +1,1333 @@
+[
+ {
+  "id": "rental",
+  "name": "House rental agreement",
+  "legal": true,
+  "fields": [
+   {
+    "key": "agreement_date",
+    "label": "Agreement date",
+    "type": "date",
+    "required": true,
+    "hint": "Agreement date"
+   },
+   {
+    "key": "execution_place",
+    "label": "Place of signing",
+    "type": "text",
+    "required": false,
+    "hint": "Place of signing",
+    "place": true
+   },
+   {
+    "key": "owner_name",
+    "label": "Owner name",
+    "type": "name",
+    "required": true,
+    "hint": "Owner name"
+   },
+   {
+    "key": "owner_relation_name",
+    "label": "Owner: father or spouse name",
+    "type": "name",
+    "required": false,
+    "hint": "Name of the owner's father, husband or wife"
+   },
+   {
+    "key": "owner_age",
+    "label": "Owner age",
+    "type": "number",
+    "required": false,
+    "hint": "Owner age"
+   },
+   {
+    "key": "owner_address",
+    "label": "Owner address",
+    "type": "long",
+    "required": true,
+    "hint": "Owner address",
+    "place": true
+   },
+   {
+    "key": "owner_contact",
+    "label": "Owner phone",
+    "type": "number",
+    "required": false,
+    "hint": "Owner phone"
+   },
+   {
+    "key": "tenant_name",
+    "label": "Tenant name",
+    "type": "name",
+    "required": true,
+    "hint": "Tenant name"
+   },
+   {
+    "key": "tenant_relation_name",
+    "label": "Tenant: father or spouse name",
+    "type": "name",
+    "required": false,
+    "hint": "Name of the tenant's father, husband or wife"
+   },
+   {
+    "key": "tenant_age",
+    "label": "Tenant age",
+    "type": "number",
+    "required": false,
+    "hint": "Tenant age"
+   },
+   {
+    "key": "tenant_address",
+    "label": "Tenant address",
+    "type": "long",
+    "required": true,
+    "hint": "Tenant address",
+    "place": true
+   },
+   {
+    "key": "tenant_contact",
+    "label": "Tenant phone",
+    "type": "number",
+    "required": true,
+    "hint": "Tenant phone"
+   },
+   {
+    "key": "property_address",
+    "label": "Rented property address",
+    "type": "long",
+    "required": true,
+    "hint": "Rented property address",
+    "place": true
+   },
+   {
+    "key": "property_description",
+    "label": "Property description",
+    "type": "long",
+    "required": true,
+    "hint": "Floor, rooms and what is included"
+   },
+   {
+    "key": "furniture_fittings",
+    "label": "Furniture and fittings",
+    "type": "long",
+    "required": false,
+    "hint": "Furniture and fittings"
+   },
+   {
+    "key": "monthly_rent",
+    "label": "Monthly rent",
+    "type": "amount",
+    "required": true,
+    "hint": "Monthly rent"
+   },
+   {
+    "key": "rent_due_day",
+    "label": "Rent due day of the month",
+    "type": "number",
+    "required": true,
+    "hint": "Rent due day of the month"
+   },
+   {
+    "key": "advance_amount",
+    "label": "Advance or deposit",
+    "type": "amount",
+    "required": true,
+    "hint": "Advance or deposit"
+   },
+   {
+    "key": "common_charges",
+    "label": "Monthly common electricity and water charge",
+    "type": "amount",
+    "required": false,
+    "hint": "Monthly common electricity and water charge"
+   },
+   {
+    "key": "term_months",
+    "label": "Period in months",
+    "type": "number",
+    "required": true,
+    "hint": "Period in months"
+   },
+   {
+    "key": "start_date",
+    "label": "Start date",
+    "type": "date",
+    "required": true,
+    "hint": "Start date"
+   },
+   {
+    "key": "end_date",
+    "label": "End date",
+    "type": "date",
+    "required": true,
+    "hint": "End date"
+   },
+   {
+    "key": "notice_period_months",
+    "label": "Notice period in months",
+    "type": "number",
+    "required": true,
+    "hint": "Notice period in months"
+   },
+   {
+    "key": "unpaid_months_limit",
+    "label": "Unpaid months after which the owner may ask the tenant to leave",
+    "type": "number",
+    "required": false,
+    "hint": "Unpaid months after which the owner may ask the tenant to leave"
+   },
+   {
+    "key": "witness1_name",
+    "label": "Witness 1 name",
+    "type": "name",
+    "required": true,
+    "hint": "Witness 1 name"
+   },
+   {
+    "key": "witness1_address",
+    "label": "Witness 1 address",
+    "type": "long",
+    "required": false,
+    "hint": "Witness 1 address",
+    "place": true
+   },
+   {
+    "key": "witness2_name",
+    "label": "Witness 2 name",
+    "type": "name",
+    "required": true,
+    "hint": "Witness 2 name"
+   },
+   {
+    "key": "witness2_address",
+    "label": "Witness 2 address",
+    "type": "long",
+    "required": false,
+    "hint": "Witness 2 address",
+    "place": true
+   }
+  ],
+  "blocks": [
+   {
+    "type": "title",
+    "text": "rental.title"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "agreement_date"
+    ]
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "owner_name",
+     "owner_relation_name",
+     "owner_age",
+     "owner_address",
+     "owner_contact"
+    ],
+    "heading": "rental.party1"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "tenant_name",
+     "tenant_relation_name",
+     "tenant_age",
+     "tenant_address",
+     "tenant_contact"
+    ],
+    "heading": "rental.party2"
+   },
+   {
+    "type": "p",
+    "text": "rental.recital"
+   },
+   {
+    "type": "p",
+    "text": "rental.lead"
+   },
+   {
+    "type": "clauses",
+    "items": [
+     {
+      "text": "rental.rent"
+     },
+     {
+      "text": "rental.advance"
+     },
+     {
+      "text": "rental.condition"
+     },
+     {
+      "text": "rental.electricity"
+     },
+     {
+      "text": "rental.common",
+      "when": "common_charges"
+     },
+     {
+      "text": "rental.term"
+     },
+     {
+      "text": "rental.notice"
+     },
+     {
+      "text": "rental.renewal"
+     },
+     {
+      "text": "rental.use"
+     },
+     {
+      "text": "rental.sublet"
+     },
+     {
+      "text": "rental.unpaid",
+      "when": "unpaid_months_limit"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "text": "rental.closing"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "property_address",
+     "property_description",
+     "furniture_fittings"
+    ],
+    "heading": "rental.schedule"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "execution_place"
+    ]
+   },
+   {
+    "type": "signatures",
+    "parties": [
+     [
+      "rental.party1",
+      "owner_name"
+     ],
+     [
+      "rental.party2",
+      "tenant_name"
+     ]
+    ]
+   },
+   {
+    "type": "witnesses",
+    "people": [
+     [
+      "witness1_name",
+      "witness1_address"
+     ],
+     [
+      "witness2_name",
+      "witness2_address"
+     ]
+    ]
+   }
+  ],
+  "roles": "The OWNER is the person whose house it is, who gives it on rent (says 'my house', 'I am renting it out'). The TENANT takes it on rent and pays the rent. The speaker may be either one, and may name either one first."
+ },
+ {
+  "id": "police",
+  "name": "Police complaint",
+  "legal": false,
+  "fields": [
+   {
+    "key": "complainant_name",
+    "label": "Complainant name",
+    "type": "name",
+    "required": true,
+    "hint": "Complainant name"
+   },
+   {
+    "key": "complainant_relation_name",
+    "label": "Complainant: father or spouse name",
+    "type": "name",
+    "required": false,
+    "hint": "Name of the complainant's father, husband or wife"
+   },
+   {
+    "key": "complainant_age",
+    "label": "Complainant age",
+    "type": "number",
+    "required": false,
+    "hint": "Complainant age"
+   },
+   {
+    "key": "complainant_address",
+    "label": "Complainant address",
+    "type": "long",
+    "required": true,
+    "hint": "Complainant address",
+    "place": true
+   },
+   {
+    "key": "complainant_phone",
+    "label": "Complainant phone",
+    "type": "number",
+    "required": true,
+    "hint": "Complainant phone"
+   },
+   {
+    "key": "police_station_name",
+    "label": "Police station",
+    "type": "name",
+    "required": true,
+    "hint": "Police station"
+   },
+   {
+    "key": "police_station_place",
+    "label": "Police station town or district",
+    "type": "name",
+    "required": true,
+    "hint": "Police station town or district",
+    "place": true
+   },
+   {
+    "key": "subject",
+    "label": "Subject",
+    "type": "text",
+    "required": true,
+    "hint": "A short subject line for this complaint"
+   },
+   {
+    "key": "incident_description",
+    "label": "What happened",
+    "type": "long",
+    "required": true,
+    "hint": "The events as the speaker told them, in clear sentences"
+   },
+   {
+    "key": "incident_date",
+    "label": "Date of incident",
+    "type": "date",
+    "required": true,
+    "hint": "Date of incident"
+   },
+   {
+    "key": "incident_time",
+    "label": "Time of incident",
+    "type": "text",
+    "required": false,
+    "hint": "Time of incident"
+   },
+   {
+    "key": "incident_place",
+    "label": "Place of incident",
+    "type": "long",
+    "required": true,
+    "hint": "Place of incident",
+    "place": true
+   },
+   {
+    "key": "accused_details",
+    "label": "Details of the other person",
+    "type": "long",
+    "required": false,
+    "hint": "Details of the other person"
+   },
+   {
+    "key": "loss_details",
+    "label": "Loss or damage",
+    "type": "long",
+    "required": false,
+    "hint": "Loss or damage"
+   },
+   {
+    "key": "item_identifiers",
+    "label": "Identifying numbers (IMEI, vehicle, account)",
+    "type": "long",
+    "required": false,
+    "hint": "Identifying numbers (IMEI, vehicle, account)"
+   },
+   {
+    "key": "witness_details",
+    "label": "Witnesses",
+    "type": "long",
+    "required": false,
+    "hint": "Witnesses"
+   },
+   {
+    "key": "prior_action",
+    "label": "Steps already taken",
+    "type": "long",
+    "required": false,
+    "hint": "Steps already taken"
+   },
+   {
+    "key": "relief_requested",
+    "label": "Action requested",
+    "type": "long",
+    "required": false,
+    "hint": "What the speaker asks the police to do, only if stated"
+   },
+   {
+    "key": "complaint_place",
+    "label": "Place of writing",
+    "type": "text",
+    "required": true,
+    "hint": "Place of writing",
+    "place": true
+   },
+   {
+    "key": "complaint_date",
+    "label": "Letter date",
+    "type": "date",
+    "required": true,
+    "hint": "Letter date"
+   },
+   {
+    "key": "enclosures",
+    "label": "Enclosures",
+    "type": "long",
+    "required": false,
+    "hint": "Enclosures"
+   }
+  ],
+  "blocks": [
+   {
+    "type": "title",
+    "text": "police.title"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "complainant_name",
+     "complainant_relation_name",
+     "complainant_age",
+     "complainant_address",
+     "complainant_phone"
+    ],
+    "heading": "common.from"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "police_station_name",
+     "police_station_place"
+    ],
+    "heading": "common.to",
+    "first": "police.officer"
+   },
+   {
+    "type": "subject",
+    "key": "subject"
+   },
+   {
+    "type": "p",
+    "text": "common.sir"
+   },
+   {
+    "type": "body",
+    "key": "incident_description"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "incident_date",
+     "incident_time",
+     "incident_place",
+     "accused_details",
+     "loss_details",
+     "item_identifiers",
+     "witness_details",
+     "prior_action"
+    ]
+   },
+   {
+    "type": "body",
+    "key": "relief_requested"
+   },
+   {
+    "type": "p",
+    "text": "police.request"
+   },
+   {
+    "type": "p",
+    "text": "common.thanks"
+   },
+   {
+    "type": "closing",
+    "text": "common.yours",
+    "name": "complainant_name"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "complaint_place",
+     "complaint_date"
+    ]
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "enclosures"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "address",
+  "name": "Address change request",
+  "legal": false,
+  "fields": [
+   {
+    "key": "applicant_name",
+    "label": "Applicant name",
+    "type": "name",
+    "required": true,
+    "hint": "Applicant name"
+   },
+   {
+    "key": "applicant_phone",
+    "label": "Applicant phone",
+    "type": "number",
+    "required": true,
+    "hint": "Applicant phone"
+   },
+   {
+    "key": "reference_number",
+    "label": "Account or reference number",
+    "type": "number",
+    "required": true,
+    "hint": "Account or reference number"
+   },
+   {
+    "key": "recipient_designation",
+    "label": "Addressed to (designation)",
+    "type": "text",
+    "required": true,
+    "hint": "Designation of the officer, such as bank manager"
+   },
+   {
+    "key": "recipient_office_name",
+    "label": "Bank or office and branch",
+    "type": "name",
+    "required": true,
+    "hint": "Bank or office and branch"
+   },
+   {
+    "key": "recipient_office_place",
+    "label": "Office town",
+    "type": "name",
+    "required": true,
+    "hint": "Office town",
+    "place": true
+   },
+   {
+    "key": "old_address",
+    "label": "Old address",
+    "type": "long",
+    "required": true,
+    "hint": "Old address",
+    "place": true
+   },
+   {
+    "key": "new_address",
+    "label": "New address with PIN code",
+    "type": "long",
+    "required": true,
+    "hint": "New address with PIN code",
+    "place": true
+   },
+   {
+    "key": "effective_date",
+    "label": "Effective from",
+    "type": "date",
+    "required": false,
+    "hint": "Effective from"
+   },
+   {
+    "key": "change_reason",
+    "label": "Reason for change",
+    "type": "long",
+    "required": false,
+    "hint": "Reason for change"
+   },
+   {
+    "key": "address_proof_type",
+    "label": "Address proof enclosed",
+    "type": "text",
+    "required": true,
+    "hint": "Address proof enclosed"
+   },
+   {
+    "key": "letter_place",
+    "label": "Place of writing",
+    "type": "text",
+    "required": true,
+    "hint": "Place of writing",
+    "place": true
+   },
+   {
+    "key": "letter_date",
+    "label": "Letter date",
+    "type": "date",
+    "required": true,
+    "hint": "Letter date"
+   },
+   {
+    "key": "enclosures",
+    "label": "Other enclosures",
+    "type": "long",
+    "required": false,
+    "hint": "Other enclosures"
+   }
+  ],
+  "blocks": [
+   {
+    "type": "title",
+    "text": "address.title"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "applicant_name",
+     "reference_number",
+     "applicant_phone"
+    ],
+    "heading": "common.from"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "recipient_designation",
+     "recipient_office_name",
+     "recipient_office_place"
+    ],
+    "heading": "common.to"
+   },
+   {
+    "type": "subject",
+    "text": "address.subject"
+   },
+   {
+    "type": "p",
+    "text": "common.sir"
+   },
+   {
+    "type": "p",
+    "text": "address.body"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "old_address",
+     "new_address",
+     "effective_date",
+     "change_reason",
+     "address_proof_type"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "address.request"
+   },
+   {
+    "type": "p",
+    "text": "common.thanks"
+   },
+   {
+    "type": "closing",
+    "text": "common.yours",
+    "name": "applicant_name"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "letter_place",
+     "letter_date"
+    ]
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "enclosures"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sale",
+  "name": "Property sale agreement",
+  "legal": true,
+  "fields": [
+   {
+    "key": "agreement_date",
+    "label": "Agreement date",
+    "type": "date",
+    "required": true,
+    "hint": "Agreement date"
+   },
+   {
+    "key": "execution_place",
+    "label": "Place of signing",
+    "type": "text",
+    "required": true,
+    "hint": "Place of signing",
+    "place": true
+   },
+   {
+    "key": "buyer_name",
+    "label": "Buyer name",
+    "type": "name",
+    "required": true,
+    "hint": "Buyer name"
+   },
+   {
+    "key": "buyer_relation_name",
+    "label": "Buyer: father or spouse name",
+    "type": "name",
+    "required": false,
+    "hint": "Name of the buyer's father, husband or wife"
+   },
+   {
+    "key": "buyer_age",
+    "label": "Buyer age",
+    "type": "number",
+    "required": false,
+    "hint": "Buyer age"
+   },
+   {
+    "key": "buyer_address",
+    "label": "Buyer address",
+    "type": "long",
+    "required": true,
+    "hint": "Buyer address",
+    "place": true
+   },
+   {
+    "key": "seller_name",
+    "label": "Seller name",
+    "type": "name",
+    "required": true,
+    "hint": "Seller name"
+   },
+   {
+    "key": "seller_relation_name",
+    "label": "Seller: father or spouse name",
+    "type": "name",
+    "required": false,
+    "hint": "Name of the seller's father, husband or wife"
+   },
+   {
+    "key": "seller_age",
+    "label": "Seller age",
+    "type": "number",
+    "required": false,
+    "hint": "Seller age"
+   },
+   {
+    "key": "seller_address",
+    "label": "Seller address",
+    "type": "long",
+    "required": true,
+    "hint": "Seller address",
+    "place": true
+   },
+   {
+    "key": "title_history",
+    "label": "How the seller got the property",
+    "type": "long",
+    "required": true,
+    "hint": "How the seller got the property"
+   },
+   {
+    "key": "parent_deed_number",
+    "label": "Earlier deed number",
+    "type": "number",
+    "required": true,
+    "hint": "Earlier deed number"
+   },
+   {
+    "key": "parent_deed_year",
+    "label": "Earlier deed year",
+    "type": "number",
+    "required": true,
+    "hint": "Earlier deed year"
+   },
+   {
+    "key": "sale_price",
+    "label": "Sale price",
+    "type": "amount",
+    "required": true,
+    "hint": "Sale price"
+   },
+   {
+    "key": "advance_amount",
+    "label": "Advance paid",
+    "type": "amount",
+    "required": true,
+    "hint": "Advance paid"
+   },
+   {
+    "key": "balance_amount",
+    "label": "Balance amount",
+    "type": "amount",
+    "required": true,
+    "hint": "Balance amount",
+    "computed": [
+     "sale_price",
+     "advance_amount"
+    ]
+   },
+   {
+    "key": "completion_period_months",
+    "label": "Months to complete the sale",
+    "type": "number",
+    "required": true,
+    "hint": "Months to complete the sale"
+   },
+   {
+    "key": "registration_district",
+    "label": "Registration district",
+    "type": "name",
+    "required": true,
+    "hint": "Registration district",
+    "place": true
+   },
+   {
+    "key": "sub_registrar_office",
+    "label": "Sub-Registrar office",
+    "type": "name",
+    "required": true,
+    "hint": "Sub-Registrar office"
+   },
+   {
+    "key": "property_district",
+    "label": "District",
+    "type": "name",
+    "required": true,
+    "hint": "District",
+    "place": true
+   },
+   {
+    "key": "property_taluk",
+    "label": "Taluk",
+    "type": "name",
+    "required": true,
+    "hint": "Taluk",
+    "place": true
+   },
+   {
+    "key": "property_village",
+    "label": "Village or town",
+    "type": "name",
+    "required": true,
+    "hint": "Village or town",
+    "place": true
+   },
+   {
+    "key": "street_door_number",
+    "label": "Street and door number",
+    "type": "text",
+    "required": false,
+    "hint": "Street and door number"
+   },
+   {
+    "key": "survey_number",
+    "label": "Survey number",
+    "type": "number",
+    "required": true,
+    "hint": "Survey number"
+   },
+   {
+    "key": "land_area",
+    "label": "Land area with unit",
+    "type": "text",
+    "required": true,
+    "hint": "Land area with unit"
+   },
+   {
+    "key": "built_up_area",
+    "label": "Built-up area with unit",
+    "type": "text",
+    "required": false,
+    "hint": "Built-up area with unit"
+   },
+   {
+    "key": "boundary_north",
+    "label": "North boundary",
+    "type": "long",
+    "required": true,
+    "hint": "North boundary"
+   },
+   {
+    "key": "boundary_south",
+    "label": "South boundary",
+    "type": "long",
+    "required": true,
+    "hint": "South boundary"
+   },
+   {
+    "key": "boundary_east",
+    "label": "East boundary",
+    "type": "long",
+    "required": true,
+    "hint": "East boundary"
+   },
+   {
+    "key": "boundary_west",
+    "label": "West boundary",
+    "type": "long",
+    "required": true,
+    "hint": "West boundary"
+   },
+   {
+    "key": "market_value",
+    "label": "Market value",
+    "type": "amount",
+    "required": true,
+    "hint": "Market value"
+   },
+   {
+    "key": "witness1_name",
+    "label": "Witness 1 name",
+    "type": "name",
+    "required": true,
+    "hint": "Witness 1 name"
+   },
+   {
+    "key": "witness1_address",
+    "label": "Witness 1 address",
+    "type": "long",
+    "required": false,
+    "hint": "Witness 1 address",
+    "place": true
+   },
+   {
+    "key": "witness2_name",
+    "label": "Witness 2 name",
+    "type": "name",
+    "required": true,
+    "hint": "Witness 2 name"
+   },
+   {
+    "key": "witness2_address",
+    "label": "Witness 2 address",
+    "type": "long",
+    "required": false,
+    "hint": "Witness 2 address",
+    "place": true
+   }
+  ],
+  "blocks": [
+   {
+    "type": "title",
+    "text": "sale.title"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "agreement_date",
+     "execution_place"
+    ]
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "buyer_name",
+     "buyer_relation_name",
+     "buyer_age",
+     "buyer_address"
+    ],
+    "heading": "sale.party1"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "seller_name",
+     "seller_relation_name",
+     "seller_age",
+     "seller_address"
+    ],
+    "heading": "sale.party2"
+   },
+   {
+    "type": "p",
+    "text": "sale.lead"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "title_history",
+     "parent_deed_number",
+     "parent_deed_year"
+    ]
+   },
+   {
+    "type": "clauses",
+    "items": [
+     {
+      "text": "sale.price"
+     },
+     {
+      "text": "sale.advance"
+     },
+     {
+      "text": "sale.balance"
+     },
+     {
+      "text": "sale.register"
+     },
+     {
+      "text": "sale.clear"
+     },
+     {
+      "text": "sale.forfeit",
+      "optIn": "forfeit"
+     },
+     {
+      "text": "sale.double",
+      "optIn": "double"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "text": "sale.closing"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "registration_district",
+     "sub_registrar_office",
+     "property_district",
+     "property_taluk",
+     "property_village",
+     "street_door_number",
+     "survey_number",
+     "land_area",
+     "built_up_area",
+     "boundary_north",
+     "boundary_south",
+     "boundary_east",
+     "boundary_west",
+     "market_value"
+    ],
+    "heading": "sale.schedule"
+   },
+   {
+    "type": "signatures",
+    "parties": [
+     [
+      "sale.party1",
+      "buyer_name"
+     ],
+     [
+      "sale.party2",
+      "seller_name"
+     ]
+    ]
+   },
+   {
+    "type": "witnesses",
+    "people": [
+     [
+      "witness1_name",
+      "witness1_address"
+     ],
+     [
+      "witness2_name",
+      "witness2_address"
+     ]
+    ]
+   }
+  ],
+  "optionalClauses": {
+   "forfeit": "Buyer loses the advance if they do not complete the sale in time",
+   "double": "Seller repays double the advance if they do not complete the sale in time"
+  },
+  "roles": "The SELLER owns the property now and sells it (says 'my land', 'I am selling'). The BUYER pays the price and the advance. The speaker may be either one, and may name either one first."
+ },
+ {
+  "id": "petition",
+  "name": "Petition to Collector or Tahsildar",
+  "legal": false,
+  "fields": [
+   {
+    "key": "petitioner_name",
+    "label": "Petitioner name",
+    "type": "name",
+    "required": true,
+    "hint": "Petitioner name"
+   },
+   {
+    "key": "petitioner_relation_name",
+    "label": "Petitioner: father or spouse name",
+    "type": "name",
+    "required": false,
+    "hint": "Petitioner: father or spouse name"
+   },
+   {
+    "key": "petitioner_address",
+    "label": "Petitioner address with PIN code",
+    "type": "long",
+    "required": true,
+    "hint": "Petitioner address with PIN code",
+    "place": true
+   },
+   {
+    "key": "petitioner_phone",
+    "label": "Petitioner phone",
+    "type": "number",
+    "required": false,
+    "hint": "Petitioner phone"
+   },
+   {
+    "key": "recipient_designation",
+    "label": "Officer",
+    "type": "text",
+    "required": true,
+    "hint": "Designation of the officer, such as District Collector or Tahsildar"
+   },
+   {
+    "key": "recipient_office_address",
+    "label": "Office address",
+    "type": "long",
+    "required": true,
+    "hint": "Office address",
+    "place": true
+   },
+   {
+    "key": "subject",
+    "label": "Subject",
+    "type": "text",
+    "required": true,
+    "hint": "A short subject line for this petition"
+   },
+   {
+    "key": "grievance_description",
+    "label": "The problem",
+    "type": "long",
+    "required": true,
+    "hint": "The facts as the speaker told them, in clear sentences"
+   },
+   {
+    "key": "property_survey_number",
+    "label": "Survey number",
+    "type": "number",
+    "required": false,
+    "hint": "Survey number"
+   },
+   {
+    "key": "previous_petition_reference",
+    "label": "Earlier petition number",
+    "type": "number",
+    "required": false,
+    "hint": "Earlier petition number"
+   },
+   {
+    "key": "request_details",
+    "label": "What you ask for",
+    "type": "long",
+    "required": true,
+    "hint": "What you ask for"
+   },
+   {
+    "key": "petition_place",
+    "label": "Place of writing",
+    "type": "text",
+    "required": true,
+    "hint": "Place of writing",
+    "place": true
+   },
+   {
+    "key": "petition_date",
+    "label": "Letter date",
+    "type": "date",
+    "required": true,
+    "hint": "Letter date"
+   },
+   {
+    "key": "enclosures",
+    "label": "Enclosures",
+    "type": "long",
+    "required": false,
+    "hint": "Enclosures"
+   }
+  ],
+  "blocks": [
+   {
+    "type": "title",
+    "text": "petition.title"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "petitioner_name",
+     "petitioner_relation_name",
+     "petitioner_address",
+     "petitioner_phone"
+    ],
+    "heading": "common.from"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "recipient_designation",
+     "recipient_office_address"
+    ],
+    "heading": "common.to"
+   },
+   {
+    "type": "subject",
+    "key": "subject"
+   },
+   {
+    "type": "p",
+    "text": "common.sir"
+   },
+   {
+    "type": "body",
+    "key": "grievance_description"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "property_survey_number",
+     "previous_petition_reference"
+    ]
+   },
+   {
+    "type": "body",
+    "key": "request_details"
+   },
+   {
+    "type": "p",
+    "text": "petition.request"
+   },
+   {
+    "type": "p",
+    "text": "common.thanks"
+   },
+   {
+    "type": "closing",
+    "text": "common.yours",
+    "name": "petitioner_name"
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "petition_place",
+     "petition_date"
+    ]
+   },
+   {
+    "type": "fields",
+    "keys": [
+     "enclosures"
+    ]
+   }
+  ]
+ }
+]
