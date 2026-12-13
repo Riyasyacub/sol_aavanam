@@ -1,28 +1,9 @@
 "use strict";
 
-// User settings, kept in the browser. Grammar correction is off by default.
-// When turned on, its changes are only used after the user reviews and accepts them.
+// The system status panel at the top right.
 const Settings = (() => {
-  const STORAGE_KEY = "grammarCorrection";
   const $ = (id) => document.getElementById(id);
-  let grammarOn = read();
 
-  function read() {
-    try { return localStorage.getItem(STORAGE_KEY) === "on"; } catch { return false; }
-  }
-
-  function setGrammar(on) {
-    grammarOn = on;
-    try { localStorage.setItem(STORAGE_KEY, on ? "on" : "off"); } catch { /* blocked */ }
-    render();
-    document.dispatchEvent(new Event("settings-changed"));
-  }
-
-  function render() {
-    $("grammar-toggle").checked = grammarOn;
-  }
-
-  // The system status panel at the top right.
   function showPanel(open) {
     $("status-panel").hidden = !open;
     $("status-button").setAttribute("aria-expanded", String(open));
@@ -39,10 +20,7 @@ const Settings = (() => {
       const inside = event.target.closest?.("#status-panel, #status-button");
       if (!inside) showPanel(false);
     });
-    $("grammar-toggle").addEventListener("change",
-      (event) => setGrammar(event.target.checked));
-    render();
   }
 
-  return { init, grammarCorrection: () => grammarOn };
+  return { init };
 })();

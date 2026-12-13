@@ -33,7 +33,7 @@ How the app responds to each risk:
 | People don't know the format | Five built-in formats, and a **What to mention** checklist shown while speaking |
 | Names, places and numbers go wrong | Registrar-office vocabulary hints, **Check this** flags, an editable transcript and editable details |
 | People don't speak in document order | They speak freely; the app picks out the details and places them in the format |
-| Grammatical mistakes | Optional grammar correction that shows every change before it is used |
+| Casual, spoken phrasing | Descriptions are rewritten in formal language to suit the document |
 
 These reduce the risks. They do not remove them (see [Limitations](#limitations)).
 
@@ -43,9 +43,7 @@ These reduce the risks. They do not remove them (see [Limitations](#limitations)
 flowchart LR
     A[Choose a document] --> B[Speak freely]
     B --> C[Check and fix the text]
-    C --> D{Grammar check on?}
-    D -- yes --> E[Review changes] --> F[Fill the format]
-    D -- no --> F
+    C --> F[Fill the format]
     F --> G[Fill gaps and edit] --> H[Print or save as PDF]
 ```
 
@@ -109,8 +107,8 @@ The app starts, shows **Key not set**, and never asks for a key to load.
 | Works without a key | Needs a key |
 |---|---|
 | Main screen and both screen languages | Speech to text |
-| Choosing a document and reading its checklist | Grammar correction |
-| Typing and editing text | Creating a document, and therefore previewing and printing it |
+| Choosing a document and reading its checklist | Creating a document, and therefore previewing and printing it |
+| Typing and editing text | |
 
 ## Try it (with a key)
 
@@ -122,8 +120,7 @@ The app starts, shows **Key not set**, and never asks for a key to load.
    *Meaning: My name is Murugan. I am renting my house at door number 22, Gandhi
    Street, to Kumar. The monthly rent is ₹8000, the advance is ₹30000, and the
    agreement is for 11 months.*
-3. Press **Stop**, check the text, and confirm it. If grammar changes are
-   suggested, choose which text to use.
+3. Press **Stop**, check the text, and confirm it.
 4. On the document page, check who is the owner and who is the tenant. Expect a
    warning that the deposit is more than three months' rent. Details you did not
    say, such as the rent due day, should be blank.
@@ -211,7 +208,7 @@ docs/templates-research.md   sources behind the document formats
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `SARVAM_API_KEY` | No | Turns on speech to text, document creation and grammar correction |
+| `SARVAM_API_KEY` | No | Turns on speech to text and document creation |
 
 ### Add a screen and speaking language
 
@@ -240,11 +237,9 @@ Sarvam supports it.
 - **AI can be wrong.** Words, names and numbers can be misheard, missed or
   repeated. Owner and tenant were swapped in one test. **Check this** does not
   catch every error, so read the whole document.
-- **Grammar correction is limited.** It missed tense errors in Telugu and Kannada
-  tests, and it can change meaning. It is on by default and can be switched off.
 - **Accuracy is not measured.** There has been no systematic test across speakers,
   accents or noisy places.
-- **Privacy.** Audio, and text used for correction or document creation, is sent to
+- **Privacy.** Audio, and text used for document creation, is sent to
   Sarvam. The app has no database; drafts stay in the browser's storage. Use
   made-up details for testing, especially on a shared computer.
 - **Recording limits.** 10 minutes for the main recording and 2 minutes for a

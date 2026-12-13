@@ -4,16 +4,6 @@ const byId = (id) => document.getElementById(id);
 
 const AppApi = (() => {
   const CODE_KEY = "accessCode";
-  const STORAGE_KEYS = [
-    "dictationDraft",
-    "documentState",
-    "customTemplates",
-    "grammarCorrection",
-    "secondaryLanguage",
-    "displayView",
-    CODE_KEY,
-  ];
-
   function getCode() {
     try { return localStorage.getItem(CODE_KEY) || ""; } catch { return ""; }
   }
@@ -37,14 +27,7 @@ const AppApi = (() => {
       }
     }
   }
-  function clearBrowserData() {
-    if (!window.confirm(I18n.plain("clearDataQuestion"))) return;
-    try {
-      for (const key of STORAGE_KEYS) localStorage.removeItem(key);
-    } catch { /* blocked */ }
-    window.location.reload();
-  }
-  return { getCode, setCode, headers, handleErrorCode, clearBrowserData };
+  return { getCode, setCode, headers, handleErrorCode };
 })();
 
 function showStatus(id, key, tone = "") {
@@ -115,7 +98,6 @@ async function start() {
 }
 
 byId("refresh-button").addEventListener("click", refreshStatus);
-byId("clear-data-button")?.addEventListener("click", AppApi.clearBrowserData);
 byId("access-code-panel")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const input = byId("access-code-input");

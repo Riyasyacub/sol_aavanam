@@ -193,6 +193,7 @@ const Templates = (() => {
     if (!panel || !btn) return;
     panel.hidden = !finderOpen;
     btn.setAttribute("aria-expanded", finderOpen ? "true" : "false");
+    $("help-choose-again")?.setAttribute("aria-expanded", finderOpen ? "true" : "false");
     if (!finderOpen) return;
 
     const input = $("help-choose-input");
@@ -253,6 +254,8 @@ const Templates = (() => {
   }
 
   function pickRecommended(id) {
+    if (Documents.wouldDiscardAnswers(id) &&
+        !window.confirm(I18n.plain("startOverQuestion"))) return;
     const language = I18n.current()?.code || "ta";
     finderOpen = false;
     recommendation = null;
@@ -311,7 +314,7 @@ const Templates = (() => {
         onDictated: (spoken) => findMatch(spoken),
       });
     }
-    $("help-choose-btn")?.addEventListener("click", () => {
+    const toggle = () => {
       finderOpen = !finderOpen;
       finderError = null;
       renderFinder();
@@ -319,7 +322,10 @@ const Templates = (() => {
         if (typeof FieldDictation !== "undefined") FieldDictation.refresh();
         input.focus();
       }
-    });
+    };
+    // One button sits under the choices, the other in the chosen template's banner.
+    $("help-choose-btn")?.addEventListener("click", toggle);
+    $("help-choose-again")?.addEventListener("click", toggle);
     $("help-choose-close")?.addEventListener("click", () => {
       finderOpen = false;
       finderError = null;

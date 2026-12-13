@@ -51,11 +51,7 @@ const Dictation = (() => {
 
   function submitDraft() {
     if (!draft.text.trim() || !Documents.chosen()) return;
-    if (Settings.grammarCorrection()) {
-      Review.start(draft.text, draft.language || I18n.current()?.code);
-    } else {
-      confirmText(draft.text);
-    }
+    confirmText(draft.text);
   }
 
   function appendText(text) {
@@ -217,7 +213,6 @@ const Dictation = (() => {
     $("type-instead-button").hidden = recording || working || reviewing || typingOpen;
     $("open-doc-button").hidden = recording || working || reviewing || typingOpen || !hasTurns;
     $("open-doc-button").disabled = extracting || fieldBusy;
-    $("grammar-option").hidden = reviewing || hasTurns;
     $("confirm-button").disabled = working || fieldBusy || !hasText || noType;
     $("reset-button").hidden = reviewing || (!hasText && !hasTurns && !queue.size && noType);
     $("reset-button").disabled = !idle || fieldBusy || extracting;
@@ -271,8 +266,7 @@ const Dictation = (() => {
     // The document type is needed before confirming, because confirming creates it.
     $("choose-type-note").hidden = !noType || !hasText || reviewing;
     // The label says what pressing the button will do.
-    message($("confirm-button"),
-      Settings.grammarCorrection() ? "confirmGrammar" : "followupSend");
+    message($("confirm-button"), "followupSend");
     $("edit-button").disabled = fieldBusy;
     // Offered after a correction was accepted, until the text is edited again.
     const canRestore = Boolean(draft.beforeCorrection);
@@ -325,10 +319,6 @@ const Dictation = (() => {
       render();
     });
     Review.init(confirmText);
-    document.addEventListener("settings-changed", () => {
-      if (!Settings.grammarCorrection()) Review.close();
-      render();
-    });
     $("edit-button").addEventListener("click", backToText);
     $("reset-button").addEventListener("click", () => {
       if (!window.confirm(I18n.plain("startOverQuestion"))) return;

@@ -157,7 +157,7 @@ SLIDES = [
         "title": "Purpose-built voice, grounding & safety stack -- not a thin LLM wrapper.",
         "bullets": [
             ("Browser Audio Engineering", "PCM Worklet compresses silences to ~0.3s so natural pauses don't split sentences (10m main / 2m field mic)."),
-            ("Smart Sarvam Routing", "saaras:v4 quick STT (<=29s) or automatic batch job polling (>29s) + registrar vocabulary hints + digit-safe grammar diff."),
+            ("Smart Sarvam Routing", "saaras:v4 quick STT (<=29s) or automatic batch job polling (>29s) + registrar vocabulary hints."),
             ("Multi-Turn Extraction Flow", "Live UI (documents.js + followup.js) displays extracted chips & 'What to mention' progress; user-initiated extra turns call POST /api/documents/{id}/extract with `only` blank fields without overwriting existing values."),
             ("Grounding & Safety Guardrails", "Indic virama-aware 'Check this' flags, source-sentence chips, computed rental end_date, per-IP rate limit, daily INR spend cap & access code."),
         ],
@@ -796,7 +796,7 @@ def render_brief_pdf() -> bytes:
         ("app/static/documents.js & followup.js", "Live UI multi-turn voice intake showing extracted chips, 'What to mention' progress, /extract `only` turns & JS end_date."),
         ("app/flow.py & app/sessions_api.py", "Optional backend LangGraph StateGraph endpoints (/session, /answer) kept in codebase alongside stateless /extract."),
         ("app/grounding.py", "Survey number restoration (112/3), Indic virama-aware Check This flags, source-sentence attribution."),
-        ("app/extraction.py & correction.py", "Sarvam-105B JSON extraction, formal persona rewriting, digit-preserving grammar diff."),
+        ("app/extraction.py", "Sarvam-105B JSON extraction and formal persona rewriting."),
         ("app/sarvam.py & sarvam_batch.py", "Smart <=29s quick STT vs >29s batch job orchestration with exponential backoff polling."),
         ("app/templates_api.py & typists_api.py", "Custom template blank detection (no text rewrite) + SQLite scrypt auth & usage-credit ledger."),
         ("app/docx_export.py, tts.py & safety.py", "Pure-Python OOXML .docx, Sarvam bulbul:v3 Read Aloud, per-IP rate limit & daily INR spend cap."),

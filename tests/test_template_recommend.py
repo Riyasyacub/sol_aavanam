@@ -1,6 +1,7 @@
 """POST /api/templates/recommend: find a template from what the user says."""
 import json
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 
 import pytest
@@ -135,7 +136,7 @@ def test_a_model_failure_is_reported(finder, model):
 def test_the_finder_panel_has_its_words_in_every_screen_language():
     static = Path(__file__).parent.parent / "app" / "static"
     html = (static / "index.html").read_text(encoding="utf-8")
-    panel = html[html.index('id="help-choose-btn"'):html.index('id="choose-type-note"')]
+    panel = html[html.index('id="help-choose-btn"'):html.index('id="help-choose-none"')]
     # The rest are set from templates.js while the panel is in use.
     keys = set(re.findall(r'data-i18n="([^"]+)"', panel)) - {
         "browseTemplates", "addCustomTemplate"
@@ -149,3 +150,36 @@ def test_the_finder_panel_has_its_words_in_every_screen_language():
             missing[code] = absent
 
     assert missing == {}
+
+
+class _Ancestors(HTMLParser):
+    """For each element with an id, the ids of the elements around it."""
+
+    VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}
+
+    def __init__(self):
+        super().__init__()
+        self.open, self.around = [], {}
+
+    def handle_starttag(self, tag, attrs):
+        element_id = dict(attrs).get("id")
+        if element_id:
+            self.around[element_id] = [i for _, i in self.open if i]
+        if tag not in self.VOID:
+            self.open.append((tag, element_id))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.open) - 1, -1, -1):
+            if self.open[index][0] == tag:
+                del self.open[index:]
+                return
+
+
+def test_the_finder_stays_reachable_after_a_template_is_chosen():
+    static = Path(__file__).parent.parent / "app" / "static"
+    page = _Ancestors()
+    page.feed((static / "index.html").read_text(encoding="utf-8"))
+
+    # The first block is hidden once a template is chosen; the banner shows then.
+    assert "chat-choose-row" not in page.around["help-choose-panel"]
+    assert "chat-goal-banner" in page.around["help-choose-again"]

@@ -190,17 +190,22 @@
             <span class="goal-kicker" data-i18n="chatGoalLabel">Selected template</span>
             <strong id="chat-goal-name" class="goal-title"></strong>
           </div>
-          <div class="goal-meta">
-            <a id="switch-template-link" href="/templates" class="goal-switch">
-              <span data-i18n="changeTemplate">Change template</span> →
-            </a>
-            <button id="delete-template-button" type="button" class="link goal-delete" hidden>
-              <span data-i18n="deleteTemplate">Delete</span></button>
-            <span id="chat-goal-count" class="goal-count"></span>
-          </div>
+          <span id="chat-goal-count" class="goal-count"></span>
         </div>
         <div class="goal-bar" aria-hidden="true">
           <div id="chat-goal-fill" class="goal-fill"></div>
+        </div>
+        <div class="goal-actions">
+          <button id="help-choose-again" type="button" class="goal-switch" aria-expanded="false" aria-controls="help-choose-panel">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="12" rx="3"/>
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>
+            </svg>
+            <span data-i18n="helpChooseTemplate">Not sure? Speak what you need</span></button>
+          <a id="switch-template-link" href="/templates" class="goal-switch">
+            <span data-i18n="changeTemplate">Change template</span><span aria-hidden="true">→</span></a>
+          <button id="delete-template-button" type="button" class="link goal-delete" hidden>
+            <span data-i18n="deleteTemplate">Delete</span></button>
         </div>
       </div>
 
@@ -229,47 +234,40 @@
               <button id="add-template-button" type="button" class="link">
                 + <span data-i18n="addCustomTemplate">Paste your own format</span></button>
             </div>
-            <div id="help-choose-panel" class="help-choose-panel" hidden>
-              <p class="hint" data-i18n="helpChoosePrompt">Describe the letter or document you want to create (speak using the mic or type):</p>
-              <textarea id="help-choose-input" rows="2" maxlength="1500" placeholder="e.g. Someone stole my bike near the bus stand yesterday"></textarea>
-              <div class="help-choose-actions">
-                <button id="help-choose-close" type="button" class="secondary" data-i18n="cancelType">Cancel</button>
-                <button id="help-choose-find" type="button" class="primary" disabled data-i18n="helpChooseFind">Find matching template</button>
-              </div>
-              <p id="help-choose-loading" class="hint" role="status" hidden data-i18n="helpChooseSearching">Finding the right template…</p>
-              <p id="help-choose-error" class="bad-text" role="alert" hidden></p>
-              <div id="help-choose-match" class="help-choose-match" hidden>
-                <div class="help-match-head">
-                  <span class="help-match-kicker" data-i18n="helpChooseMatchLabel">Best match</span>
-                  <span id="help-match-origin" class="dir-badge"></span>
-                </div>
-                <strong id="help-match-name" class="help-match-name"></strong>
-                <p id="help-match-reason" class="hint"></p>
-                <div class="help-match-foot">
-                  <button id="help-choose-use" type="button" class="primary" data-i18n="useThisTemplate">Use template →</button>
-                </div>
-                <div id="help-match-alts" class="help-match-alts" hidden></div>
-              </div>
-              <p id="help-choose-none" class="notice" hidden></p>
-            </div>
             <p id="choose-type-note" class="hint" role="status" hidden>
               <span data-i18n="chooseFirst">Choose a document at the top to continue.</span></p>
           </div>
         </div>
 
-        <!-- Bot 2: speak prompt + optional grammar setting -->
+        <div id="help-choose-panel" class="help-choose-panel" hidden>
+          <p class="hint" data-i18n="helpChoosePrompt">Describe the letter or document you want to create (speak using the mic or type):</p>
+          <textarea id="help-choose-input" rows="2" maxlength="1500" placeholder="e.g. Someone stole my bike near the bus stand yesterday"></textarea>
+          <div class="help-choose-actions">
+            <button id="help-choose-close" type="button" class="secondary" data-i18n="cancelType">Cancel</button>
+            <button id="help-choose-find" type="button" class="primary" disabled data-i18n="helpChooseFind">Find matching template</button>
+          </div>
+          <p id="help-choose-loading" class="hint" role="status" hidden data-i18n="helpChooseSearching">Finding the right template…</p>
+          <p id="help-choose-error" class="bad-text" role="alert" hidden></p>
+          <div id="help-choose-match" class="help-choose-match" hidden>
+            <div class="help-match-head">
+              <span class="help-match-kicker" data-i18n="helpChooseMatchLabel">Best match</span>
+              <span id="help-match-origin" class="dir-badge"></span>
+            </div>
+            <strong id="help-match-name" class="help-match-name"></strong>
+            <p id="help-match-reason" class="hint"></p>
+            <div class="help-match-foot">
+              <button id="help-choose-use" type="button" class="primary" data-i18n="useThisTemplate">Use template →</button>
+            </div>
+            <div id="help-match-alts" class="help-match-alts" hidden></div>
+          </div>
+          <p id="help-choose-none" class="notice" hidden></p>
+        </div>
+
+        <!-- Bot 2: speak prompt -->
         <div id="chat-speak-msg" class="chat-row bot" hidden>
           <span class="chat-sender"><span class="avatar-mini" aria-hidden="true">S</span> <span data-i18n="appName">Sol Aavanam</span></span>
           <div class="chat-msg bot">
             <p class="chat-prompt"><span data-i18n="chatSpeakPrompt">Speak the details in your own words.</span></p>
-            <div id="grammar-option" class="grammar-option">
-              <label class="switch">
-                <input id="grammar-toggle" type="checkbox">
-                <span><span data-i18n="grammarSetting">Check grammar when I confirm</span></span>
-              </label>
-              <p id="grammar-disclaimer" class="disclaimer">
-                <span data-i18n="grammarDisclaimer">It can miss mistakes or change your meaning, names or legal terms. You review the changes first. Uses extra Sarvam credits.</span></p>
-            </div>
           </div>
         </div>
 
@@ -469,8 +467,6 @@
     <p class="start-over">
       <button id="reset-button" type="button" class="link" hidden>
         <span data-i18n="startOver">Start over</span></button>
-      <button id="clear-data-button" type="button" class="link">
-        <span data-i18n="clearData">Clear my data</span></button>
     </p>
     <p id="privacy-notice" class="privacy-notice">
       <span data-i18n="privacyNotice">Voice recordings and text are sent to Sarvam AI to transcribe and fill your document. Drafts stay in this browser only.</span>

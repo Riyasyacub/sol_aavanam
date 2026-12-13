@@ -653,6 +653,9 @@ const Documents = (() => {
     document.dispatchEvent(new Event("choice-changed"));
   }
 
+  // Whether choosing `id` would throw away what was said for another template.
+  const wouldDiscardAnswers = (id) => hasChatTurns() && state.chat.type !== id;
+
   function selectTemplate(id, language) {
     if (language && I18n.current()?.code !== language) {
       const picker = $("language-select");
@@ -769,5 +772,6 @@ const Documents = (() => {
     saveCustomTemplate,
     deleteCustomTemplate,
     selectTemplate,
+    wouldDiscardAnswers,
   };
 })();
