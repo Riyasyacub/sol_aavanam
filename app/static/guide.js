@@ -65,6 +65,32 @@ const Guide = (() => {
   };
 
   let shown; // the document type whose checklist is on screen
+  let lastValues = {};
+
+  function itemStatus(keys, values) {
+    if (!keys?.length) return "missing";
+    const filled = keys.filter(
+      (key) => String(values?.[key] ?? "").trim() !== "",
+    ).length;
+    if (filled === keys.length) return "done";
+    return filled > 0 ? "partial" : "missing";
+  }
+
+  function applyFilled() {
+    const container = $("guide-groups");
+    if (!container) return;
+    for (const item of container.querySelectorAll("li[data-fields]")) {
+      const keys = item.dataset.fields.split(",").filter(Boolean);
+      const status = itemStatus(keys, lastValues);
+      item.classList.toggle("is-done", status === "done");
+      item.classList.toggle("is-partial", status === "partial");
+    }
+  }
+
+  function markFilled(values = {}) {
+    lastValues = values ?? {};
+    applyFilled();
+  }
 
   function node(tag, className, ...children) {
     const element = document.createElement(tag);
@@ -81,9 +107,12 @@ const Guide = (() => {
 
   function render() {
     const type = Documents.chosen();
+    const guide = GUIDES[type];
+    const sidebar = $("guide-sidebar");
+    if (sidebar) sidebar.hidden = !guide;
+    $("chat-workspace")?.classList.toggle("has-sidebar", Boolean(guide));
     if (type === shown) return;
     shown = type;
-    const guide = GUIDES[type];
     $("guide-empty").hidden = Boolean(guide);
     $("guide-content").hidden = !guide;
     // The microphone shrinks a little to make room for the checklist.
@@ -93,9 +122,14 @@ const Guide = (() => {
     $("guide-groups").replaceChildren(...guide.groups.map(([group, items]) =>
       node("section", "guide-group",
         words("h4", `group_${group}`),
-        node("ul", "", ...items.map(([item]) => words("li", `say_${item}`))))));
+        node("ul", "", ...items.map(([item, keys]) => {
+          const li = words("li", `say_${item}`);
+          li.dataset.fields = keys.join(",");
+          return li;
+        })))));
     $("guide-extras").replaceChildren(
       ...guide.extras.map((item) => words("li", `say_${item}`)));
+    applyFilled();
   }
 
   function init() {
@@ -103,5 +137,7 @@ const Guide = (() => {
     document.addEventListener("language-changed", render);
   }
 
-  return { init, GUIDES };
+  return { init, GUIDES, itemStatus, markFilled };
 })();
+
+if (typeof module !== "undefined") module.exports = Guide;

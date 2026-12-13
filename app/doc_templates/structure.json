@@ -3,6 +3,7 @@
   "id": "rental",
   "name": "House rental agreement",
   "legal": true,
+  "persona": "Formal rental agreement written jointly between Owner (1st Party) and Tenant (2nd Party). Write property descriptions and fittings objectively as neutral specifications, not in first person (do not write 'my' or 'our').",
   "fields": [
    {
     "key": "agreement_date",
@@ -340,6 +341,7 @@
   "id": "police",
   "name": "Police complaint",
   "legal": false,
+  "persona": "First-person formal complaint written directly by the complainant ('I', 'my') to the Inspector of Police ('you', respectful 'Sir/Madam'). Write incident, loss, prior action, and relief fields in first person ('I', 'my'), never third person like 'the complainant'.",
   "fields": [
    {
     "key": "complainant_name",
@@ -579,6 +581,7 @@
   "id": "address",
   "name": "Address change request",
   "legal": false,
+  "persona": "First-person formal request letter written directly by the applicant ('I', 'my') to the receiving officer or bank ('you', 'your office'). Write the reason and details in first person ('I', 'my'), never third person like 'the applicant'.",
   "fields": [
    {
     "key": "applicant_name",
@@ -760,6 +763,7 @@
   "id": "sale",
   "name": "Property sale agreement",
   "legal": true,
+  "persona": "Formal property sale agreement written objectively between Buyer and Seller. Write title history and property details in neutral third-person legal style referring to the Seller and the property, never first person ('I', 'my').",
   "fields": [
    {
     "key": "agreement_date",
@@ -1153,6 +1157,7 @@
   "id": "petition",
   "name": "Petition to Collector or Tahsildar",
   "legal": false,
+  "persona": "First-person formal petition written directly by the petitioner ('I', 'my') to the District Collector or Tahsildar ('you', respectful 'Sir/Madam'). Write the subject, grievance, and request in first person ('I', 'my') addressed respectfully to the officer, never third person like 'the petitioner'.",
   "fields": [
    {
     "key": "petitioner_name",

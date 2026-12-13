@@ -16,6 +16,7 @@ const Dictation = (() => {
   let heardText = false;
   let checkForSilence = false;
   let shownStep = null;
+  let typingOpen = false;
 
   function emptyDraft() {
     return { language: null, text: "", confirmed: false };
@@ -35,13 +36,24 @@ const Dictation = (() => {
     const form = new FormData();
     form.append("file", blob, "speech.wav");
     form.append("language", language);
-    const response = await fetch("/api/transcribe", { method: "POST", body: form });
+    const headers = typeof AppApi !== "undefined" ? AppApi.headers() : {};
+    const response = await fetch("/api/transcribe", { method: "POST", body: form, headers });
     const body = await response.json().catch(() => ({}));
     if (!response.ok) {
       const code = typeof body.error === "string" ? body.error : "service_unavailable";
+      if (typeof AppApi !== "undefined") AppApi.handleErrorCode(code);
       throw Object.assign(new Error(code), { code });
     }
     return body.text;
+  }
+
+  function submitDraft() {
+    if (!draft.text.trim() || !Documents.chosen()) return;
+    if (Settings.grammarCorrection()) {
+      Review.start(draft.text, draft.language || I18n.current()?.code);
+    } else {
+      confirmText(draft.text);
+    }
   }
 
   function appendText(text) {
@@ -52,6 +64,9 @@ const Dictation = (() => {
     saveDraft();
     $("transcript").value = draft.text;
     $("transcript").scrollTop = $("transcript").scrollHeight;
+    if (!typingOpen && phase === "idle" && queue.size === 0) {
+      setTimeout(submitDraft, 0);
+    }
   }
 
   const queue = new TranscriptionQueue({
@@ -145,11 +160,45 @@ const Dictation = (() => {
   }
 
   function backToText() {
-    draft.confirmed = false;
+    Documents.backToChat();
     notice = null;
     checkForSilence = false;
-    saveDraft();
     render();
+  }
+
+  function syncDocumentControls() {
+    const selected = I18n.current();
+    const idle = phase === "idle";
+    const fieldBusy = FieldDictation.isBusy(); // a text box has the microphone
+    const reviewing = Review.isOpen(); // checking a grammar correction
+    const extracting = Documents.isExtracting();
+    const working = !idle || queue.size > 0 || extracting;
+    const hasText = draft.text.trim() !== "";
+    const hasTurns = Documents.hasChatTurns();
+    const mismatch = Boolean(hasText && selected && draft.language !== selected.code);
+    const noType = !Documents.chosen();
+    const step = Documents.isStep2Ready() ? 2 : 1; // 1 chat, 2 document
+    showStep(step);
+    $("dictation-card").hidden = step === 2;
+    const workspace = $("chat-workspace");
+    if (workspace) workspace.hidden = step === 2;
+
+    const record = $("record-button");
+    const recording = phase === "recording";
+    record.classList.toggle("has-words", hasTurns);
+    record.disabled = !recording && !(idle && selected && keyAvailable && !noType &&
+      !extracting && !mismatch && !queue.error && !fieldBusy && !reviewing && !typingOpen);
+
+    $("chat-speak-msg").hidden = noType && !hasTurns;
+    $("initial-composer").hidden = reviewing || noType;
+    $("type-instead-button").hidden = recording || working || reviewing || typingOpen;
+    $("open-doc-button").hidden = recording || working || reviewing || typingOpen || !hasTurns;
+    $("open-doc-button").disabled = extracting || fieldBusy;
+    $("grammar-option").hidden = reviewing || hasTurns;
+    $("confirm-button").disabled = working || fieldBusy || !hasText || noType;
+    $("reset-button").hidden = reviewing || (!hasText && !hasTurns && !queue.size && noType);
+    $("reset-button").disabled = !idle || fieldBusy || extracting;
+    if (selected) $("language-select").disabled = working || fieldBusy || reviewing || hasTurns;
   }
 
   function render() {
@@ -157,13 +206,12 @@ const Dictation = (() => {
     const idle = phase === "idle";
     const fieldBusy = FieldDictation.isBusy(); // a text box has the microphone
     const reviewing = Review.isOpen(); // checking a grammar correction
-    const working = !idle || queue.size > 0;
+    const extracting = Documents.isExtracting();
+    const working = !idle || queue.size > 0 || extracting;
     const hasText = draft.text.trim() !== "";
     const mismatch = Boolean(hasText && selected && draft.language !== selected.code);
     const spoken = I18n.language(hasText ? draft.language : selected?.code);
-    const step = draft.confirmed ? 2 : 1; // 1 speak and check, 2 document
-    showStep(step);
-    $("dictation-card").hidden = draft.confirmed;
+    const noType = !Documents.chosen();
 
     $("speaking-language").textContent = spoken ? I18n.nameOf(spoken) : "—";
 
@@ -173,9 +221,12 @@ const Dictation = (() => {
     if (record.dataset.key !== label) I18n.setText(record, label);
     record.dataset.key = label;
     record.classList.toggle("recording", recording);
-    record.classList.toggle("has-words", hasText);
-    record.disabled = !recording && !(idle && selected && keyAvailable &&
-      !draft.confirmed && !mismatch && !queue.error && !fieldBusy && !reviewing);
+
+    const composer = $("chat-composer");
+    if (composer) {
+      composer.hidden = reviewing || noType;
+      composer.classList.toggle("is-recording", recording);
+    }
 
     $("meter-row").hidden = !recording;
     if (recording) renderTimer();
@@ -187,41 +238,36 @@ const Dictation = (() => {
     const transcript = $("transcript");
     if (transcript.value !== draft.text) transcript.value = draft.text;
     // Typing waits while words are still on their way.
-    transcript.readOnly = draft.confirmed || working || fieldBusy || reviewing;
+    transcript.readOnly = working || fieldBusy || reviewing;
     transcript.placeholder = selected ? I18n.plain("transcriptPlaceholder") : "";
     transcript.lang = spoken?.code ?? "";
-    // While corrections are reviewed, they replace the text and its buttons.
-    $("transcript-block").hidden = reviewing;
-    $("grammar-option").hidden = reviewing;
+
+    $("transcript-block").hidden = reviewing || !typingOpen;
     $("step-actions").hidden = reviewing;
 
     // The document type is needed before confirming, because confirming creates it.
-    const noType = !Documents.chosen();
-    $("confirm-button").disabled = working || fieldBusy || !hasText || noType;
     $("choose-type-note").hidden = !noType || !hasText || reviewing;
-    $("type-picker").hidden = reviewing;
     // The label says what pressing the button will do.
     message($("confirm-button"),
-      Settings.grammarCorrection() ? "confirmGrammar" : "confirm");
+      Settings.grammarCorrection() ? "confirmGrammar" : "followupSend");
     $("edit-button").disabled = fieldBusy;
     // Offered after a correction was accepted, until the text is edited again.
-    const canRestore = Boolean(draft.beforeCorrection) && !draft.confirmed;
+    const canRestore = Boolean(draft.beforeCorrection);
     $("restore-button").hidden = !canRestore;
     $("restore-button").disabled = working || fieldBusy || reviewing;
-    $("reset-button").hidden = reviewing || (!hasText && !queue.size);
-    $("reset-button").disabled = !idle || fieldBusy;
-    // Changing language mid-dictation would mix two languages.
-    if (selected) $("language-select").disabled = working || fieldBusy || reviewing;
+    syncDocumentControls();
     document.dispatchEvent(new Event("draft-changed"));
   }
 
-  // Locks the text, using the corrected version if the user chose it.
-  function confirmText(text = draft.text, original = draft.text) {
-    if (text !== original) draft.beforeCorrection = original;
-    draft.text = text;
-    draft.confirmed = true;
+  // Sends the spoken or typed turn to extraction and clears the composer buffer.
+  function confirmText(text = draft.text) {
+    const lang = draft.language || I18n.current()?.code;
+    draft.text = "";
+    delete draft.beforeCorrection;
+    typingOpen = false;
     saveDraft();
     render();
+    Documents.submitChatTurn(text, lang);
   }
 
   function init() {
@@ -238,15 +284,17 @@ const Dictation = (() => {
       saveDraft();
       render();
     });
-    $("confirm-button").addEventListener("click", () => {
-      // Never skip silently: without a key the review says so and offers
-      // to confirm the user's own text.
-      if (Settings.grammarCorrection()) {
-        Review.start(draft.text, draft.language);
-      } else {
-        confirmText();
-      }
+    $("confirm-button").addEventListener("click", submitDraft);
+    $("type-instead-button").addEventListener("click", () => {
+      typingOpen = true;
+      render();
+      $("transcript").focus();
     });
+    $("cancel-type-button").addEventListener("click", () => {
+      typingOpen = false;
+      render();
+    });
+    $("open-doc-button").addEventListener("click", () => Documents.openDocument());
     $("restore-button").addEventListener("click", () => {
       draft.text = draft.beforeCorrection;
       delete draft.beforeCorrection;
@@ -264,9 +312,11 @@ const Dictation = (() => {
       queue.clear();
       Review.close();
       draft = emptyDraft();
+      typingOpen = false;
       notice = null;
       checkForSilence = false;
       saveDraft();
+      Documents.resetChat();
       render();
     });
     $("retry-button").addEventListener("click", () => queue.retry());
@@ -274,6 +324,7 @@ const Dictation = (() => {
     document.addEventListener("language-changed", render);
     document.addEventListener("voice-changed", render);
     document.addEventListener("choice-changed", render);
+    document.addEventListener("document-step-changed", syncDocumentControls);
     FieldDictation.attach($("transcript"), {
       language: () => (draft.text.trim() ? draft.language : I18n.current()?.code),
       label: "transcript",
@@ -293,5 +344,5 @@ const Dictation = (() => {
   const getDraft = () => ({ ...draft });
   const isBusy = () => phase !== "idle" || queue.size > 0;
 
-  return { init, setKeyAvailable, getDraft, isBusy, transcribe: sendRecording };
+  return { init, setKeyAvailable, getDraft, isBusy, backToText, transcribe: sendRecording };
 })();

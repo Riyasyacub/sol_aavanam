@@ -1,14 +1,14 @@
 "use strict";
 
-// User settings, kept in the browser. Grammar correction is on unless the user
-// turns it off. Its changes are only used after the user reviews and accepts them.
+// User settings, kept in the browser. Grammar correction is off by default.
+// When turned on, its changes are only used after the user reviews and accepts them.
 const Settings = (() => {
   const STORAGE_KEY = "grammarCorrection";
   const $ = (id) => document.getElementById(id);
   let grammarOn = read();
 
   function read() {
-    try { return localStorage.getItem(STORAGE_KEY) !== "off"; } catch { return true; }
+    try { return localStorage.getItem(STORAGE_KEY) === "on"; } catch { return false; }
   }
 
   function setGrammar(on) {

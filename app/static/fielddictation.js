@@ -132,6 +132,7 @@ const FieldDictation = (() => {
       target.setSelectionRange(result.cursor, result.cursor);
       // Lets the screen save the change as if it had been typed.
       target.dispatchEvent(new Event("input", { bubbles: true }));
+      control.onDictated?.(result.value);
     } catch (error) {
       console.error(error);
       finish(control, `err_${error.code || "network"}`);
@@ -139,7 +140,7 @@ const FieldDictation = (() => {
   }
 
   // Wraps a text box with its button. `language` says what will be spoken.
-  function attach(target, { language, label }) {
+  function attach(target, { language, label, onDictated }) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "mic-button";
@@ -155,7 +156,7 @@ const FieldDictation = (() => {
     row.append(target, button);
     row.after(note);
 
-    const control = { target, button, note, language, phase: "idle" };
+    const control = { target, button, note, language, onDictated, phase: "idle" };
     controls.add(control);
     button.addEventListener("click", () => {
       if (control === active) stop(control);

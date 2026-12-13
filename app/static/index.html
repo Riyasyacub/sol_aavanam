@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fonts load from Google when online; the system fonts are used otherwise. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Serif+Telugu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Kannada:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/styles.css?v=6">
 </head>
 <body>
   <!-- English is written here. The second language fills each data-i18n element. -->
@@ -57,21 +57,163 @@
       <p><span data-i18n="keyNotSetBody">Voice features are off. Add SARVAM_API_KEY to a .env file, then run docker compose up -d again.</span></p>
     </div>
 
-    <!-- Step 1: speak, correct the words, confirm. -->
-    <section id="dictation-card" class="dictation">
-      <div class="voice-stage">
-        <h2><span data-i18n="speakHeading">Speak your details</span></h2>
-  <p class="speaking"><span data-i18n="speakingLanguage">Speaking language</span>: <strong id="speaking-language">—</strong></p>
+    <form id="access-code-panel" class="notice access-code-panel" hidden>
+      <label for="access-code-input"><span data-i18n="accessCodePrompt">Access code</span></label>
+      <input id="access-code-input" type="password" autocomplete="off">
+      <button type="submit"><span data-i18n="accessCodeSave">Save</span></button>
+    </form>
 
-        <button id="record-button" type="button" class="record" disabled>Record</button>
-        <div id="meter-row" class="meter-row" hidden>
-          <div id="wave" class="wave" aria-hidden="true"></div>
-          <span id="timer">0:00</span>
+    <!-- Step 1: adaptive chat-first voice intake + sticky checklist sidebar. -->
+    <div id="chat-workspace" class="chat-workspace">
+    <section id="dictation-card" class="chat-shell" aria-label="Document chat">
+      <div class="chat-header">
+        <div class="chat-persona">
+          <span class="avatar-dot" aria-hidden="true">S</span>
+          <div>
+            <strong data-i18n="appName">Sol Aavanam</strong>
+            <p class="speaking"><span data-i18n="speakingLanguage">Speaking language</span>: <strong id="speaking-language">—</strong></p>
+          </div>
         </div>
-        <p id="dictation-status" class="hint" role="status" hidden></p>
+        <details class="chat-help">
+          <summary><span data-i18n="help">Help</span></summary>
+          <p><span data-i18n="step1Body">Explain the details in your own words, in any order. You can record more than once.</span></p>
+          <p><span data-i18n="changeLanguageHint">To change the speaking language, use the Language list at the top right.</span></p>
+        </details>
+      </div>
 
-        <aside id="speak-guide" class="guide" aria-labelledby="guide-title">
+      <div id="chat-goal-banner" class="chat-goal-banner" hidden>
+        <div class="goal-head">
+          <div>
+            <span class="goal-kicker" data-i18n="chatGoalLabel">Selected template</span>
+            <strong id="chat-goal-name" class="goal-title"></strong>
+          </div>
+          <span id="chat-goal-count" class="goal-count"></span>
+        </div>
+        <div class="goal-bar" aria-hidden="true">
+          <div id="chat-goal-fill" class="goal-fill"></div>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <!-- Bot 1: choose template -->
+        <div class="chat-row bot">
+          <span class="chat-sender"><span class="avatar-mini" aria-hidden="true">S</span> <span data-i18n="appName">Sol Aavanam</span></span>
+          <div class="chat-msg bot">
+            <p class="chat-prompt"><span data-i18n="chatChooseTemplate">Which template do you want to begin with?</span></p>
+            <fieldset id="type-picker">
+              <legend class="sr-only"><span data-i18n="chooseDocument">Which document are you creating?</span></legend>
+              <div id="document-choices" class="choices"></div>
+            </fieldset>
+            <p id="choose-type-note" class="hint" role="status" hidden>
+              <span data-i18n="chooseFirst">Choose a document at the top to continue.</span></p>
+          </div>
+        </div>
+
+        <!-- Bot 2: speak prompt + optional grammar setting -->
+        <div id="chat-speak-msg" class="chat-row bot" hidden>
+          <span class="chat-sender"><span class="avatar-mini" aria-hidden="true">S</span> <span data-i18n="appName">Sol Aavanam</span></span>
+          <div class="chat-msg bot">
+            <p class="chat-prompt"><span data-i18n="chatSpeakPrompt">Speak the details in your own words.</span></p>
+            <div id="grammar-option" class="grammar-option">
+              <label class="switch">
+                <input id="grammar-toggle" type="checkbox">
+                <span><span data-i18n="grammarSetting">Check grammar when I confirm</span></span>
+              </label>
+              <p id="grammar-disclaimer" class="disclaimer">
+                <span data-i18n="grammarDisclaimer">It can miss mistakes or change your meaning, names or legal terms. You review the changes first. Uses extra Sarvam credits.</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bot: optional grammar correction review -->
+        <div id="correction-review" class="chat-msg bot review" hidden>
+          <p id="review-message" role="status"></p>
+          <p id="review-rejected" class="hint" hidden>
+            <span data-i18n="partsKept">Some parts were left as you wrote them, because the correction changed numbers or too much of the text.</span></p>
+          <div id="review-changes" class="changes"></div>
+          <p id="review-disclaimer" class="notice">
+            <span data-i18n="reviewDisclaimer">Correction can miss mistakes or change your meaning. Check every change.</span></p>
+          <div class="actions">
+            <button id="cancel-review-button" type="button" class="secondary">
+              <span data-i18n="backToEditing">Back to editing</span></button>
+            <button id="keep-original-button" type="button" class="secondary">
+              <span data-i18n="keepOriginal">Confirm my own text</span></button>
+            <button id="retry-correction-button" type="button">
+              <span data-i18n="retry">Retry</span></button>
+            <button id="use-corrected-button" type="button">
+              <span data-i18n="useCorrected">Use corrected text</span></button>
+          </div>
+        </div>
+
+        <!-- Multi-turn voice intake & live extraction results -->
+        <div id="followup-card" class="followup-thread" hidden>
+          <div id="followup-chat" class="followup-chat" hidden>
+            <div id="followup-history" class="followup-history" aria-live="polite"></div>
+          </div>
+
+          <div id="followup-loading" class="chat-msg bot" hidden>
+            <p class="hint" role="status"><span data-i18n="creatingDocument">Filling in your document…</span></p>
+          </div>
+
+          <div id="followup-start-error" class="chat-msg bot error-box" role="alert" hidden>
+            <p id="followup-start-error-text"></p>
+            <div class="chat-bubble-actions">
+              <button id="followup-back" type="button" class="secondary">
+                <span data-i18n="discard">Dismiss</span></button>
+              <button id="followup-retry" type="button">
+                <span data-i18n="retry">Retry</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Docked dark voice composer: slim when idle, expands while speaking -->
+      <div id="chat-composer" class="chat-composer voice-dock">
+        <div id="initial-composer" class="initial-composer" hidden>
+          <div id="transcript-block" class="transcript-block" hidden>
+            <textarea id="transcript" rows="2" spellcheck="false" readonly></textarea>
+            <div id="step-actions" class="step-actions">
+              <button id="cancel-type-button" type="button" class="dock-pill">
+                <span data-i18n="cancelType">Cancel</span></button>
+              <button id="restore-button" type="button" class="link" hidden>
+                <span data-i18n="restoreOriginal">Restore my text from before correction</span></button>
+              <button id="confirm-button" type="button" class="primary" disabled>
+                <span data-i18n="followupSend">Send</span></button>
+            </div>
+          </div>
+
+          <div id="meter-row" class="meter-row" hidden>
+            <div id="wave" class="wave" aria-hidden="true"></div>
+            <span id="timer">0:00</span>
+          </div>
+          <p id="dictation-status" class="dock-status" role="status" hidden></p>
+
+          <div id="queue-error" class="error-box" role="alert" hidden>
+            <p id="queue-error-text"></p>
+            <button id="retry-button" type="button">
+              <span data-i18n="retry">Retry</span></button>
+            <button id="discard-button" type="button" class="secondary">
+              <span data-i18n="discard">Discard this recording</span></button>
+          </div>
+
+          <div class="composer-bar">
+            <button id="type-instead-button" type="button" class="dock-pill">
+              <span data-i18n="chatTypeInstead">Type</span></button>
+            <button id="record-button" type="button" class="record" disabled>Record</button>
+            <button id="open-doc-button" type="button" class="primary open-doc-btn" hidden>
+              <span data-i18n="followupContinue">Open document</span> →</button>
+          </div>
+          <p class="dock-caption"><span data-i18n="chatTapToSpeak">Tap Stop to send</span></p>
+        </div>
+      </div>
+    </section>
+
+    <aside id="guide-sidebar" class="guide-sidebar" aria-labelledby="guide-title" hidden>
+      <details id="guide-drawer" class="guide-drawer" open>
+        <summary class="guide-drawer-head">
           <h3 id="guide-title"><span data-i18n="guideTitle">What to mention</span></h3>
+        </summary>
+        <div id="speak-guide" class="guide">
           <p id="guide-empty" class="guide-empty">
             <span data-i18n="guideEmpty">Choose a document to see what to say.</span></p>
           <div id="guide-content" hidden>
@@ -82,75 +224,10 @@
               <ul id="guide-extras"></ul>
             </div>
           </div>
-        </aside>
-
-      <div id="queue-error" class="error-box" role="alert" hidden>
-        <p id="queue-error-text"></p>
-        <button id="retry-button" type="button">
-          <span data-i18n="retry">Retry</span></button>
-        <button id="discard-button" type="button" class="secondary">
-          <span data-i18n="discard">Discard this recording</span></button>
-      </div>
-
-      <details class="help">
-        <summary><span data-i18n="help">Help</span></summary>
-        <p><span data-i18n="step1Body">Explain the details in your own words, in any order. You can record more than once.</span></p>
-        <p><span data-i18n="changeLanguageHint">To change the speaking language, use the Language list at the top right.</span></p>
-        <p><span data-i18n="transcriptMicHint">The microphone button beside the text adds your words at the cursor. Select words first to replace them.</span></p>
-      </details>
-      </div>
-
-      <div class="text-side">
-      <fieldset id="type-picker">
-        <legend><span data-i18n="chooseDocument">Which document are you creating?</span></legend>
-        <div id="document-choices" class="choices"></div>
-      </fieldset>
-      <div id="transcript-block">
-        <label class="transcript-label" for="transcript">
-          <span data-i18n="transcriptHint">Your text. Check names, numbers and places, and fix any mistakes.</span></label>
-        <textarea id="transcript" rows="6" spellcheck="false" readonly></textarea>
-      </div>
-
-      <div id="grammar-option" class="grammar-option">
-        <label class="switch">
-          <input id="grammar-toggle" type="checkbox">
-          <span><span data-i18n="grammarSetting">Check grammar when I confirm</span></span>
-        </label>
-        <p id="grammar-disclaimer" class="disclaimer">
-          <span data-i18n="grammarDisclaimer">It can miss mistakes or change your meaning, names or legal terms. You review the changes first. Uses extra Sarvam credits.</span></p>
-      </div>
-
-      <div id="correction-review" class="review" hidden>
-        <p id="review-message" role="status"></p>
-        <p id="review-rejected" class="hint" hidden>
-          <span data-i18n="partsKept">Some parts were left as you wrote them, because the correction changed numbers or too much of the text.</span></p>
-        <div id="review-changes" class="changes"></div>
-        <p id="review-disclaimer" class="notice">
-          <span data-i18n="reviewDisclaimer">Correction can miss mistakes or change your meaning. Check every change.</span></p>
-        <div class="actions">
-          <button id="cancel-review-button" type="button" class="secondary">
-            <span data-i18n="backToEditing">Back to editing</span></button>
-          <button id="keep-original-button" type="button" class="secondary">
-            <span data-i18n="keepOriginal">Confirm my own text</span></button>
-          <button id="retry-correction-button" type="button">
-            <span data-i18n="retry">Retry</span></button>
-          <button id="use-corrected-button" type="button">
-            <span data-i18n="useCorrected">Use corrected text</span></button>
         </div>
-      </div>
-
-      <p id="choose-type-note" class="hint choose-type-note" role="status" hidden>
-        <span data-i18n="chooseFirst">Choose a document at the top to continue.</span></p>
-
-      <div id="step-actions" class="step-actions">
-        <button id="restore-button" type="button" class="link" hidden>
-          <span data-i18n="restoreOriginal">Restore my text from before correction</span></button>
-        <button id="confirm-button" type="button" class="primary" disabled>
-          <span data-i18n="confirmGrammar">Check grammar and confirm</span></button>
-      </div>
-
-      </div>
-    </section>
+      </details>
+    </aside>
+    </div>
 
     <section id="document-card" class="card" aria-labelledby="document-title" hidden>
       <button id="edit-button" type="button" class="secondary back-top">
@@ -214,23 +291,29 @@
     <p class="start-over">
       <button id="reset-button" type="button" class="link" hidden>
         <span data-i18n="startOver">Start over</span></button>
+      <button id="clear-data-button" type="button" class="link">
+        <span data-i18n="clearData">Clear my data</span></button>
+    </p>
+    <p id="privacy-notice" class="privacy-notice">
+      <span data-i18n="privacyNotice">Voice recordings and text are sent to Sarvam AI to transcribe and fill your document. Drafts stay in this browser only.</span>
     </p>
   </main>
 
-  <script src="/static/i18n.js"></script>
-  <script src="/static/audio.js"></script>
-  <script src="/static/queue.js"></script>
-  <script src="/static/recorder.js"></script>
-  <script src="/static/wave.js"></script>
-  <script src="/static/textdiff.js"></script>
-  <script src="/static/settings.js"></script>
-  <script src="/static/review.js"></script>
-  <script src="/static/fielddictation.js"></script>
-  <script src="/static/dictation.js"></script>
-  <script src="/static/docrender.js"></script>
-  <script src="/static/documents.js"></script>
-  <script src="/static/guide.js"></script>
-  <script src="/static/printing.js"></script>
-  <script src="/static/app.js"></script>
+  <script src="/static/i18n.js?v=6"></script>
+  <script src="/static/audio.js?v=6"></script>
+  <script src="/static/queue.js?v=6"></script>
+  <script src="/static/recorder.js?v=6"></script>
+  <script src="/static/wave.js?v=6"></script>
+  <script src="/static/textdiff.js?v=6"></script>
+  <script src="/static/settings.js?v=6"></script>
+  <script src="/static/review.js?v=6"></script>
+  <script src="/static/fielddictation.js?v=6"></script>
+  <script src="/static/dictation.js?v=6"></script>
+  <script src="/static/docrender.js?v=6"></script>
+  <script src="/static/followup.js?v=6"></script>
+  <script src="/static/documents.js?v=6"></script>
+  <script src="/static/guide.js?v=6"></script>
+  <script src="/static/printing.js?v=6"></script>
+  <script src="/static/app.js?v=6"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ example when a number spoken as words was turned into digits.
 import re
 import unicodedata
 
-CHECKED_TYPES = ("name", "number", "amount")
+CHECKED_TYPES = ("name", "number", "amount", "date")
 # Marks that suppress a final vowel. Names often lose them when a suffix is
 # added, e.g. Tamil "குமார்" appears inside "குமாருக்கு".
 VIRAMAS = "्்్್"

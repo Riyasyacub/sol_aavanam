@@ -1,0 +1,201 @@
+[
+  {
+    "id": "petition_colloquial_tasmac_ta",
+    "description": "Colloquial Tamil petition with Tanglish loanwords, relative date 'today', and first-person persona",
+    "document_id": "petition",
+    "language": "ta",
+    "reference_date": "2026-12-13",
+    "transcript": "என் பெயர் முருகன், முகவரி காந்தி நகர், சென்னை. தாசில்தார் அவர்களுக்கு இன்று எழுதும் மனு. என் வீட்டு பக்கத்துல இருக்க ஸ்கூலுக்கு பக்கத்துலயே ஒரு டாஸ்மாக் கடை இருக்கு. அதனால ஸ்கூல் பசங்க ஒழுங்கா ஸ்கூலுக்கு போக முடியல. நான் இத நிறைய டைம் கார்ப்பரேஷனுக்கும் போலீஸ் கம்ப்ளைன்ட்டும் கொடுத்துட்டேன். அப்போவுமே எந்த ஆக்ஷன்ஸும் எடுக்கல. தயவுசெய்து அந்த கடையை அங்கிருந்து மாத்தி கொடுங்க.",
+    "expected_values": {
+      "petitioner_name": "முருகன்",
+      "petition_date": "13-12-2026"
+    },
+    "non_empty_fields": [
+      "subject",
+      "grievance_description",
+      "request_details"
+    ],
+    "forbidden_substrings": {
+      "grievance_description": [
+        "பக்கத்துல",
+        "இருக்கு",
+        "முடியல",
+        "ஸ்கூல்",
+        "டைம்",
+        "கம்ப்ளைன்ட்",
+        "ஆக்ஷன்ஸ்",
+        "மனுதாரர்"
+      ],
+      "request_details": [
+        "மனுதாரர்"
+      ]
+    },
+    "ideal_output": {
+      "petitioner_name": "முருகன்",
+      "petitioner_address": "காந்தி நகர், சென்னை",
+      "recipient_designation": "தாசில்தார்",
+      "subject": "பள்ளிக்கு அருகில் அமைந்துள்ள டாஸ்மாக் கடையை இடமாற்றம் செய்யக் கோருதல்",
+      "grievance_description": "எனது இல்லத்திற்கு அருகிலுள்ள பள்ளிக்கு அருகிலேயே டாஸ்மாக் மதுபானக் கடை அமைந்துள்ளது. இதனால் பள்ளி மாணவர்கள் சிரமமின்றிப் பள்ளிக்குச் செல்ல இயலாத நிலை ஏற்பட்டுள்ளது. இது குறித்து மாநகராட்சி மற்றும் காவல்துறையில் பலமுறை புகார் அளித்தும் இதுவரை எவ்வித நடவடிக்கையும் எடுக்கப்படவில்லை.",
+      "request_details": "எனவே, பள்ளி மாணவர்களின் நலன் கருதி மேற்படி டாஸ்மாக் கடையை வேறு இடத்திற்கு மாற்ற உரிய நடவடிக்கை எடுக்குமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்.",
+      "petition_place": "சென்னை",
+      "petition_date": "13-12-2026"
+    }
+  },
+  {
+    "id": "rental_partial_date_and_end_date_ta",
+    "description": "Tamil rental dictation with partial date '13th December', missing year, and computed end_date",
+    "document_id": "rental",
+    "language": "ta",
+    "reference_date": "2026-12-13",
+    "transcript": "நான் முருகன், சென்னையில் வசிக்கிறேன். செல்வம் என்பவருக்கு மாத வாடகை 8000 ரூபாய்க்கும், முன்பணம் 30000 ரூபாய்க்கும் 13th December முதல் 11 மாதங்களுக்கு வாடகைக்கு விடுகிறேன். ஒவ்வொரு மாதமும் 5 ஆம் தேதிக்குள் வாடகை தர வேண்டும். 2 மாத முன்னறிவிப்பு.",
+    "expected_values": {
+      "owner_name": "முருகன்",
+      "tenant_name": "செல்வம்",
+      "owner_address": "சென்னை",
+      "monthly_rent": "8000",
+      "advance_amount": "30000",
+      "rent_due_day": "5",
+      "notice_period_months": "2",
+      "term_months": "11",
+      "start_date": "13-12-2026",
+      "end_date": "12-11-2027"
+    },
+    "ideal_output": {
+      "owner_name": "முருகன்",
+      "tenant_name": "செல்வம்",
+      "owner_address": "சென்னை",
+      "monthly_rent": "8000",
+      "advance_amount": "30000",
+      "rent_due_day": "5",
+      "notice_period_months": "2",
+      "term_months": "11",
+      "start_date": "13-12-2026"
+    }
+  },
+  {
+    "id": "rental_relative_next_month_ta",
+    "description": "Follow-up snippet resolving 'next month' relative to December 2026",
+    "document_id": "rental",
+    "language": "ta",
+    "reference_date": "2026-12-13",
+    "only": ["start_date", "term_months"],
+    "transcript": "ஒப்பந்தம் அடுத்த மாதம் 1 ஆம் தேதி தொடங்கி 12 மாதங்களுக்கு இருக்கும்.",
+    "expected_values": {
+      "start_date": "01-01-2027",
+      "term_months": "12",
+      "end_date": "31-12-2027"
+    },
+    "ideal_output": {
+      "start_date": "01-01-2027",
+      "term_months": "12"
+    }
+  },
+  {
+    "id": "police_first_person_colloquial_ta",
+    "description": "Police complaint with 'yesterday' relative date, compound number, and first-person formal tone",
+    "document_id": "police",
+    "language": "ta",
+    "reference_date": "2026-12-13",
+    "transcript": "என் பெயர் செல்வம், வசிப்பிடம் 14-A, பாரதி தெரு, மதுரை. மதுரை நகர காவல் நிலையத்திற்கு நேற்று நடந்த திருட்டு பற்றி புகார் கொடுக்கிறேன். என் வீட்டு வாசல்ல நின்ன என் பைக் காணாம போச்சு. வண்டி நம்பர் TN-58-AB-1234. கண்டுபிடிச்சு கொடுங்க.",
+    "expected_values": {
+      "complainant_name": "செல்வம்",
+      "incident_date": "12-12-2026"
+    },
+    "non_empty_fields": [
+      "subject",
+      "incident_description",
+      "relief_requested"
+    ],
+    "forbidden_substrings": {
+      "incident_description": [
+        "நின்ன",
+        "காணாம போச்சு",
+        "புகார்தாரர்"
+      ],
+      "relief_requested": [
+        "புகார்தாரர்"
+      ]
+    },
+    "ideal_output": {
+      "complainant_name": "செல்வம்",
+      "complainant_address": "14-A, பாரதி தெரு, மதுரை",
+      "police_station_name": "மதுரை நகர காவல் நிலையம்",
+      "police_station_place": "மதுரை",
+      "incident_date": "12-12-2026",
+      "subject": "இருசக்கர வாகனம் திருட்டு குறித்து புகார்",
+      "incident_description": "எனது இல்லத்தின் முன்பு நிறுத்தி வைக்கப்பட்டிருந்த எனது இருசக்கர வாகனம் (TN-58-AB-1234) திருடு போயுள்ளது.",
+      "relief_requested": "எனவே, காணாமல் போன எனது வாகனத்தைக் கண்டுபிடித்துத் தருமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்."
+    }
+  },
+  {
+    "id": "address_change_first_person_ta",
+    "description": "Address change letter with reference number, old/new addresses, and first-person voice",
+    "document_id": "address",
+    "language": "ta",
+    "reference_date": "2026-12-13",
+    "transcript": "நான் அருண், கைபேசி எண் 9876543210. கணக்கு எண் 456789. கோவை கிளை வங்கி மேலாளருக்கு இன்று எழுதும் கடிதம். பழைய முகவரி 10, காந்தி தெரு, கோவை. புதிய முகவரி 25, நேரு நகர், திருச்சி 620001. ஆதார் அட்டை இணைத்துள்ளேன்.",
+    "expected_values": {
+      "applicant_name": "அருண்",
+      "applicant_phone": "9876543210",
+      "reference_number": "456789",
+      "letter_date": "13-12-2026",
+      "address_proof_type": "ஆதார் அட்டை"
+    },
+    "non_empty_fields": [
+      "old_address",
+      "new_address"
+    ],
+    "forbidden_substrings": {
+      "reason": [
+        "விண்ணப்பதாரர்"
+      ]
+    },
+    "ideal_output": {
+      "applicant_name": "அருண்",
+      "applicant_phone": "9876543210",
+      "reference_number": "456789",
+      "recipient_designation": "கிளை மேலாளர்",
+      "recipient_office_name": "வங்கி, கோவை கிளை",
+      "recipient_office_place": "கோவை",
+      "old_address": "10, காந்தி தெரு, கோவை",
+      "new_address": "25, நேரு நகர், திருச்சி 620001",
+      "address_proof_type": "ஆதார் அட்டை",
+      "letter_date": "13-12-2026"
+    }
+  },
+  {
+    "id": "sale_third_person_and_compound_survey_ta",
+    "description": "Sale agreement with compound survey number 112/3, formal third-person title history, and computed balance excluded",
+    "document_id": "sale",
+    "language": "ta",
+    "reference_date": "2026-12-13",
+    "transcript": "வாங்குபவர் ரவி, விற்பவர் குமார். குமாருக்கு இந்த நிலம் அவருடைய தந்தை வழியாகக் கிடைத்தது. சர்வே எண் 112/3. மொத்த விற்பனை விலை 2000000 ரூபாய், முன்பணம் 500000 ரூபாய், சந்தை மதிப்பு 2000000 ரூபாய். 3 மாதத்தில் கிரையம் முடிக்க வேண்டும்.",
+    "expected_values": {
+      "buyer_name": "ரவி",
+      "seller_name": "குமார்",
+      "survey_number": "112/3",
+      "sale_price": "2000000",
+      "advance_amount": "500000",
+      "market_value": "2000000",
+      "completion_period_months": "3"
+    },
+    "non_empty_fields": [
+      "title_history"
+    ],
+    "forbidden_substrings": {
+      "title_history": [
+        "எனது தந்தை"
+      ]
+    },
+    "ideal_output": {
+      "buyer_name": "ரவி",
+      "seller_name": "குமார்",
+      "survey_number": "112/3",
+      "sale_price": "2000000",
+      "advance_amount": "500000",
+      "market_value": "2000000",
+      "completion_period_months": "3",
+      "title_history": "இச்சொத்து விற்பவருக்குப் பூர்வீகமாகத் தந்தை வழியில் பாத்தியப்பட்டதாகும்."
+    }
+  }
+]

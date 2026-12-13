@@ -250,5 +250,5 @@ Sarvam supports it.
 - **Recording limits.** 10 minutes for the main recording and 2 minutes for a
   single box. Stopping mid-sentence and recording again can split the sentence.
 - **Not included.** Login, saved document history, automatic language detection,
-  amounts written in words, and an automated test suite in this repository.
+  amounts written in words, and full test coverage.
 - **Fonts** load from Google Fonts when online; otherwise system fonts are used.

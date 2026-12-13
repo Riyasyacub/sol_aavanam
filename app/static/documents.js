@@ -8,30 +8,37 @@ const Documents = (() => {
   const $ = (id) => document.getElementById(id);
   const cache = new Map();
 
-  let state = load(); // { choice, doc }
+  let state = load(); // { choice, doc, chat, step2 }
   let keyAvailable = false;
   let busy = false;
   let errorCode = null;
+  let lastFailedTurn = null;
   let listLanguage = null; // language the list of formats is showing
+  let currentList = []; // documents in the current screen language
   let builtFor = null; // the document currently on screen
-  let wasConfirmed = null; // tells a fresh confirmation from a page reload
 
   function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(STATE_KEY));
-      if (saved && typeof saved === "object") return saved;
+      if (saved && typeof saved === "object") {
+        return { choice: null, doc: null, chat: null, step2: false, ...saved };
+      }
     } catch { /* nothing saved */ }
-    return { choice: null, doc: null };
+    return { choice: null, doc: null, chat: null, step2: false };
   }
   function save() {
     try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch { /* blocked */ }
   }
 
-  async function request(url, options) {
-    const response = await fetch(url, options);
+  async function request(url, options = {}) {
+    const headers = typeof AppApi !== "undefined"
+      ? AppApi.headers(options.headers)
+      : options.headers;
+    const response = await fetch(url, { ...options, headers });
     const body = await response.json().catch(() => ({}));
     if (!response.ok) {
       const code = typeof body.error === "string" ? body.error : "service_unavailable";
+      if (typeof AppApi !== "undefined") AppApi.handleErrorCode(code);
       throw Object.assign(new Error(code), { code });
     }
     return body;
@@ -62,6 +69,8 @@ const Documents = (() => {
     try {
       const list = await cached(`/api/documents?language=${language}`);
       if (listLanguage !== wanted) return;
+      currentList = list;
+      updateGoalBanner();
       $("document-choices").replaceChildren(...list.map((item) => {
         const input = element("input", {
           type: "radio", name: "document", value: item.id,
@@ -86,35 +95,177 @@ const Documents = (() => {
     }
   }
 
-  async function create() {
-    const draft = Dictation.getDraft();
+  async function updateGoalBanner() {
+    const banner = $("chat-goal-banner");
+    const nameNode = $("chat-goal-name");
+    if (!banner || !nameNode) return;
+    const item = currentList.find((doc) => doc.id === state.choice);
+    banner.hidden = !item;
+    if (!item) {
+      Guide.markFilled({});
+      return;
+    }
+    nameNode.lang = I18n.screenCode();
+    nameNode.textContent = I18n.showingRegional() ? item.localName : item.name;
+
+    const activeValues = state.chat?.type === item.id
+      ? state.chat.values
+      : (state.doc?.type === item.id ? state.doc.values : {});
+    Guide.markFilled(activeValues);
+
+    const countNode = $("chat-goal-count");
+    const fillNode = $("chat-goal-fill");
+    if (!countNode || !fillNode) return;
+    try {
+      const template = await loadTemplate(item.id, I18n.current()?.code || "ta");
+      if (state.choice !== item.id) return;
+      const { filled, total } = FollowUp.requiredProgress(template.fields, activeValues);
+      countNode.textContent = I18n.plain("chatGoalCount")
+        .replace("{filled}", filled)
+        .replace("{total}", total);
+      fillNode.style.width = total > 0 ? `${Math.round((filled / total) * 100)}%` : "0%";
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  function labelsFromTemplate(template) {
+    const regional = I18n.showingRegional();
+    return Object.fromEntries(
+      template.fields.map((f) => [f.key, regional ? f.localLabel : f.label]));
+  }
+
+  async function syncChatView() {
     const type = state.choice;
-    if (state.doc?.edited && !window.confirm(I18n.plain("replaceQuestion"))) return;
+    const chat = state.chat;
+    if (!type && !chat) {
+      FollowUp.renderChat({ chat: null, busy, errorCode });
+      return;
+    }
+    const targetType = chat?.type ?? type;
+    const lang = I18n.showingRegional()
+      ? I18n.current().code
+      : (chat?.language ?? I18n.current()?.code ?? "ta");
+    try {
+      const template = await loadTemplate(targetType, lang);
+      FollowUp.renderChat({
+        chat: state.chat,
+        busy,
+        errorCode,
+        labels: labelsFromTemplate(template),
+        fields: template.fields,
+      });
+    } catch (error) {
+      console.error(error);
+      FollowUp.renderChat({ chat: state.chat, busy, errorCode });
+    }
+  }
+
+  async function submitChatTurn(text, language) {
+    const clean = String(text ?? "").trim();
+    const type = state.choice;
+    if (!type || !clean || busy) return;
+
     busy = true;
     errorCode = null;
+    lastFailedTurn = { text: clean, language };
     update();
     try {
-      await loadTemplate(type, draft.language);
-      const result = await request(`/api/documents/${type}/extract`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ language: draft.language, transcript: draft.text }),
-      });
-      const now = Dictation.getDraft();
-      // Ignore the answer if the text changed while we were waiting.
-      if (now.confirmed && now.text === draft.text) {
-        state.doc = {
-          id: Date.now(), type, language: draft.language, sourceText: draft.text,
-          values: result.values, check: result.check, clauses: {}, edited: false,
-        };
-        save();
+      const template = await loadTemplate(type, language);
+      const existing = state.chat?.type === type && state.chat.language === language
+        ? state.chat
+        : { type, language, sourceText: "", values: {}, check: [], turns: [] };
+
+      const only = existing.turns.length > 0
+        ? FollowUp.missingAskableFields(template.fields, existing.values)
+        : null;
+
+      let result = { values: {}, check: [] };
+      if (only === null || only.length > 0) {
+        const body = { language, transcript: clean };
+        if (only) body.only = only;
+        result = await request(`/api/documents/${type}/extract`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
       }
+
+      const applied = FollowUp.applyTurnExtraction(
+        template, existing.values, existing.check, result.values, result.check);
+
+      state.chat = {
+        type,
+        language,
+        sourceText: existing.sourceText ? `${existing.sourceText} ${clean}` : clean,
+        values: applied.values,
+        check: applied.check,
+        turns: [...existing.turns, { text: clean, added: applied.added }],
+      };
+      lastFailedTurn = null;
+      save();
     } catch (error) {
       console.error(error);
       errorCode = error.code || "network";
     }
     busy = false;
     update();
+  }
+
+  function openDocument() {
+    if (!state.chat) return;
+    const prev = state.doc?.type === state.chat.type &&
+      state.doc?.language === state.chat.language
+      ? state.doc
+      : null;
+    const values = prev?.edited
+      ? { ...state.chat.values, ...prev.values }
+      : { ...state.chat.values };
+    // Preserve any newly extracted values that were blank in an earlier Step 2 visit.
+    if (prev?.edited) {
+      for (const [k, v] of Object.entries(state.chat.values)) {
+        if (!String(prev.values[k] ?? "").trim() && String(v ?? "").trim()) {
+          values[k] = v;
+        }
+      }
+    }
+    state.doc = {
+      id: Date.now(),
+      type: state.chat.type,
+      language: state.chat.language,
+      sourceText: state.chat.sourceText,
+      values,
+      check: state.chat.check,
+      clauses: prev?.clauses ?? {},
+      edited: prev?.edited ?? false,
+    };
+    state.step2 = true;
+    errorCode = null;
+    save();
+    update();
+  }
+
+  function backToChat() {
+    state.step2 = false;
+    errorCode = null;
+    save();
+    update();
+  }
+
+  function resetChat() {
+    state.chat = null;
+    state.doc = null;
+    state.step2 = false;
+    errorCode = null;
+    lastFailedTurn = null;
+    save();
+    update();
+  }
+
+  async function create() {
+    const type = state.choice;
+    if (!state.chat || !type) return;
+    openDocument();
   }
 
   function showMessage() {
@@ -271,52 +422,38 @@ const Documents = (() => {
     }
   }
 
-  // True when the document on file was made from this text and chosen type.
-  const upToDate = (draft) =>
-    state.doc?.type === state.choice && state.doc.language === draft.language &&
-    state.doc.sourceText === draft.text;
-
-  function onConfirmed() {
-    const draft = Dictation.getDraft();
-    // An unchanged document is kept, along with any edits made to it. If it
-    // has edits and needs remaking, create() asks first.
-    if (draft.confirmed && state.choice && keyAvailable && !busy && !upToDate(draft)) {
-      create();
-    }
-  }
+  // Step 2 opens when the user clicks Open document.
+  const isStep2Ready = () => Boolean(state.step2 && state.doc && state.doc.type === state.choice);
+  const hasChatTurns = () => Boolean(state.chat?.turns?.length > 0);
+  const isExtracting = () => busy;
 
   function update() {
-    const draft = Dictation.getDraft();
-    if (!draft.text.trim() && state.doc) { // the user started over
-      state.doc = null;
-      errorCode = null;
-      save();
+    if (!I18n.current()) {
+      $("document-card").hidden = true;
+      return;
     }
-    $("document-card").hidden = !draft.confirmed;
-    if (!I18n.current()) return;
 
     // The choices are on step 1, so they are drawn before anything is confirmed.
     showChoices(I18n.current().code);
+    updateGoalBanner();
+    const locked = busy || hasChatTurns();
     for (const input of $("document-choices").querySelectorAll("input")) {
-      input.disabled = busy;
+      input.disabled = locked;
     }
 
-    // Create the document as soon as the text is confirmed. Wait a moment so
-    // that step 2 is on screen first.
-    if (wasConfirmed === false && draft.confirmed) setTimeout(onConfirmed, 0);
-    wasConfirmed = draft.confirmed;
-    if (!draft.confirmed) return;
+    const ready = isStep2Ready();
+    $("document-card").hidden = !ready;
+    syncChatView();
+
+    document.dispatchEvent(new Event("document-step-changed"));
+    if (!ready) return;
 
     showMessage();
-    const doc = state.doc?.language === draft.language ? state.doc : null;
-    const outdated = Boolean(doc) && !upToDate(draft);
-    // Needed only if creating failed, or the user kept an older document.
-    $("document-chooser").hidden = busy || (Boolean(doc) && !outdated);
-    $("create-button").disabled =
-      !state.choice || !keyAvailable || FieldDictation.isBusy();
+    const doc = state.doc;
+    $("document-chooser").hidden = true;
     $("document-result").hidden = !doc || busy;
     $("document-title").hidden = Boolean(doc) && !busy; // the document's name replaces it
-    $("stale-note").hidden = !outdated;
+    $("stale-note").hidden = true;
     if (doc) showDocument().then(() => relabel(doc));
   }
 
@@ -324,6 +461,14 @@ const Documents = (() => {
   const chosen = () => state.choice;
 
   function init() {
+    $("followup-retry")?.addEventListener("click", () => {
+      if (lastFailedTurn) submitChatTurn(lastFailedTurn.text, lastFailedTurn.language);
+    });
+    $("followup-back")?.addEventListener("click", () => {
+      errorCode = null;
+      lastFailedTurn = null;
+      update();
+    });
     $("create-button").addEventListener("click", create);
     document.addEventListener("draft-changed", update);
     document.addEventListener("language-changed", update);
@@ -336,5 +481,16 @@ const Documents = (() => {
     update();
   }
 
-  return { init, setKeyAvailable, chosen };
+  return {
+    init,
+    setKeyAvailable,
+    chosen,
+    isStep2Ready,
+    hasChatTurns,
+    isExtracting,
+    submitChatTurn,
+    openDocument,
+    backToChat,
+    resetChat,
+  };
 })();

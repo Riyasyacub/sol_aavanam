@@ -31,14 +31,18 @@ const Review = (() => {
     state = { status: "working", original: text, language };
     announce();
     try {
+      const headers = typeof AppApi !== "undefined"
+        ? AppApi.headers({ "Content-Type": "application/json" })
+        : { "Content-Type": "application/json" };
       const response = await fetch("/api/correct", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ language, text }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
         const code = typeof body.error === "string" ? body.error : "service_unavailable";
+        if (typeof AppApi !== "undefined") AppApi.handleErrorCode(code);
         throw Object.assign(new Error(code), { code });
       }
       if (mine !== request) return;
