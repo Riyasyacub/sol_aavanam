@@ -27,7 +27,7 @@ def _estimated_cost_inr(method: str, path: str) -> float:
         return 0.0
     if path == "/api/transcribe":
         return 0.50
-    if path in ("/api/correct", "/api/templates/draft", "/api/speech/tts") or path.endswith(
+    if path in ("/api/correct", "/api/templates/draft", "/api/templates/recommend", "/api/speech/tts") or path.endswith(
         ("/extract", "/session", "/answer")
     ):
         return 0.25

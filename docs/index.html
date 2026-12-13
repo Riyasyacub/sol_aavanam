@@ -6,7 +6,7 @@
   <title>Sol Aavanam (சொல் ஆவணம்) — Evaluation Hub & Interactive Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;700&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -32,7 +32,7 @@
       <h1>Speak in your own language. Get a typed, print-ready document.</h1>
       <p class="lead">
         A voice-first regional document drafting system for <strong>Tamil, Telugu, Hindi &amp; Kannada</strong> —
-        turning colloquial dictation and follow-up voice answers into grounded, formal legal and civic documents
+        turning colloquial dictation and further voice turns into grounded, formal legal and civic documents
         for typing centres, e-Sevai operators, and citizens.
       </p>
       <div class="cta-row">
@@ -68,7 +68,7 @@
     <div class="container">
       <h2>Interactive Prototype</h2>
       <p class="sub">
-        Test the core Sol Aavanam workflow right here in your browser: colloquial dictation → targeted multi-turn follow-up (<code>only</code> missing fields) → grounded A4 document preview with <em>Check this</em> flags and print-ready PDF export.
+        Test the core Sol Aavanam workflow right here in your browser: colloquial dictation → live extracted fields &amp; checklist → optional 2nd voice turn (<code>only</code> blank fields) → grounded A4 preview and PDF export.
       </p>
 
       <div class="studio">
@@ -94,13 +94,13 @@
             </div>
 
             <div id="demo-followup" class="followup-box" hidden>
-              <h4>2. Multi-Turn Follow-Up (Targeted <code>only</code> Extraction)</h4>
+              <h4>2. Extracted Details &amp; "What to Mention" Checklist</h4>
               <p id="demo-fq-text" style="margin:4px 0;font-weight:700;"></p>
               <p id="demo-fq-en" style="margin:0 0 8px;font-size:0.85rem;color:#475569;"></p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <input id="demo-fq-input" type="text" placeholder="Type or click simulated voice answer..." style="flex:1;min-width:180px;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;">
-                <button id="demo-fq-submit" type="button" class="btn btn-primary btn-sm">Send</button>
-                <button id="demo-fq-skip" type="button" class="btn btn-outline btn-sm">Skip</button>
+                <input id="demo-fq-input" type="text" placeholder="Add another voice/text turn for missing fields..." style="flex:1;min-width:180px;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;">
+                <button id="demo-fq-submit" type="button" class="btn btn-primary btn-sm">Add Turn</button>
+                <button id="demo-fq-skip" type="button" class="btn btn-outline btn-sm">Open Doc As-Is</button>
               </div>
               <div id="demo-fq-quick" class="followup-chips"></div>
             </div>
@@ -153,7 +153,7 @@
           <p>Not an LLM prompt wrapper — engineered around real Indian-language speech, legal boilerplate safety, and arithmetic precision.</p>
           <ul>
             <li><strong>Audio &amp; STT:</strong> Silence compression to ~0.3s + auto quick (≤29s) / batch (&gt;29s) Sarvam routing.</li>
-            <li><strong>Multi-turn extraction:</strong> Live UI (<code>documents.js</code> + <code>followup.js</code>) calls stateless <code>/extract</code> with <code>only</code> missing fields + JS <code>end_date</code> math; backend also provides a compiled LangGraph <code>StateGraph</code> at <code>/session</code> &amp; <code>/answer</code>.</li>
+            <li><strong>Multi-turn extraction:</strong> Live UI (<code>documents.js</code> + <code>followup.js</code>) displays extracted chips &amp; "What to mention" progress; extra user turns call stateless <code>/extract</code> with <code>only</code> blank fields + JS <code>end_date</code> math.</li>
             <li><strong>Grounding &amp; export:</strong> Restores split survey numbers (<code>112/3</code>), virama-aware <em>Check this</em> flags, pure-Python OOXML <code>.docx</code>, and <code>bulbul:v3</code> TTS.</li>
           </ul>
         </article>
@@ -162,10 +162,10 @@
           <span class="rubric-tag">25% · RISKS, LIMITATIONS &amp; MITIGATIONS</span>
           <h3>Disciplined Controls for Legal &amp; AI Risks</h3>
           <ul>
-            <li><strong>Unreviewed formats:</strong> Marked "Draft only"; Tamil-first 5-format lawyer review before paid rollout.</li>
             <li><strong>Role swaps / noise:</strong> <em>Check this</em> badges + source sentences + Read Aloud audio review + 50–100 recording eval set.</li>
-            <li><strong>DPDP Act privacy:</strong> Sarvam training opt-out, ephemeral memory sessions, clear-data controls.</li>
+            <li><strong>DPDP Act privacy:</strong> Sarvam training opt-out, zero transcript DB, clear-data controls.</li>
             <li><strong>Cost abuse:</strong> Per-IP rate limiter, daily INR spending cap &amp; access codes (<code>app/safety.py</code>).</li>
+            <li><strong>Desktop-first POC UX:</strong> Launch on typing-shop desktops first; mobile responsive recording in Phase 2.</li>
           </ul>
         </article>
       </div>

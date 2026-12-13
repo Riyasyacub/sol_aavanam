@@ -172,5 +172,16 @@
   "say_officeAddress": "कार्यालय का पता",
   "say_whatProblem": "समस्या क्या है",
   "say_whatYouWant": "आप क्या चाहते हैं",
-  "say_earlierPetition": "पिछले आवेदन की संख्या"
+  "say_earlierPetition": "पिछले आवेदन की संख्या",
+  "helpChooseTemplate": "समझ नहीं आ रहा? बताइए आपको क्या चाहिए",
+  "helpChoosePrompt": "आपको कौन सा पत्र या दस्तावेज़ चाहिए, बोलिए या टाइप कीजिए:",
+  "helpChooseFind": "सही प्रारूप खोजें",
+  "helpChooseSearching": "सही प्रारूप खोजा जा रहा है…",
+  "helpChooseMatchLabel": "सबसे उपयुक्त",
+  "helpChooseNoMatch": "कोई प्रारूप मेल नहीं खाता। दूसरे तरीके से बताइए, या अपना प्रारूप चिपकाइए।",
+  "cancelType": "रद्द करें",
+  "useThisTemplate": "प्रारूप का उपयोग करें →",
+  "filterOfficial": "आधिकारिक",
+  "filterCommunity": "समुदाय",
+  "visibilityPrivate": "निजी"
 }

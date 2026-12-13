@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import math
 import shutil
+import struct
+import zlib
 from pathlib import Path
 from xml.sax.saxutils import escape
 import zipfile
@@ -19,6 +21,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 SUBMISSION_DIR = ROOT / "submission"
 DOCS_ASSETS_DIR = ROOT / "docs" / "assets"
+FONT_DIR = ROOT / "scripts" / "fonts"
 
 # VC Pitch Deck Palette (inspired by Zacht Studios reference)
 BG_ICE = "F4F5FE"
@@ -44,10 +47,10 @@ SLIDES = [
         "subtitle": "Speak in your own language. Get a typed, print-ready legal or civic document.",
         "mockup_title": "Rental Agreement (Tamil)",
         "mockup_items": [
-            ("Voice Input", "Monthly rent 8000, advance 30000, Gandhi St..."),
-            ("Follow-Up (only)", "Asked: start_date & term_months -> 01-01-2027, 11m"),
-            ("Computed", "end_date: 30-11-2027 | Rs. 8,000 in words"),
-            ("Export Ready", "Check This flags + A4 PDF + OOXML .docx"),
+            ("1. Voice Input", "Monthly rent 8000, advance 30000, Gandhi St..."),
+            ("2. Live Checklist & Turn 2", "User sees missing dates/witnesses & speaks 2nd turn"),
+            ("3. Computed & Grounded", "end_date: 30-11-2027 | Rs. 8,000 in words"),
+            ("4. Export Ready", "Check This flags + A4 PDF + OOXML .docx"),
         ],
         "notes": (
             "Slide 1 (15s): Introduce Sol Aavanam -- voice-first regional document drafting in Tamil, Telugu, "
@@ -137,7 +140,7 @@ SLIDES = [
         "title": "Three pillars turn spoken speech into verified, print-ready documents.",
         "cols": [
             ("01 · Multi-Turn Voice Intake", "ECEBFF",
-             "Speak out of order in Tamil, Telugu, Hindi or Kannada. Browser silence-trimming + stateless follow-up turns ask only missing fields (`only` parameter)."),
+             "Speak out of order in Tamil, Telugu, Hindi or Kannada. Live extracted chips + 'What to mention' checklist show what's filled; add extra voice turns anytime."),
             ("02 · Zero-Invented Boilerplate", "E4E2FC",
              "Fixed legal clauses stay locked in templates. Colloquial speech is rewritten to formal official tone; survey numbers like 112/3 are restored & flagged."),
             ("03 · Print, Word & Audio QA", "D8D4FA",
@@ -155,20 +158,20 @@ SLIDES = [
         "bullets": [
             ("Browser Audio Engineering", "PCM Worklet compresses silences to ~0.3s so natural pauses don't split sentences (10m main / 2m field mic)."),
             ("Smart Sarvam Routing", "saaras:v4 quick STT (<=29s) or automatic batch job polling (>29s) + registrar vocabulary hints + digit-safe grammar diff."),
-            ("Multi-Turn Extraction Flow", "Live UI (documents.js + followup.js) tracks missing fields & calls POST /api/documents/{id}/extract with `only`; backend also includes compiled LangGraph StateGraph (/session & /answer) in flow.py."),
+            ("Multi-Turn Extraction Flow", "Live UI (documents.js + followup.js) displays extracted chips & 'What to mention' progress; user-initiated extra turns call POST /api/documents/{id}/extract with `only` blank fields without overwriting existing values."),
             ("Grounding & Safety Guardrails", "Indic virama-aware 'Check this' flags, source-sentence chips, computed rental end_date, per-IP rate limit, daily INR spend cap & access code."),
         ],
         "panel_title": "Verified Engineering Stack",
         "panel_rows": [
             ("Backend", "FastAPI + SQLite (scrypt) + OOXML .docx"),
             ("AI Models", "saaras:v4 · sarvam-105b · bulbul:v3"),
-            ("Frontend", "Zero-build ES modules (4 Indic UIs)"),
+            ("Frontend", "Zero-build vanilla JavaScript"),
             ("Tests & Evals", "86 pytest + 31 Node + 6/6 offline evals"),
         ],
         "notes": (
-            "Slide 7 (45s): Deep dive on technical depth (25% rubric). Be transparent: the live browser UI uses stateless "
-            "multi-turn /extract calls with `only` field targeting (plus custom template support), while app/flow.py also "
-            "provides a tested LangGraph interrupt/resume endpoint."
+            "Slide 7 (45s): Deep dive on technical depth (25% rubric). Explain accurately that the live UI shows "
+            "extracted chips + 'What to mention' checklist and lets the user speak additional turns via stateless /extract "
+            "with `only` blank fields (no bot-asked follow-up questions in the UI)."
         ),
     },
     {
@@ -198,14 +201,14 @@ SLIDES = [
         "title": "Transparent limitations with concrete architectural & pilot controls.",
         "headers": ["Risk / Limitation", "Why It Matters", "Current Control & Next Step"],
         "rows": [
-            ["Unreviewed legal formats", "Templates come from online samples", "'Draft only' banner; Tamil-only 5-format lawyer review before charging"],
             ["AI role swaps & noisy shops", "Owner/tenant swapped in early test; WER unmeasured", "'Check this' flags, source sentences, Read Aloud TTS & 50-100 audio eval set"],
             ["Citizen PII (DPDP 2027)", "Names/complaints sent to STT/LLM", "Sarvam training opt-out, zero transcript DB, consent & clear-draft controls"],
             ["Single vendor & API drain", "Credit abuse on public demo links", "Per-IP rate limit + daily INR spend cap + access code; modular clients"],
+            ["Desktop-first POC UX", "Walk-in citizens often arrive on mobile phones", "Launch on typing-shop desktops first; responsive mobile recording in Phase 2"],
         ],
         "notes": (
-            "Slide 9 (30s): Address Risks & Challenges (25% rubric) honestly. Judges reward self-awareness paired with "
-            "real engineered controls (rate limit, spend cap, Check This, Read Aloud)."
+            "Slide 9 (30s): Address technical, privacy, and adoption risks honestly, paired with "
+            "engineered controls (Check This flags, Read Aloud, rate limit, daily INR spend cap)."
         ),
     },
     {
@@ -220,7 +223,7 @@ SLIDES = [
         ],
         "phases": [
             ("Weeks 1-2 · Field Discovery", "Visit 10-15 typing centres; collect 5 real shop formats & pricing."),
-            ("Weeks 2-5 · Review & Eval", "Lawyer/native review of Tamil templates + 50-100 recording eval (>=95% key/num accuracy)."),
+            ("Weeks 2-5 · Audio Accuracy Eval", "Benchmark 50-100 noisy shop recordings (>=95% name/number accuracy) & refine UI."),
             ("Weeks 6-9 · Free Shop Pilot", "Deploy in 5 shops; target >=3 weekly active shops & track docs printed/week."),
             ("Weeks 10-12 · Paid Launch", "Convert to Rs. 499/25-doc packs & scale custom template sharing."),
         ],
@@ -236,7 +239,65 @@ SLIDES = [
 # Pure-Python PDF 1.4 Vector Generator (supports rounded-feel visuals, circles, bars)
 # ---------------------------------------------------------------------------
 
-def _pdf_safe(text: str) -> str:
+class _Font:
+    """A TrueType file, with what a PDF needs to embed it (ASCII 32-126 only)."""
+
+    def __init__(self, filename: str, name: str, stem_v: int):
+        self.name, self.stem_v = name, stem_v
+        self.data = data = (FONT_DIR / filename).read_bytes()
+
+        def u16(at: int) -> int:
+            return struct.unpack_from(">H", data, at)[0]
+
+        def s16(at: int) -> int:
+            return struct.unpack_from(">h", data, at)[0]
+
+        tables = {}
+        for i in range(u16(4)):
+            tag, _, offset, _ = struct.unpack_from(">4sIII", data, 12 + 16 * i)
+            tables[tag] = offset
+        head, hhea, hmtx, cmap = (tables[t] for t in (b"head", b"hhea", b"hmtx", b"cmap"))
+        scale = 1000 / u16(head + 18)
+        self.bbox = [round(s16(head + 36 + 2 * i) * scale) for i in range(4)]
+        self.ascent = round(s16(hhea + 4) * scale)
+        self.descent = round(s16(hhea + 6) * scale)
+
+        for i in range(u16(cmap + 2)):
+            platform, encoding, offset = struct.unpack_from(">HHI", data, cmap + 4 + 8 * i)
+            if (platform, encoding) == (3, 1):
+                sub = cmap + offset
+                break
+        else:
+            raise ValueError(f"{filename}: no Windows Unicode character map")
+        seg_bytes = u16(sub + 6)
+        ends, starts = sub + 14, sub + 16 + seg_bytes
+        deltas, ranges = starts + seg_bytes, starts + 2 * seg_bytes
+
+        def glyph(code: int) -> int:
+            for i in range(0, seg_bytes, 2):
+                if u16(ends + i) >= code:
+                    start = u16(starts + i)
+                    if code < start:
+                        return 0
+                    jump = u16(ranges + i)
+                    if not jump:
+                        return (code + u16(deltas + i)) & 0xFFFF
+                    found = u16(ranges + i + jump + 2 * (code - start))
+                    return (found + u16(deltas + i)) & 0xFFFF if found else 0
+            return 0
+
+        metrics = u16(hhea + 34)
+        self.widths = {
+            code: round(u16(hmtx + 4 * min(glyph(code), metrics - 1)) * scale)
+            for code in range(32, 127)
+        }
+
+
+BODY_FONT = _Font("Poppins-Regular.ttf", "Poppins-Regular", 80)
+HEADING_FONT = _Font("PlusJakartaSans-Bold.ttf", "PlusJakartaSans-Bold", 140)
+
+
+def _ascii(text: str) -> str:
     replacements = {
         "\u2014": "--",
         "\u2013": "-",
@@ -253,18 +314,26 @@ def _pdf_safe(text: str) -> str:
     }
     for src, dst in replacements.items():
         text = text.replace(src, dst)
-    cleaned = "".join(ch if 32 <= ord(ch) <= 126 else " " for ch in text)
-    return cleaned.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    return "".join(ch if 32 <= ord(ch) <= 126 else " " for ch in text)
 
 
-def _wrap_text(text: str, max_chars: int) -> list[str]:
+def _pdf_safe(text: str) -> str:
+    return _ascii(text).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+
+def text_width(text: str, size: float, bold: bool = False) -> float:
+    font = HEADING_FONT if bold else BODY_FONT
+    return sum(font.widths[ord(ch)] for ch in _ascii(text)) * size / 1000
+
+
+def _wrap_text(text: str, max_width: float, size: float, bold: bool = False) -> list[str]:
     lines: list[str] = []
     for para in text.split("\n"):
         words = para.split()
         cur = ""
         for w in words:
             candidate = f"{cur} {w}".strip()
-            if len(candidate) <= max_chars:
+            if text_width(candidate, size, bold) <= max_width:
                 cur = candidate
             else:
                 if cur:
@@ -328,12 +397,12 @@ class PdfCanvas:
         )
 
     def centered_text(self, cx: float, y_top: float, s: str, size: float = 12, bold: bool = False, color: str = INK_NAVY):
-        approx_w = len(_pdf_safe(s)) * size * (0.53 if bold else 0.49)
-        self.text(cx - approx_w / 2.0, y_top, s, size=size, bold=bold, color=color)
+        self.text(cx - text_width(s, size, bold) / 2.0, y_top, s, size=size, bold=bold, color=color)
 
     def wrapped(self, x: float, y_top: float, s: str, max_chars: int, size: float = 11, leading: float = 15, bold: bool = False, color: str = INK_SLATE) -> float:
         y = y_top
-        for line in _wrap_text(s, max_chars):
+        # max_chars states the column width, at half an em per character.
+        for line in _wrap_text(s, max_chars * size * 0.5, size, bold):
             self.text(x, y, line, size=size, bold=bold, color=color)
             y += leading
         return y
@@ -349,8 +418,26 @@ def compile_pdf(pages: list[PdfCanvas]) -> bytes:
         objects.append(body)
         return len(objects)
 
-    f1 = add_obj(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
-    f2 = add_obj(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")
+    def embed(font: _Font) -> int:
+        packed = zlib.compress(font.data, 9)
+        file_id = add_obj(
+            f"<< /Length {len(packed)} /Length1 {len(font.data)} /Filter /FlateDecode >>\nstream\n".encode("ascii")
+            + packed + b"\nendstream"
+        )
+        box = " ".join(str(v) for v in font.bbox)
+        descriptor_id = add_obj(
+            f"<< /Type /FontDescriptor /FontName /{font.name} /Flags 32 /FontBBox [{box}] "
+            f"/ItalicAngle 0 /Ascent {font.ascent} /Descent {font.descent} "
+            f"/CapHeight {font.ascent} /StemV {font.stem_v} /FontFile2 {file_id} 0 R >>".encode("ascii")
+        )
+        widths = " ".join(str(font.widths[code]) for code in range(32, 127))
+        return add_obj(
+            f"<< /Type /Font /Subtype /TrueType /BaseFont /{font.name} /FirstChar 32 /LastChar 126 "
+            f"/Widths [{widths}] /Encoding /WinAnsiEncoding /FontDescriptor {descriptor_id} 0 R >>".encode("ascii")
+        )
+
+    f1 = embed(BODY_FONT)
+    f2 = embed(HEADING_FONT)
 
     page_ids: list[int] = []
     pages_id = add_obj(b"")
@@ -416,7 +503,7 @@ def render_deck_pdf() -> bytes:
         elif kind == "mission_violet":
             c.rect(0, 0, W, H, fill=VIOLET_LIGHT)
             c.centered_text(W / 2, 155, s["kicker"], size=11, bold=True, color="E4E2FC")
-            lines = _wrap_text(s["statement"], 44)
+            lines = _wrap_text(s["statement"], 760, 26, True)
             y = 195
             for ln in lines:
                 c.centered_text(W / 2, y, ln, size=26, bold=True, color="FFFFFF")
@@ -454,25 +541,25 @@ def render_deck_pdf() -> bytes:
             c.rect(480, 0, 480, H, fill=VIOLET_LIGHT)
             c.centered_text(240, 95, s["left_kicker"], size=10.5, bold=True, color=VIOLET)
             y = 132
-            for ln in _wrap_text(s["left_q"], 26):
+            for ln in _wrap_text(s["left_q"], 400, 22, True):
                 c.centered_text(240, y, ln, size=22, bold=True, color=INK_NAVY)
                 y += 28
             py = y + 26
             for pt in s["left_points"]:
-                c.rect(48, py, 384, 54, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(48, py, 384, 58, fill=BG_WHITE, stroke=BORDER_SOFT)
                 c.wrapped(62, py + 12, pt, max_chars=45, size=10.5, leading=14, color=INK_SLATE)
-                py += 64
+                py += 68
 
             c.centered_text(720, 95, s["right_kicker"], size=10.5, bold=True, color="E4E2FC")
             y = 132
-            for ln in _wrap_text(s["right_q"], 26):
+            for ln in _wrap_text(s["right_q"], 400, 22, True):
                 c.centered_text(720, y, ln, size=22, bold=True, color="FFFFFF")
                 y += 28
             py = y + 26
             for pt in s["right_points"]:
-                c.rect(528, py, 384, 54, fill=VIOLET, stroke="9D96FF", lw=0.8)
+                c.rect(528, py, 384, 58, fill=VIOLET, stroke="9D96FF", lw=0.8)
                 c.wrapped(542, py + 12, pt, max_chars=45, size=10.5, leading=14, color="FFFFFF")
-                py += 64
+                py += 68
 
         elif kind == "market_circles":
             c.rect(0, 0, W, H, fill=BG_WHITE)
@@ -514,11 +601,11 @@ def render_deck_pdf() -> bytes:
 
             y = 142
             for head, desc in s["bullets"]:
-                c.rect(48, y, 508, 76, fill=BG_WHITE, stroke=BORDER_SOFT)
-                c.rect(48, y, 5, 76, fill=VIOLET)
+                c.rect(48, y, 508, 82, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(48, y, 5, 82, fill=VIOLET)
                 c.text(64, y + 10, head, size=11, bold=True, color=INK_NAVY)
                 c.wrapped(64, y + 27, desc, max_chars=66, size=9.5, leading=13, color=INK_SLATE)
-                y += 86
+                y += 88
 
             c.rect(620, 88, 300, 380, fill=INK_NAVY, stroke="B4AEFF", lw=1.5)
             c.text(642, 112, s["panel_title"], size=14, bold=True, color="FFFFFF")
@@ -653,11 +740,11 @@ def render_brief_pdf() -> bytes:
          "Sell TO the typist instead of fighting them. Shops paste existing formats -> AI extracts blanks without rewriting boilerplate -> "
          "public templates earn usage credits in SQLite. Packs from Rs. 499/25 docs vs Rs. 1,899+ online portals."),
         ("Technical Depth (25%)", INK_NAVY,
-         "Browser PCM silence compression (~0.3s) + smart Sarvam quick/batch STT (saaras:v4) + live UI multi-turn /extract with `only` missing fields "
-         "(plus compiled LangGraph StateGraph at /session & /answer) + 112/3 survey restore, virama-aware Check This flags, OOXML .docx & bulbul:v3 TTS."),
+         "Browser PCM silence compression (~0.3s) + smart Sarvam quick/batch STT (saaras:v4) + multi-turn /extract with `only` blank fields "
+         "driven by live UI chips & 'What to mention' checklist + 112/3 survey restore, virama-aware Check This flags, OOXML .docx & bulbul:v3 TTS."),
         ("Risks & Mitigation (25%)", AMBER_ACCENT,
-         "Draft-only posture pending Tamil lawyer review; Check This + source sentences + Read Aloud audio review to catch role swaps; "
-         "DPDP-ready zero transcript DB + Sarvam training opt-out; per-IP rate limiter + daily INR spending cap."),
+         "Check This flags + source sentences + Read Aloud audio review to catch AI role swaps or noise; "
+         "DPDP-ready zero transcript DB + Sarvam training opt-out; per-IP rate limiter + daily INR spending cap; desktop-first pilot."),
     ]
     for head, col, body in pillars:
         p1.rect(36, y, W - 72, 86, fill=BG_WHITE, stroke=BORDER_SOFT, lw=0.7)
@@ -672,7 +759,7 @@ def render_brief_pdf() -> bytes:
     for st in [
         "Automated Tests: 86 Python tests (pytest) + 31 JavaScript unit tests (node --test) = 117/117 passing.",
         "Extraction Evals: 6-case eval suite testing colloquial Tanglish -> formal tone, IST dates & survey numbers.",
-        "Zero-Build Frontend: Vanilla HTML/CSS/ES modules; dual English + Tamil/Telugu/Hindi/Kannada UI.",
+        "Zero-Build Frontend: Vanilla HTML, CSS and JavaScript; dual English + Tamil/Telugu/Hindi/Kannada UI.",
     ]:
         p1.text(44, y, f"* {st}", size=9.5, color=INK_NAVY)
         y += 15
@@ -692,22 +779,22 @@ def render_brief_pdf() -> bytes:
     demo_steps = [
         ("0:00 - 0:40 | Problem", "Explain the two-person registrar-office typing bottleneck and unit economics (Rs. 3-5 AI cost vs Rs. 20-100+ typist fee)."),
         ("0:40 - 1:30 | Speak Out of Order", "Select Tamil + House Rental Agreement. Dictate rent, advance, and parties -- omitting start_date & witnesses."),
-        ("1:30 - 2:20 | Multi-Turn Follow-Up", "Speak missing start_date & term ('next month 1st for 11 months'); UI calls /extract with `only` missing fields and computes end_date."),
+        ("1:30 - 2:20 | 2nd Voice Turn", "Show live extracted chips & 'What to mention' checklist; add a 2nd voice turn ('next month 1st for 11 months') via /extract with `only` blank fields & computed end_date."),
         ("2:20 - 3:10 | Grounded Preview", "Show calculated end_date, Indian rupees in words, 'Check this' grounding badges, source sentences & Read Aloud (bulbul:v3)."),
         ("3:10 - 4:00 | Export & Typist Edge", "Show Print/PDF + .docx export + Paste-Your-Own-Format custom template + 12-week pilot roadmap."),
     ]
     for head, desc in demo_steps:
-        p2.rect(36, y, W - 72, 44, fill=BG_ICE, stroke=BORDER_SOFT, lw=0.6)
+        p2.rect(36, y, W - 72, 48, fill=BG_ICE, stroke=BORDER_SOFT, lw=0.6)
         p2.text(46, y + 8, head, size=9.8, bold=True, color=INK_NAVY)
         p2.wrapped(46, y + 23, desc, max_chars=88, size=9.2, leading=12.5, color=INK_SLATE)
-        y += 50
+        y += 53
 
     y += 14
     p2.text(36, y, "5. KEY MODULES IN REPOSITORY", size=12, bold=True, color=VIOLET)
     y += 20
     modules = [
-        ("app/static/documents.js & followup.js", "Live UI multi-turn voice intake calling /extract with `only` missing fields, progress bar & JS end_date."),
-        ("app/flow.py & app/sessions_api.py", "Optional backend LangGraph StateGraph (interrupt/resume) & InMemorySaver session endpoints (/session, /answer)."),
+        ("app/static/documents.js & followup.js", "Live UI multi-turn voice intake showing extracted chips, 'What to mention' progress, /extract `only` turns & JS end_date."),
+        ("app/flow.py & app/sessions_api.py", "Optional backend LangGraph StateGraph endpoints (/session, /answer) kept in codebase alongside stateless /extract."),
         ("app/grounding.py", "Survey number restoration (112/3), Indic virama-aware Check This flags, source-sentence attribution."),
         ("app/extraction.py & correction.py", "Sarvam-105B JSON extraction, formal persona rewriting, digit-preserving grammar diff."),
         ("app/sarvam.py & sarvam_batch.py", "Smart <=29s quick STT vs >29s batch job orchestration with exponential backoff polling."),
@@ -765,8 +852,8 @@ _THEME_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
       <a:folHlink><a:srgbClr val="8A80FF"/></a:folHlink>
     </a:clrScheme>
     <a:fontScheme name="SolAavanamVC">
-      <a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
-      <a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
+      <a:majorFont><a:latin typeface="Plus Jakarta Sans"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
+      <a:minorFont><a:latin typeface="Poppins"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
     </a:fontScheme>
     <a:fmtScheme name="SolAavanamVC">
       <a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>
@@ -827,11 +914,12 @@ def _shape(
         chunks = []
         for text, sz_pt, bold, color in paragraphs:
             b_attr = ' b="1"' if bold else ""
+            face = "Plus Jakarta Sans" if bold or sz_pt >= 16 else "Poppins"
             chunks.append(
                 f'<a:p><a:pPr marL="0" indent="0" algn="{align}"><a:spcAft><a:spcPts val="350"/></a:spcAft></a:pPr>'
                 f'<a:r><a:rPr lang="en-US" sz="{sz_pt * 100}"{b_attr} dirty="0">'
                 f'<a:solidFill><a:srgbClr val="{color}"/></a:solidFill>'
-                f'<a:latin typeface="Calibri"/><a:cs typeface="Calibri"/>'
+                f'<a:latin typeface="{face}"/><a:cs typeface="{face}"/>'
                 f'</a:rPr><a:t>{escape(text)}</a:t></a:r></a:p>'
             )
         p_xml = "".join(chunks)
@@ -853,10 +941,11 @@ def _table(shape_id: int, x_pt: float, y_pt: float, col_widths_pt: list[float], 
 
     def cell(txt: str, fill: str, sz: int, bold: bool, color: str) -> str:
         b_attr = ' b="1"' if bold else ""
+        face = "Plus Jakarta Sans" if bold else "Poppins"
         return (
             f'<a:tc><a:txBody><a:bodyPr wrap="square" lIns="60000" tIns="45000" rIns="60000" bIns="45000"/>'
             f'<a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="{sz * 100}"{b_attr}>'
-            f'<a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:rPr><a:t>{escape(txt)}</a:t></a:r></a:p></a:txBody>'
+            f'<a:solidFill><a:srgbClr val="{color}"/></a:solidFill><a:latin typeface="{face}"/><a:cs typeface="{face}"/></a:rPr><a:t>{escape(txt)}</a:t></a:r></a:p></a:txBody>'
             f'<a:tcPr><a:solidFill><a:srgbClr val="{fill}"/></a:solidFill></a:tcPr></a:tc>'
         )
 

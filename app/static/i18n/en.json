@@ -367,5 +367,11 @@
   "savedInBrowser": "Saved in browser",
   "useThisTemplate": "Use template →",
   "fieldsWord": "fields",
-  "changeTemplate": "Change template"
+  "changeTemplate": "Change template",
+  "helpChooseTemplate": "Not sure? Speak what you need",
+  "helpChoosePrompt": "Say or type what letter or document you need:",
+  "helpChooseFind": "Find matching template",
+  "helpChooseSearching": "Finding the right template…",
+  "helpChooseMatchLabel": "Best match",
+  "helpChooseNoMatch": "No template matches that. Try describing it differently, or paste your own format."
 }

@@ -172,5 +172,16 @@
   "say_officeAddress": "ಕಚೇರಿ ವಿಳಾಸ",
   "say_whatProblem": "ಸಮಸ್ಯೆ ಏನು",
   "say_whatYouWant": "ನಿಮಗೆ ಏನು ಬೇಕು",
-  "say_earlierPetition": "ಹಿಂದಿನ ಅರ್ಜಿ ಸಂಖ್ಯೆ"
+  "say_earlierPetition": "ಹಿಂದಿನ ಅರ್ಜಿ ಸಂಖ್ಯೆ",
+  "helpChooseTemplate": "ಯಾವುದೆಂದು ತಿಳಿಯುತ್ತಿಲ್ಲವೇ? ನಿಮಗೆ ಏನು ಬೇಕು ಎಂದು ಹೇಳಿ",
+  "helpChoosePrompt": "ನಿಮಗೆ ಯಾವ ಪತ್ರ ಅಥವಾ ದಾಖಲೆ ಬೇಕು ಎಂದು ಹೇಳಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ:",
+  "helpChooseFind": "ಹೊಂದುವ ಮಾದರಿಯನ್ನು ಹುಡುಕಿ",
+  "helpChooseSearching": "ಸರಿಯಾದ ಮಾದರಿಯನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+  "helpChooseMatchLabel": "ಉತ್ತಮ ಹೊಂದಾಣಿಕೆ",
+  "helpChooseNoMatch": "ಹೊಂದುವ ಮಾದರಿ ಇಲ್ಲ. ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಹೇಳಿ, ಅಥವಾ ನಿಮ್ಮ ಸ್ವಂತ ಮಾದರಿಯನ್ನು ಅಂಟಿಸಿ.",
+  "cancelType": "ರದ್ದುಮಾಡಿ",
+  "useThisTemplate": "ಮಾದರಿಯನ್ನು ಬಳಸಿ →",
+  "filterOfficial": "ಅಧಿಕೃತ",
+  "filterCommunity": "ಸಮುದಾಯ",
+  "visibilityPrivate": "ಖಾಸಗಿ"
 }

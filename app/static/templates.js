@@ -166,6 +166,173 @@ const Templates = (() => {
     render();
   }
 
+  // ---- LLM Voice Template Finder ("Not sure which template?") ----
+  let finderOpen = false;
+  let finderBusy = false;
+  let finderError = null;
+  let recommendation = null; // { recommended, alternatives, reason }
+
+  function localSummariesFor(language) {
+    try {
+      const saved = JSON.parse(localStorage.getItem("customTemplates") || "[]");
+      if (!Array.isArray(saved)) return [];
+      return saved
+        .filter((t) => t.language === language)
+        .slice(0, 10)
+        .map((t) => ({
+          id: t.id,
+          name: t.name,
+          fields: (t.fields || []).slice(0, 8).map((f) => f.label || f.key),
+        }));
+    } catch { return []; }
+  }
+
+  function renderFinder() {
+    const panel = $("help-choose-panel");
+    const btn = $("help-choose-btn");
+    if (!panel || !btn) return;
+    panel.hidden = !finderOpen;
+    btn.setAttribute("aria-expanded", finderOpen ? "true" : "false");
+    if (!finderOpen) return;
+
+    const input = $("help-choose-input");
+    $("help-choose-find").disabled = finderBusy || !input.value.trim();
+    $("help-choose-close").disabled = finderBusy;
+    $("help-choose-loading").hidden = !finderBusy;
+
+    const errNode = $("help-choose-error");
+    errNode.hidden = !finderError;
+    if (finderError) I18n.setText(errNode, `err_${finderError}`);
+
+    const matchCard = $("help-choose-match");
+    const noneBox = $("help-choose-none");
+    const rec = recommendation?.recommended;
+
+    if (!recommendation) {
+      matchCard.hidden = true;
+      noneBox.hidden = true;
+      return;
+    }
+
+    if (!rec) {
+      matchCard.hidden = true;
+      noneBox.hidden = false;
+      noneBox.textContent = recommendation.reason || I18n.plain("helpChooseNoMatch");
+      return;
+    }
+
+    noneBox.hidden = true;
+    matchCard.hidden = false;
+    const regional = I18n.showingRegional();
+    $("help-match-name").textContent = regional ? (rec.localName || rec.name) : rec.name;
+    $("help-match-reason").textContent = recommendation.reason || "";
+
+    const originBadge = $("help-match-origin");
+    if (rec.origin === "community") {
+      const prefix = I18n.plain("filterCommunity") || "Community";
+      originBadge.textContent = rec.shop_name ? `${prefix} · ${rec.shop_name}` : prefix;
+      originBadge.className = "dir-badge is-public";
+    } else if (rec.origin === "official") {
+      I18n.setText(originBadge, "filterOfficial");
+      originBadge.className = "dir-badge is-official";
+    } else {
+      I18n.setText(originBadge, "visibilityPrivate");
+      originBadge.className = "dir-badge";
+    }
+
+    const altsBox = $("help-match-alts");
+    const alts = recommendation.alternatives || [];
+    altsBox.hidden = alts.length === 0;
+    altsBox.replaceChildren(
+      ...alts.map((alt) => {
+        const chip = el("button", { type: "button", className: "secondary help-alt-chip" },
+          regional ? (alt.localName || alt.name) : alt.name);
+        chip.addEventListener("click", () => pickRecommended(alt.id));
+        return chip;
+      }));
+  }
+
+  function pickRecommended(id) {
+    const language = I18n.current()?.code || "ta";
+    finderOpen = false;
+    recommendation = null;
+    finderError = null;
+    renderFinder();
+    Documents.selectTemplate(id, language);
+  }
+
+  async function findMatch(overrideText) {
+    const input = $("help-choose-input");
+    const query = String(overrideText ?? input.value).trim();
+    const language = I18n.current()?.code || "ta";
+    if (!query || finderBusy) return;
+
+    finderBusy = true;
+    finderError = null;
+    recommendation = null;
+    renderFinder();
+    try {
+      const headers = typeof AppApi !== "undefined"
+        ? AppApi.headers({ "Content-Type": "application/json" })
+        : { "Content-Type": "application/json" };
+      const res = await fetch("/api/templates/recommend", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          language,
+          query,
+          screen_language: I18n.screenCode(),
+          local_summaries: localSummariesFor(language),
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const code = typeof body.error === "string" ? body.error : "service_unavailable";
+        if (typeof AppApi !== "undefined") AppApi.handleErrorCode(code);
+        throw Object.assign(new Error(code), { code });
+      }
+      recommendation = body;
+    } catch (error) {
+      console.error(error);
+      finderError = error.code || "network";
+    } finally {
+      finderBusy = false;
+      renderFinder();
+    }
+  }
+
+  function initFinder() {
+    const input = $("help-choose-input");
+    if (!input) return;
+    if (typeof FieldDictation !== "undefined") {
+      FieldDictation.attach(input, {
+        language: () => I18n.current()?.code || "ta",
+        label: "What document do you need?",
+        onDictated: (spoken) => findMatch(spoken),
+      });
+    }
+    $("help-choose-btn")?.addEventListener("click", () => {
+      finderOpen = !finderOpen;
+      finderError = null;
+      renderFinder();
+      if (finderOpen) {
+        if (typeof FieldDictation !== "undefined") FieldDictation.refresh();
+        input.focus();
+      }
+    });
+    $("help-choose-close")?.addEventListener("click", () => {
+      finderOpen = false;
+      finderError = null;
+      renderFinder();
+    });
+    input.addEventListener("input", renderFinder);
+    $("help-choose-find")?.addEventListener("click", () => findMatch());
+    $("help-choose-use")?.addEventListener("click", () => {
+      if (recommendation?.recommended?.id) pickRecommended(recommendation.recommended.id);
+    });
+    renderFinder();
+  }
+
   function init() {
     $("add-template-button")?.addEventListener("click", show);
     $("template-cancel")?.addEventListener("click", close);
@@ -179,6 +346,7 @@ const Templates = (() => {
     $("template-save")?.addEventListener("click", save);
     document.addEventListener("typist-changed", render);
     render();
+    initFinder();
   }
 
   return { init, show, close };

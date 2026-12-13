@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fonts load from Google when online; the system fonts are used otherwise. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Serif+Telugu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Kannada:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/static/styles.css?v=14">
+  <link rel="stylesheet" href="/static/styles.css?v=15">
 </head>
 <body>
   <!-- English is written here. The second language fills each data-i18n element. -->
@@ -215,12 +215,42 @@
               <div id="document-choices" class="choices"></div>
             </fieldset>
             <div class="template-add-row">
+              <button id="help-choose-btn" type="button" class="secondary help-choose-pill" aria-expanded="false" aria-controls="help-choose-panel">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="12" rx="3"/>
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>
+                </svg>
+                <span data-i18n="helpChooseTemplate">Not sure? Speak what you need</span>
+              </button>
               <a id="browse-templates-link" href="/templates" class="browse-link-pill">
                 <span data-i18n="browseTemplates">Browse all templates</span>
                 <span id="browse-templates-count" hidden></span> →
               </a>
               <button id="add-template-button" type="button" class="link">
                 + <span data-i18n="addCustomTemplate">Paste your own format</span></button>
+            </div>
+            <div id="help-choose-panel" class="help-choose-panel" hidden>
+              <p class="hint" data-i18n="helpChoosePrompt">Describe the letter or document you want to create (speak using the mic or type):</p>
+              <textarea id="help-choose-input" rows="2" maxlength="1500" placeholder="e.g. Someone stole my bike near the bus stand yesterday"></textarea>
+              <div class="help-choose-actions">
+                <button id="help-choose-close" type="button" class="secondary" data-i18n="cancelType">Cancel</button>
+                <button id="help-choose-find" type="button" class="primary" disabled data-i18n="helpChooseFind">Find matching template</button>
+              </div>
+              <p id="help-choose-loading" class="hint" role="status" hidden data-i18n="helpChooseSearching">Finding the right template…</p>
+              <p id="help-choose-error" class="bad-text" role="alert" hidden></p>
+              <div id="help-choose-match" class="help-choose-match" hidden>
+                <div class="help-match-head">
+                  <span class="help-match-kicker" data-i18n="helpChooseMatchLabel">Best match</span>
+                  <span id="help-match-origin" class="dir-badge"></span>
+                </div>
+                <strong id="help-match-name" class="help-match-name"></strong>
+                <p id="help-match-reason" class="hint"></p>
+                <div class="help-match-foot">
+                  <button id="help-choose-use" type="button" class="primary" data-i18n="useThisTemplate">Use template →</button>
+                </div>
+                <div id="help-match-alts" class="help-match-alts" hidden></div>
+              </div>
+              <p id="help-choose-none" class="notice" hidden></p>
             </div>
             <p id="choose-type-note" class="hint" role="status" hidden>
               <span data-i18n="chooseFirst">Choose a document at the top to continue.</span></p>
@@ -457,14 +487,14 @@
   <script src="/static/review.js?v=7"></script>
   <script src="/static/fielddictation.js?v=9"></script>
   <script src="/static/dictation.js?v=9"></script>
-  <script src="/static/docrender.js?v=14"></script>
-  <script src="/static/readaloud.js?v=14"></script>
-  <script src="/static/followup.js?v=14"></script>
-  <script src="/static/documents.js?v=14"></script>
-  <script src="/static/templates.js?v=14"></script>
-  <script src="/static/typists.js?v=14"></script>
-  <script src="/static/guide.js?v=14"></script>
-  <script src="/static/printing.js?v=14"></script>
-  <script src="/static/app.js?v=14"></script>
+  <script src="/static/docrender.js?v=15"></script>
+  <script src="/static/readaloud.js?v=15"></script>
+  <script src="/static/followup.js?v=15"></script>
+  <script src="/static/documents.js?v=15"></script>
+  <script src="/static/templates.js?v=15"></script>
+  <script src="/static/typists.js?v=15"></script>
+  <script src="/static/guide.js?v=15"></script>
+  <script src="/static/printing.js?v=15"></script>
+  <script src="/static/app.js?v=15"></script>
 </body>
 </html>

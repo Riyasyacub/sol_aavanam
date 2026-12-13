@@ -172,5 +172,16 @@
   "say_officeAddress": "కార్యాలయ చిరునామా",
   "say_whatProblem": "సమస్య ఏమిటి",
   "say_whatYouWant": "ఏమి చేయాలని కోరుతున్నారు",
-  "say_earlierPetition": "గత అర్జీ నంబర్"
+  "say_earlierPetition": "గత అర్జీ నంబర్",
+  "helpChooseTemplate": "ఏది ఎంచుకోవాలో తెలియదా? మీకు ఏమి కావాలో చెప్పండి",
+  "helpChoosePrompt": "మీకు ఏ లేఖ లేదా పత్రం కావాలో చెప్పండి లేదా టైప్ చేయండి:",
+  "helpChooseFind": "సరిపోయే నమూనాను వెతకండి",
+  "helpChooseSearching": "సరైన నమూనాను వెతుకుతోంది…",
+  "helpChooseMatchLabel": "ఉత్తమ ఎంపిక",
+  "helpChooseNoMatch": "సరిపోయే నమూనా లేదు. మరో విధంగా చెప్పండి, లేదా మీ సొంత నమూనాను అతికించండి.",
+  "cancelType": "రద్దు చేయి",
+  "useThisTemplate": "నమూనాను వాడండి →",
+  "filterOfficial": "అధికారిక",
+  "filterCommunity": "సంఘం",
+  "visibilityPrivate": "ప్రైవేట్"
 }
