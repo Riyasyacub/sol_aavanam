@@ -2,7 +2,7 @@
 
 const SCENARIOS = {
   rental_ta: {
-    label: "Tamil — House Rental Agreement (Follow-Up Demo)",
+    label: "Tamil — House Rental Agreement (Second Turn Demo)",
     language: "ta",
     docTitle: "வீட்டு வாடகை ஒப்பந்தப் பத்திரம்",
     transcript:
@@ -32,8 +32,8 @@ const SCENARIOS = {
     questions: [
       {
         id: "period",
-        prompt: "ஒப்பந்தம் எப்போது தொடங்குகிறது, எத்தனை மாதங்களுக்கு?",
-        promptEn: "When does the agreement start, and for how many months?",
+        prompt: "இன்னும் சொல்ல வேண்டியது: தொடக்கத் தேதி, எத்தனை மாதங்கள்",
+        promptEn: "Still to mention: start date, number of months",
         quickReplyLabel: "Speak: 'அடுத்த மாதம் 1 ஆம் தேதி முதல் 11 மாதங்களுக்கு'",
         quickReplyText: "அடுத்த மாதம் 1 ஆம் தேதி முதல் 11 மாதங்களுக்கு",
         apply: () => ({
@@ -48,14 +48,14 @@ const SCENARIOS = {
           },
           end_date: {
             reason: "Auto-computed in code: start_date + 11 months - 1 day",
-            source: "Computed deterministically (app/follow_up.py)",
+            source: "Computed deterministically (app/static/followup.js)",
           },
         },
       },
       {
         id: "witnesses",
-        prompt: "சாட்சிகள் இருவரின் பெயர்கள் என்ன?",
-        promptEn: "Who are the two witnesses?",
+        prompt: "இன்னும் சொல்ல வேண்டியது: இரண்டு சாட்சிகளின் பெயர்கள்",
+        promptEn: "Still to mention: names of the two witnesses",
         quickReplyLabel: "Speak: 'சாட்சிகள் ரவி மற்றும் கார்த்திக்'",
         quickReplyText: "சாட்சிகள் ரவி மற்றும் கார்த்திக்",
         apply: () => ({
@@ -154,8 +154,8 @@ const SCENARIOS = {
     questions: [
       {
         id: "phone",
-        prompt: "உங்கள் கைபேசி எண் என்ன?",
-        promptEn: "What is your phone number?",
+        prompt: "இன்னும் சொல்ல வேண்டியது: உங்கள் கைபேசி எண்",
+        promptEn: "Still to mention: your phone number",
         quickReplyLabel: "Speak: '98765 43210'",
         quickReplyText: "98765 43210",
         apply: () => ({ complainant_phone: "9876543210" }),
@@ -197,8 +197,8 @@ const SCENARIOS = {
     questions: [
       {
         id: "start",
-        prompt: "समझौता किस तारीख से शुरू होगा?",
-        promptEn: "When does the agreement start?",
+        prompt: "अभी बताना बाकी है: समझौता शुरू होने की तारीख",
+        promptEn: "Still to mention: start date of the agreement",
         quickReplyLabel: "Speak: '1 जनवरी 2027 से'",
         quickReplyText: "1 जनवरी 2027 से",
         apply: () => ({ start_date: "01-01-2027", end_date: "30-11-2027" }),

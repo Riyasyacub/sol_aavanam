@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sol Aavanam — Pitch Deck</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap">
   <style>
     :root { --bg:#12153d; --ice:#f4f5fe; --navy:#0f1442; --slate:#474d70; --violet:#6e63f5; --violet-l:#8a80ff; --border:#d8daf0; }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:#fff; min-height:100vh; display:flex; flex-direction:column; }
+    body { margin:0; font-family:'Poppins',system-ui,sans-serif; background:var(--bg); color:#fff; min-height:100vh; display:flex; flex-direction:column; }
+    h1, h2, h3, .kicker, .hero-title, th { font-family:'Plus Jakarta Sans','Poppins',sans-serif; }
     .bar { display:flex; justify-content:space-between; align-items:center; padding:10px 20px; border-bottom:1px solid #2e346b; gap:12px; flex-wrap:wrap; }
     .bar a, .bar button { color:#e2e8f0; background:#1e245c; border:1px solid #3a428a; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:600; cursor:pointer; }
     .bar button.primary { background:var(--violet-l); color:#fff; border-color:var(--violet-l); }
@@ -90,7 +93,7 @@
             <div class="mockup">
               <div class="mockup-head">Rental Agreement (Tamil)</div>
               <div class="mockup-row"><strong>1. Voice Input</strong>Monthly rent 8000, advance 30000, Gandhi Street…</div>
-              <div class="mockup-row"><strong>2. Follow-Up (only)</strong>Asked: start_date &amp; term_months → 01-01-2027, 11m</div>
+              <div class="mockup-row"><strong>2. Live Checklist &amp; Turn 2</strong>User sees missing dates/witnesses &amp; speaks 2nd turn</div>
               <div class="mockup-row"><strong>3. Computed &amp; Grounded</strong>end_date: 30-11-2027 · Check This flags · ₹ in words</div>
               <div class="mockup-row"><strong>4. Print &amp; Export</strong>A4 PDF · OOXML .docx · bulbul:v3 Read Aloud</div>
             </div>
@@ -183,7 +186,7 @@
           <div class="kicker">SOLUTION · THREE CORE CAPABILITIES</div>
           <h1>Three pillars turn spoken speech into verified, print-ready documents.</h1>
           <div class="cards">
-            <div class="card"><h3>01 · Multi-Turn Voice Intake</h3><p>Speak out of order in Tamil, Telugu, Hindi or Kannada. Browser silence trimming + stateless follow-up turns ask only missing fields (<code>only</code> parameter).</p></div>
+            <div class="card"><h3>01 · Multi-Turn Voice Intake</h3><p>Speak out of order in Tamil, Telugu, Hindi or Kannada. Live extracted chips + 'What to mention' checklist show what's filled; add extra voice turns anytime.</p></div>
             <div class="card"><h3>02 · Zero-Invented Boilerplate</h3><p>Fixed legal clauses stay locked in templates. Colloquial speech is rewritten to formal official tone; survey numbers like <code>112/3</code> are restored &amp; flagged.</p></div>
             <div class="card"><h3>03 · Print, Word &amp; Audio QA</h3><p>Live A4 PDF print, Indian lakhs/crores in words, pure-Python OOXML <code>.docx</code> export, and Sarvam <code>bulbul:v3</code> Read Aloud review.</p></div>
           </div>
@@ -198,7 +201,7 @@
             <h2>Purpose-built voice, grounding &amp; safety stack.</h2>
             <div class="card" style="margin-bottom:10px;"><strong>Browser Audio:</strong> PCM Worklet compresses silences to ~0.3s (10m main / 2m field mic).</div>
             <div class="card" style="margin-bottom:10px;"><strong>Smart STT &amp; Grammar:</strong> <code>saaras:v4</code> quick (≤29s) or batch (&gt;29s) + digit-safe word diff.</div>
-            <div class="card" style="margin-bottom:10px;"><strong>Multi-Turn Extraction Flow:</strong> Live UI (<code>documents.js</code> + <code>followup.js</code>) calls stateless <code>/extract</code> with <code>only</code> missing fields; backend also includes compiled LangGraph <code>StateGraph</code> (<code>/session</code> &amp; <code>/answer</code>) in <code>app/flow.py</code>.</div>
+            <div class="card" style="margin-bottom:10px;"><strong>Multi-Turn Extraction Flow:</strong> Live UI (<code>documents.js</code> + <code>followup.js</code>) displays extracted chips &amp; 'What to mention' progress; user-initiated extra turns call stateless <code>/extract</code> with <code>only</code> blank fields without overwriting existing values.</div>
             <div class="card"><strong>Grounding &amp; Safety:</strong> Virama-aware <em>Check this</em> flags, source sentences, per-IP rate limit, daily INR spend cap &amp; access code.</div>
           </div>
           <div class="pane-violet">
@@ -206,12 +209,12 @@
               <div class="mockup-head">Verified Engineering Stack</div>
               <div class="mockup-row"><strong>Backend</strong>FastAPI + SQLite (scrypt) + OOXML .docx</div>
               <div class="mockup-row"><strong>AI Models</strong>saaras:v4 · sarvam-105b · bulbul:v3</div>
-              <div class="mockup-row"><strong>Frontend</strong>Zero-build ES modules (4 Indic UIs)</div>
+              <div class="mockup-row"><strong>Frontend</strong>Zero-build vanilla JavaScript</div>
               <div class="mockup-row"><strong>Verification</strong>86 pytest + 31 Node + 6/6 offline evals</div>
             </div>
           </div>
         </div>`,
-        notes: "Slide 7 (45s): Technical depth (25% rubric). Accurately state that live UI calls stateless /extract with `only`, while app/flow.py also holds the compiled LangGraph StateGraph endpoints."
+        notes: "Slide 7 (45s): Deep dive on technical depth (25% rubric). Note accurately that the live UI shows extracted chips + 'What to mention' checklist and accepts extra voice turns via stateless /extract with `only` blank fields."
       },
       {
         cls: "",
@@ -245,10 +248,10 @@
           <table>
             <thead><tr><th>Risk / Limitation</th><th>Why It Matters</th><th>Current Control &amp; Next Step</th></tr></thead>
             <tbody>
-              <tr><td><strong>Unreviewed legal formats</strong></td><td>Templates come from online samples</td><td>'Draft only' banner; Tamil-only 5-format lawyer review before charging</td></tr>
               <tr><td><strong>AI role swaps &amp; noisy shops</strong></td><td>Owner/tenant swapped in early test; WER unmeasured</td><td><em>Check this</em> flags, source sentences, Read Aloud TTS &amp; 50–100 audio eval set</td></tr>
               <tr><td><strong>Citizen PII (DPDP 2027)</strong></td><td>Names/complaints sent to STT/LLM</td><td>Sarvam training opt-out, zero transcript DB, consent &amp; clear-draft controls</td></tr>
               <tr><td><strong>Single vendor &amp; API drain</strong></td><td>Credit abuse on public demo links</td><td>Per-IP rate limit + daily INR spend cap + access code; modular clients</td></tr>
+              <tr><td><strong>Desktop-first POC UX</strong></td><td>Walk-in citizens often arrive on mobile phones</td><td>Launch on typing-shop desktops first; responsive mobile recording in Phase 2</td></tr>
             </tbody>
           </table>
         </div>`,
@@ -267,7 +270,7 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:0.9rem;">
             <div class="card" style="padding:10px 14px;"><strong>Weeks 1–2 · Field Discovery:</strong> Visit 10–15 typing centres; collect 5 real shop formats &amp; pricing.</div>
-            <div class="card" style="padding:10px 14px;"><strong>Weeks 2–5 · Review &amp; Eval:</strong> Lawyer/native review of Tamil templates + 50–100 recording eval (≥95% name/number accuracy).</div>
+            <div class="card" style="padding:10px 14px;"><strong>Weeks 2–5 · Audio Accuracy Eval:</strong> Benchmark 50–100 noisy shop recordings (≥95% name/number accuracy) &amp; refine UI.</div>
             <div class="card" style="padding:10px 14px;"><strong>Weeks 6–12 · Pilot &amp; Monetize:</strong> 5-shop free pilot (≥3 weekly active) → convert to ₹499/25-doc packs &amp; template credits.</div>
           </div>
         </div>`,
