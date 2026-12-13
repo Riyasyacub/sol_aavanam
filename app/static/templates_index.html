@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Template Library — Sol Aavanam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/static/styles.css?v=13">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand brand-link">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12"/>
+        <path d="M10 17v6M15 12v16M20 15v10M25 10v20M30 17v6"/>
+      </svg>
+      <h1><span data-i18n="appName">Sol Aavanam</span></h1>
+    </a>
+    <div class="toolbar">
+      <div class="view-switch" role="group" aria-label="Screen language">
+        <button id="view-en" type="button" aria-pressed="true">English</button>
+        <button id="view-regional" type="button" aria-pressed="false">…</button>
+      </div>
+      <label class="language-picker">
+        <span><span data-i18n="languageLabel">Regional language</span></span>
+        <select id="language-select" disabled></select>
+      </label>
+      <button id="typist-auth-button" type="button" class="secondary typist-pill" aria-expanded="false" aria-controls="typist-modal">
+        <span id="typist-auth-label" data-i18n="typistSignIn">Typist sign in</span></button>
+      <a href="/" class="nav-pill-link">
+        ← <span data-i18n="backToAssistant">Voice assistant</span></a>
+    </div>
+
+    <section id="typist-modal" class="typist-modal" aria-label="Typist account" hidden>
+      <div class="typist-modal-head">
+        <strong data-i18n="typistPortalTitle">Typist Portal</strong>
+        <button id="typist-modal-close" type="button" class="link"><span data-i18n="closeModal">Close</span></button>
+      </div>
+
+      <div id="typist-auth-view">
+        <div class="typist-tabs" role="tablist">
+          <button id="typist-tab-login" type="button" class="secondary is-active" data-i18n="typistSignIn">Typist sign in</button>
+          <button id="typist-tab-register" type="button" class="secondary" data-i18n="typistRegister">Create account</button>
+        </div>
+        <form id="typist-auth-form" class="typist-form">
+          <div class="field">
+            <label for="typist-username-input" data-i18n="typistUsernameLabel">Username (3-30 lowercase letters/numbers)</label>
+            <input id="typist-username-input" type="text" autocomplete="username" minlength="3" maxlength="30" required>
+          </div>
+          <div id="typist-shop-field" class="field" hidden>
+            <label for="typist-shop-input" data-i18n="typistShopLabel">Typing shop / author name</label>
+            <input id="typist-shop-input" type="text" minlength="2" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="typist-password-input" data-i18n="typistPasswordLabel">Password (6+ characters)</label>
+            <input id="typist-password-input" type="password" autocomplete="current-password" minlength="6" maxlength="128" required>
+          </div>
+          <button id="typist-submit-btn" type="submit" class="primary" data-i18n="typistSignIn">Typist sign in</button>
+        </form>
+      </div>
+
+      <div id="typist-workspace" class="typist-workspace" hidden>
+        <div class="typist-stats">
+          <div>
+            <strong id="typist-shop-title"></strong>
+            <span id="typist-username-tag" class="hint"></span>
+          </div>
+          <div class="typist-credit-pills">
+            <span class="credit-pill"><strong id="typist-credits-value">0</strong> <span data-i18n="typistCreditsShort">credits</span></span>
+            <span class="credit-pill secondary"><strong id="typist-uses-value">0</strong> <span data-i18n="typistUsesWord">uses</span></span>
+          </div>
+        </div>
+        <div class="typist-bar-actions">
+          <a href="/?create=1" class="button-link primary">+ <span data-i18n="typistNewTemplate">New custom template</span></a>
+          <button id="typist-logout-btn" type="button" class="secondary" data-i18n="typistSignOut">Sign out</button>
+        </div>
+        <p id="typist-templates-empty" class="hint" data-i18n="typistNoTemplates">No saved templates yet. Create one and set it Public to earn credits when others use it.</p>
+        <div id="typist-template-list" class="typist-template-list"></div>
+      </div>
+
+      <p id="typist-error" class="bad-text" role="alert" hidden></p>
+    </section>
+  </header>
+
+  <main class="directory-main">
+    <section class="directory-hero">
+      <div>
+        <h2 data-i18n="directoryTitle">Template Library</h2>
+        <p class="hint" data-i18n="directorySubtitle">Search official and community-shared templates. Pick one to fill it by voice.</p>
+      </div>
+      <a href="/?create=1" class="button-link primary">+ <span data-i18n="addCustomTemplate">Paste your own format</span></a>
+    </section>
+
+    <section class="directory-controls">
+      <div class="directory-search-wrap">
+        <input id="dir-search" type="search" placeholder="Search templates, shops, or fields…" aria-label="Search templates">
+      </div>
+      <div class="directory-filters" role="group" aria-label="Filter templates">
+        <button type="button" class="secondary filter-chip is-active" data-filter="all" data-i18n="filterAll">All</button>
+        <button type="button" class="secondary filter-chip" data-filter="official" data-i18n="filterOfficial">Official</button>
+        <button type="button" class="secondary filter-chip" data-filter="community" data-i18n="filterCommunity">Community</button>
+        <button type="button" class="secondary filter-chip" data-filter="mine" data-i18n="filterMine">My templates</button>
+      </div>
+      <label class="directory-sort">
+        <span data-i18n="sortLabel">Sort</span>
+        <select id="dir-sort">
+          <option value="popular" data-i18n="sortPopular">Most used</option>
+          <option value="newest" data-i18n="sortNewest">Newest</option>
+          <option value="az" data-i18n="sortAZ">A–Z</option>
+        </select>
+      </label>
+    </section>
+
+    <p id="dir-summary" class="hint directory-summary"></p>
+    <p id="dir-empty" class="notice" hidden data-i18n="directoryEmpty">No templates matched your search. Try another word or paste your own format.</p>
+    <div id="dir-grid" class="directory-grid"></div>
+  </main>
+
+  <script src="/static/i18n.js?v=13"></script>
+  <script src="/static/settings.js?v=13"></script>
+  <script src="/static/guide.js?v=13"></script>
+  <script src="/static/typists.js?v=13"></script>
+  <script src="/static/templates_index.js?v=13"></script>
+</body>
+</html>

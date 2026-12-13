@@ -90,11 +90,23 @@ async function start() {
   Documents.init();
   Dictation.init();
   Templates.init();
+  if (typeof Typists !== "undefined") Typists.init();
   try {
     await I18n.init(byId("language-select"));
   } catch (error) {
     // English is in the page already, so the app stays usable.
     console.error(error);
+  }
+  if (typeof Typists !== "undefined") await Typists.refresh();
+  const params = new URLSearchParams(window.location.search);
+  const pickedTemplate = params.get("template");
+  if (pickedTemplate) {
+    Documents.selectTemplate?.(pickedTemplate);
+    window.history.replaceState({}, "", "/");
+  }
+  if (params.get("create") === "1") {
+    Templates.show();
+    window.history.replaceState({}, "", "/");
   }
   for (const id of ["status-server", "status-key"]) {
     showStatus(id, "checking");

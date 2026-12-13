@@ -10,7 +10,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 
-RUN useradd --system --no-create-home appuser
+RUN useradd --system --no-create-home appuser \
+    && mkdir -p /srv/data \
+    && chown appuser:appuser /srv/data
 USER appuser
 
 EXPOSE 8000

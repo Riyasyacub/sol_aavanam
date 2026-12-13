@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sol Aavanam — Pitch Deck</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root { --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#475569; --teal:#0f766e; --teal-b:#14b8a6; --indigo:#4f46e5; --amber:#b45309; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:#fff; min-height:100vh; display:flex; flex-direction:column; }
+    .bar { display:flex; justify-content:space-between; align-items:center; padding:10px 20px; border-bottom:1px solid #334155; gap:12px; flex-wrap:wrap; }
+    .bar a, .bar button { color:#e2e8f0; background:#1e293b; border:1px solid #334155; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:0.85rem; font-weight:600; cursor:pointer; }
+    .bar button.primary { background:var(--teal-b); color:#0f172a; border-color:var(--teal-b); }
+    .stage { flex:1; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .slide {
+      width:100%; max-width:1040px; min-height:560px; border-radius:16px; padding:38px 44px;
+      background:#f8fafc; color:var(--ink); border-top:6px solid var(--teal-b);
+      box-shadow:0 24px 60px rgba(0,0,0,0.45); display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .slide.hero { background:linear-gradient(135deg,#0f172a 0%,#1e293b 70%,#0f3d3e 100%); color:#fff; }
+    .badge { display:inline-block; font-size:0.76rem; font-weight:700; letter-spacing:0.06em; padding:5px 12px; border-radius:6px; background:#e2e8f0; color:var(--teal); width:fit-content; }
+    .slide.hero .badge { background:#1e293b; color:#5eead4; }
+    h1 { margin:12px 0 8px; font-size:2rem; line-height:1.18; }
+    .slide.hero h1 { font-size:2.6rem; }
+    .sub { margin:0 0 22px; color:var(--muted); font-size:1.05rem; }
+    .slide.hero .sub { color:#cbd5e1; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:18px; border-top:5px solid var(--teal); color:var(--ink); }
+    .slide.hero .card { background:#1e293b; border-color:#334155; color:#e2e8f0; border-top:none; border-left:5px solid var(--teal-b); }
+    .card h3 { margin:0 0 10px; font-size:1.05rem; }
+    .slide.hero .card h3 { color:#5eead4; }
+    .card ul { margin:0; padding-left:18px; font-size:0.92rem; }
+    .card li { margin-bottom:7px; }
+    .steps { display:flex; flex-direction:column; gap:10px; }
+    .step { display:grid; grid-template-columns:220px 1fr; background:#fff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; }
+    .step-k { background:var(--teal); color:#fff; padding:12px 14px; font-weight:700; font-size:0.92rem; display:flex; align-items:center; }
+    .step:nth-child(even) .step-k { background:#1e293b; }
+    .step-v { padding:12px 16px; font-size:0.92rem; color:#1e293b; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; background:#fff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; }
+    th { background:#0f172a; color:#fff; text-align:left; padding:10px 12px; }
+    td { padding:10px 12px; border-top:1px solid #e2e8f0; vertical-align:top; }
+    tr:nth-child(even) td { background:#f1f5f9; }
+    .foot { display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:12px; border-top:1px solid rgba(148,163,184,0.3); font-size:0.84rem; color:#64748b; }
+    .notes { max-width:1040px; margin:0 auto 24px; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px 18px; color:#cbd5e1; font-size:0.88rem; }
+    @media (max-width:700px) { .step { grid-template-columns:1fr; } .slide { padding:24px; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <a href="./index.html">← Evaluation Hub</a>
+      <a href="./assets/Sol_Aavanam_Pitch_Deck.pdf" download>Download PDF</a>
+      <a href="./assets/Sol_Aavanam_Pitch_Deck.pptx" download>Download .pptx</a>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span id="timer" style="font-variant-numeric:tabular-nums;font-weight:700;color:#5eead4;margin-right:6px;">04:00</span>
+      <button id="t-r1" type="button">Round 1 (4m)</button>
+      <button id="t-r2" type="button">Round 2 (6m)</button>
+      <button id="prev" type="button">← Prev</button>
+      <span id="counter" style="font-size:0.88rem;color:#cbd5e1;padding:0 6px;">1 / 8</span>
+      <button id="next" type="button" class="primary">Next →</button>
+    </div>
+  </div>
+
+  <main class="stage"><div id="slide-host" class="slide"></div></main>
+  <div id="notes-host" class="notes"></div>
+
+  <script>
+    const SLIDES = [
+      {
+        hero: true,
+        badge: "SCALER + WISPR HACKATHON · VOICE-FIRST REGIONAL LEGAL DOCS",
+        title: "Sol Aavanam (சொல் ஆவணம்)",
+        sub: "Speak in your own language. Get a typed, print-ready document.",
+        body: `<div class="cards">
+          <div class="card"><h3>4 Indian Languages</h3><p>Tamil, Telugu, Hindi &amp; Kannada voice dictation and dual-language UI.</p></div>
+          <div class="card"><h3>5 Formats + Custom</h3><p>Rental, Police Complaint, Petition, Sale, Address Change + pasted shop templates.</p></div>
+          <div class="card"><h3>LangGraph + Sarvam AI</h3><p>saaras:v4 STT, sarvam-105b extraction, bulbul:v3 Read Aloud TTS.</p></div>
+          <div class="card"><h3>117 Automated Tests</h3><p>86 pytest + 31 Node.js tests + 6-case offline/live eval suite.</p></div>
+        </div>`,
+        notes: "Hook (20s): Outside every registrar office, taluk office, and police station in India, drafting a regional document takes two people: one dictates, one types. Sol Aavanam lets people speak naturally and get a grounded, print-ready document."
+      },
+      {
+        badge: "25% RUBRIC · PROBLEM & MARKET OPPORTUNITY",
+        title: "The Two-Person Regional Document Bottleneck",
+        sub: "Millions speak Tamil, Telugu, Hindi, or Kannada fluently — very few can type official scripts cleanly.",
+        body: `<div class="cards">
+          <div class="card"><h3>Who Faces This Pain</h3><ul>
+            <li>Citizens needing rental deeds, police complaints, or petitions</li>
+            <li>Regional typing centres, e-Sevai / CSC operators &amp; advocates' clerks</li>
+            <li>Forced to pay a typist, wait in queues, and verify manually</li>
+          </ul></div>
+          <div class="card" style="border-top-color:#b45309"><h3>Why Current Tools Fail</h3><ul>
+            <li>Phone voice typing outputs messy text with no legal structure</li>
+            <li>Online portals (IndiaFilings ₹1,899+GST) target English metro users</li>
+            <li>Speakers talk out of order, omit dates, and use colloquial slang</li>
+          </ul></div>
+          <div class="card" style="border-top-color:#4f46e5"><h3>Unit Economics &amp; Market</h3><ul>
+            <li>Sarvam AI cost: ~₹3–5/doc (7m audio @ ₹0.49/m + &lt;₹0.50 LLM)</li>
+            <li>Typical shop charge: ₹20–₹100+/doc → strong margin</li>
+            <li>10 docs/day × 25 days @ ₹20 = ₹5,000/mo/shop (20 shops = ₹1L/mo)</li>
+          </ul></div>
+        </div>`,
+        notes: "Problem & Market (45s): Emphasize the two-person friction and unit economics: ~₹3-5 Sarvam AI cost vs ₹20-100+ typist fee, with regional typing centres as our immediate beachhead."
+      },
+      {
+        badge: "25% RUBRIC · COMPETITIVE EDGE & ADOPTION POTENTIAL",
+        title: "Sell TO the Typist First — Don't Fight Them",
+        sub: "B2B2C distribution through typing centres, paired with shop-owned custom templates.",
+        body: `<table>
+          <thead><tr><th>Alternative</th><th>What It Does</th><th>Sol Aavanam Edge</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Human Typist</strong></td><td>Knows local formats; slow manual entry</td><td>Makes typists 3× faster; they keep walk-in footfall</td></tr>
+            <tr><td><strong>Phone Voice Typing</strong></td><td>Raw STT text, no legal structure</td><td>Structured fields, fixed clauses, formal rewrite</td></tr>
+            <tr><td><strong>PleadEasy (₹499/mo)</strong></td><td>Voice-to-court-drafts for advocates</td><td>Everyday civic/shop docs across 4 regional languages</td></tr>
+            <tr><td><strong>Online Portals</strong></td><td>₹1,899+GST English metro forms</td><td>Draft-only from ₹20–49; regional-first voice</td></tr>
+            <tr><td><strong>TNREGINET</strong></td><td>Govt deed portal (registrable deeds)</td><td>Covers complaints, petitions, rentals &amp; shop templates</td></tr>
+          </tbody>
+        </table>`,
+        notes: "Competitive Edge (45s): Explain why selling TO typing centres beats consumer ads — they already have footfall and printers. Paste-your-own-format templates create lock-in, and public templates earn usage credits."
+      },
+      {
+        badge: "25% RUBRIC · TECHNICAL DEPTH (1/2)",
+        title: "Voice-First LangGraph Pipeline (Not a Wrapper)",
+        sub: "Client silence trimming, smart batch STT routing, stateful follow-up interviews & deterministic templates.",
+        body: `<div class="steps">
+          <div class="step"><div class="step-k">1. Browser Audio</div><div class="step-v">PCM Worklet + WAV silence trimmer cuts pauses to ~0.3s so pauses don't break sentences (up to 10m main / 2m field mic).</div></div>
+          <div class="step"><div class="step-k">2. Smart STT Routing</div><div class="step-v">Sarvam saaras:v4 quick API (≤29s) or automatic batch job polling (&gt;29s) with registrar vocabulary hints.</div></div>
+          <div class="step"><div class="step-k">3. Reviewed Grammar</div><div class="step-v">Optional word-by-word diff (<code>correction.py</code>); auto-rejects edits that alter digits or drastic length.</div></div>
+          <div class="step"><div class="step-k">4. LangGraph Flow</div><div class="step-v">Stateful <code>StateGraph</code> extracts fields via sarvam-105b, pauses via <code>interrupt()</code> for up to 5 grouped follow-ups, &amp; resumes.</div></div>
+          <div class="step"><div class="step-k">5. Deterministic Output</div><div class="step-v">Fixed template clauses + IST relative dates + computed <code>end_date</code> + Indian lakhs/crores in words + OOXML <code>.docx</code> &amp; A4 PDF.</div></div>
+        </div>`,
+        notes: "Technical Depth 1 (50s): Walk through the 5 pipeline stages. Highlight silence compression, automatic ≤29s vs >29s batch routing, and LangGraph interrupt/resume."
+      },
+      {
+        badge: "25% RUBRIC · TECHNICAL DEPTH (2/2)",
+        title: "Grounding, Safety Guardrails & Engineering Proof",
+        sub: "Built for high-stakes names, survey numbers, boilerplate integrity & safe public hosting.",
+        body: `<div class="cards">
+          <div class="card"><h3>Anti-Hallucination Grounding</h3><ul>
+            <li>Restores split survey numbers (e.g. <code>112/3</code> if LLM drops <code>/3</code>)</li>
+            <li>Indic virama-aware <em>Check this</em> flags + source-sentence attribution</li>
+            <li>Strict sale clauses (forfeiture / double refund) OFF by default</li>
+          </ul></div>
+          <div class="card" style="border-top-color:#b45309"><h3>Security &amp; Cost Controls</h3><ul>
+            <li>Per-IP rate limiter, daily INR spend cap &amp; optional access code</li>
+            <li>Prompt-injection guards on pasted templates (8K chars / 40 fields)</li>
+            <li>Scrypt-hashed typist auth, HttpOnly cookies &amp; credit ledger</li>
+          </ul></div>
+          <div class="card" style="border-top-color:#4f46e5"><h3>Verification &amp; Exports</h3><ul>
+            <li>Pure-Python OOXML <code>.docx</code> builder (zero C dependencies)</li>
+            <li>Sarvam <code>bulbul:v3</code> chunked Read-Aloud audio verification</li>
+            <li>86 Python + 31 JS tests + 6-case eval harness (100% passing)</li>
+          </ul></div>
+        </div>`,
+        notes: "Technical Depth 2 (40s): Highlight survey number restoration (112/3 vs 112), virama-aware Check This flags, and 117 passing tests."
+      },
+      {
+        badge: "25% RUBRIC · RISKS, LIMITATIONS & MITIGATION",
+        title: "Honest Limitations & Concrete Mitigations",
+        sub: "Every legal, AI, privacy, and operational risk has an architectural or rollout control.",
+        body: `<table>
+          <thead><tr><th>Risk / Limitation</th><th>Impact</th><th>Control &amp; Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Unreviewed legal templates</strong></td><td>Wrong clause hurts trust</td><td>'Draft only' notice; Tamil-only 5-format lawyer review before launch</td></tr>
+            <tr><td><strong>AI role swaps &amp; noisy audio</strong></td><td>Silent factual errors</td><td><em>Check this</em> flags, source sentences, Read Aloud TTS &amp; 50–100 audio eval set</td></tr>
+            <tr><td><strong>Citizen privacy (DPDP 2027)</strong></td><td>PII in audio/text</td><td>Sarvam training opt-out, zero transcript DB, consent &amp; clear controls</td></tr>
+            <tr><td><strong>Single vendor &amp; credit drain</strong></td><td>Outage or API abuse</td><td>Rate limit + daily INR spend cap + access code; abstracted client modules</td></tr>
+            <tr><td><strong>Desktop-first POC UX</strong></td><td>Citizens use phones</td><td>Typing-centre desktop pilot first; mobile recording UI in Phase 2</td></tr>
+          </tbody>
+        </table>`,
+        notes: "Risks & Challenges (35s): Be transparent about unreviewed blog templates and unmeasured noisy accuracy, and show the concrete controls already built."
+      },
+      {
+        badge: "LIVE DEMO SCRIPT · ROUND 1 (4 MIN) & ROUND 2 (6 MIN)",
+        title: "Live Demo: Speak → Follow-Up → Print & Export",
+        sub: "Our deck supports the live demo — here is the exact 5-step walkthrough.",
+        body: `<div class="steps">
+          <div class="step"><div class="step-k">1. Pick Format</div><div class="step-v">Select Tamil + House Rental Agreement; show 'What to mention' checklist &amp; English/Tamil UI switch.</div></div>
+          <div class="step"><div class="step-k">2. Speak Naturally</div><div class="step-v">Dictate rent, advance, and parties — intentionally omitting <code>start_date</code> and witnesses.</div></div>
+          <div class="step"><div class="step-k">3. LangGraph Follow-Up</div><div class="step-v">App pauses before Document view, asks missing start date &amp; term → answer by voice.</div></div>
+          <div class="step"><div class="step-k">4. Grounded Preview</div><div class="step-v">Inspect computed <code>end_date</code>, Indian rupees in words, <em>Check this</em> flags &amp; source sentences.</div></div>
+          <div class="step"><div class="step-k">5. Export &amp; Custom</div><div class="step-v">Read Aloud in Tamil (<code>bulbul:v3</code>), print A4 PDF / download <code>.docx</code>, &amp; demo custom template paste.</div></div>
+        </div>`,
+        notes: "Demo Intro (15s): Switch straight to the live app or interactive GitHub Pages simulator to show all 5 steps."
+      },
+      {
+        badge: "EXECUTION ROADMAP · WEEKS 1–12 & LINKS",
+        title: "From Hackathon POC to Revenue-Generating Pilot",
+        sub: "Clear 12-week validation milestones before scaling across languages.",
+        body: `<div class="cards">
+          <div class="card"><h3>Weeks 1–5: Ground Truth</h3><ul>
+            <li>Visit 10–15 typing centres; collect 5 real shop formats</li>
+            <li>Lawyer &amp; native-reader review of Tamil formats</li>
+            <li>50–100 noisy audio eval set (≥95% name/number accuracy)</li>
+          </ul></div>
+          <div class="card" style="border-top-color:#4f46e5"><h3>Weeks 6–12: Pilot &amp; Monetize</h3><ul>
+            <li>Free pilot in 5 shops (target: ≥3 weekly active shops)</li>
+            <li>Track documents printed/week &amp; field edit rate</li>
+            <li>Launch ₹499/25-doc packs &amp; public template credits</li>
+          </ul></div>
+          <div class="card" style="border-top-color:#b45309"><h3>Evaluation Links</h3><ul>
+            <li>Repo: <code>github.com/Riyasyacub/sol_aavanam</code></li>
+            <li>Pages Hub: <code>riyasyacub.github.io/sol_aavanam/</code></li>
+            <li>Local: <code>docker compose up --build</code></li>
+          </ul></div>
+        </div>`,
+        notes: "Closing (15s): Summarize the 12-week path from 5 pilot shops to recurring document packs. Open for Q&A."
+      }
+    ];
+
+    let idx = 0;
+    const host = document.getElementById("slide-host");
+    const notes = document.getElementById("notes-host");
+    const counter = document.getElementById("counter");
+
+    function render() {
+      const s = SLIDES[idx];
+      host.className = "slide" + (s.hero ? " hero" : "");
+      host.innerHTML = `
+        <div>
+          <span class="badge">${s.badge}</span>
+          <h1>${s.title}</h1>
+          <p class="sub">${s.sub}</p>
+          ${s.body}
+        </div>
+        <div class="foot">
+          <span>Sol Aavanam · Scaler + Wispr Hackathon</span>
+          <span>Slide ${idx + 1} / ${SLIDES.length}</span>
+        </div>
+      `;
+      notes.innerHTML = `<strong>Speaker Notes:</strong> ${s.notes}`;
+      counter.textContent = `${idx + 1} / ${SLIDES.length}`;
+    }
+
+    document.getElementById("prev").onclick = () => { idx = Math.max(0, idx - 1); render(); };
+    document.getElementById("next").onclick = () => { idx = Math.min(SLIDES.length - 1, idx + 1); render(); };
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { idx = Math.min(SLIDES.length - 1, idx + 1); render(); }
+      if (e.key === "ArrowLeft") { idx = Math.max(0, idx - 1); render(); }
+    });
+
+    let sec = 240, iv = null;
+    const timerEl = document.getElementById("timer");
+    function startTimer(total) {
+      clearInterval(iv);
+      sec = total;
+      const tick = () => {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        timerEl.textContent = `${m}:${s}`;
+        if (sec > 0) sec--;
+      };
+      tick();
+      iv = setInterval(tick, 1000);
+    }
+    document.getElementById("t-r1").onclick = () => startTimer(240);
+    document.getElementById("t-r2").onclick = () => startTimer(360);
+
+    render();
+  </script>
+</body>
+</html>

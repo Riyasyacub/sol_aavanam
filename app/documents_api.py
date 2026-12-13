@@ -1,13 +1,15 @@
 """HTTP endpoints for document formats and filling them in."""
 from fastapi import APIRouter, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
-from app import documents
+from app import db, documents
+from app.docx_export import DocxExportRequest, build_docx, safe_filename
 from app.extraction import extract_and_check
 from app.grounding import source_sentences
 from app.sarvam_common import SpeechError
 from app.templates_api import validate_custom_structure
+from app.typists_api import current_typist, get_db_path
 
 # A 10-minute dictation is well under this.
 MAX_TRANSCRIPT_CHARS = 15_000
@@ -43,22 +45,44 @@ def list_documents(language: str):
     return documents.list_documents(language)
 
 
+@router.post("/export/docx")
+def export_docx(body: DocxExportRequest):
+    content = build_docx(body)
+    filename = safe_filename(body.title)
+    return Response(
+        content=content,
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
 @router.get("/{document_id}")
-def get_template(document_id: str, language: str):
-    if document_id not in documents.STRUCTURES:
-        return _error("unknown_document", 404)
+def get_template(document_id: str, language: str, request: Request):
     if language not in documents.WORDING:
         return _error("bad_language", 422)
+    if document_id.startswith("custom_"):
+        typist = current_typist(request)
+        viewer_id = typist["id"] if typist else None
+        found = db.get_template_for_viewer(get_db_path(request), document_id, viewer_id)
+        if not found:
+            return _error("unknown_document", 404)
+        return found
+    if document_id not in documents.STRUCTURES:
+        return _error("unknown_document", 404)
     return documents.build_template(document_id, language)
 
 
 @router.post("/{document_id}/extract")
 async def extract(document_id: str, body: ExtractRequest, request: Request):
     if document_id.startswith("custom_"):
-        if body.template is None:
+        typist = current_typist(request)
+        viewer_id = typist["id"] if typist else None
+        db_tpl = db.get_template_for_viewer(get_db_path(request), document_id, viewer_id)
+        raw_tpl = db_tpl if db_tpl is not None else body.template
+        if raw_tpl is None:
             return _error("unknown_document", 404)
         try:
-            structure = validate_custom_structure(body.template)
+            structure = validate_custom_structure(raw_tpl)
         except ValueError:
             return _error("invalid_template", 422)
     else:

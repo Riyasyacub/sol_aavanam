@@ -179,7 +179,24 @@ const DocRender = (() => {
     return pieces;
   }
 
-  return { render, withComputed, depositTooHigh, parseAmount, amountInWords, BLANK };
+  function toSpeechText(pieces, blankWord = "blank") {
+    let clauseNumber = 0;
+    const paragraphs = [];
+    for (const piece of pieces) {
+      if (piece.heading) paragraphs.push(piece.heading);
+      for (const parts of piece.lines) {
+        const prefix = piece.kind === "clauses" ? `${++clauseNumber}. ` : "";
+        const lineText = parts.map((part) => {
+          if (part.blank) return blankWord;
+          return part.text.replace(/_+/g, blankWord);
+        }).join("").trim();
+        if (lineText) paragraphs.push(`${prefix}${lineText}`);
+      }
+    }
+    return paragraphs.join("\n");
+  }
+
+  return { render, toSpeechText, withComputed, depositTooHigh, parseAmount, amountInWords, BLANK };
 })();
 
 if (typeof module !== "undefined") module.exports = DocRender;

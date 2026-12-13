@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fonts load from Google when online; the system fonts are used otherwise. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Serif+Telugu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Kannada:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/static/styles.css?v=9">
+  <link rel="stylesheet" href="/static/styles.css?v=13">
 </head>
 <body>
   <!-- English is written here. The second language fills each data-i18n element. -->
@@ -29,10 +29,62 @@
         <span><span data-i18n="languageLabel">Regional language</span></span>
         <select id="language-select" disabled></select>
       </label>
+      <button id="typist-auth-button" type="button" class="secondary typist-pill" aria-expanded="false" aria-controls="typist-modal">
+        <span id="typist-auth-label" data-i18n="typistSignIn">Typist sign in</span></button>
       <button id="status-button" type="button" aria-expanded="false" aria-controls="status-panel">
         <span class="status-dot" aria-hidden="true"></span>
         <span data-i18n="statusTitle">System status</span></button>
     </div>
+
+    <section id="typist-modal" class="typist-modal" aria-label="Typist account" hidden>
+      <div class="typist-modal-head">
+        <strong data-i18n="typistPortalTitle">Typist Portal</strong>
+        <button id="typist-modal-close" type="button" class="link"><span data-i18n="closeModal">Close</span></button>
+      </div>
+
+      <div id="typist-auth-view">
+        <div class="typist-tabs" role="tablist">
+          <button id="typist-tab-login" type="button" class="secondary is-active" data-i18n="typistSignIn">Typist sign in</button>
+          <button id="typist-tab-register" type="button" class="secondary" data-i18n="typistRegister">Create account</button>
+        </div>
+        <form id="typist-auth-form" class="typist-form">
+          <div class="field">
+            <label for="typist-username-input" data-i18n="typistUsernameLabel">Username (3-30 lowercase letters/numbers)</label>
+            <input id="typist-username-input" type="text" autocomplete="username" minlength="3" maxlength="30" required>
+          </div>
+          <div id="typist-shop-field" class="field" hidden>
+            <label for="typist-shop-input" data-i18n="typistShopLabel">Typing shop / author name</label>
+            <input id="typist-shop-input" type="text" minlength="2" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="typist-password-input" data-i18n="typistPasswordLabel">Password (6+ characters)</label>
+            <input id="typist-password-input" type="password" autocomplete="current-password" minlength="6" maxlength="128" required>
+          </div>
+          <button id="typist-submit-btn" type="submit" class="primary" data-i18n="typistSignIn">Typist sign in</button>
+        </form>
+      </div>
+
+      <div id="typist-workspace" class="typist-workspace" hidden>
+        <div class="typist-stats">
+          <div>
+            <strong id="typist-shop-title"></strong>
+            <span id="typist-username-tag" class="hint"></span>
+          </div>
+          <div class="typist-credit-pills">
+            <span class="credit-pill"><strong id="typist-credits-value">0</strong> <span data-i18n="typistCreditsShort">credits</span></span>
+            <span class="credit-pill secondary"><strong id="typist-uses-value">0</strong> <span data-i18n="typistUsesWord">uses</span></span>
+          </div>
+        </div>
+        <div class="typist-bar-actions">
+          <button id="typist-new-template-btn" type="button" class="primary">+ <span data-i18n="typistNewTemplate">New custom template</span></button>
+          <button id="typist-logout-btn" type="button" class="secondary" data-i18n="typistSignOut">Sign out</button>
+        </div>
+        <p id="typist-templates-empty" class="hint" data-i18n="typistNoTemplates">No saved templates yet. Create one and set it Public to earn credits when others use it.</p>
+        <div id="typist-template-list" class="typist-template-list"></div>
+      </div>
+
+      <p id="typist-error" class="bad-text" role="alert" hidden></p>
+    </section>
 
     <section id="status-panel" class="status-panel" aria-label="System status" hidden>
       <dl class="status">
@@ -91,6 +143,18 @@
         <div id="template-fields-review" class="template-fields-review"></div>
         <h3><span data-i18n="templateTextTitle">Template wording (editable)</span></h3>
         <div id="template-paragraphs" class="template-paragraphs"></div>
+        <div id="template-visibility-row" class="template-visibility-row" hidden>
+          <span class="vis-heading" data-i18n="visibilityLabel">Who can use this template?</span>
+          <label class="vis-choice">
+            <input id="template-vis-private" type="radio" name="template-visibility" value="private" checked>
+            <span data-i18n="visibilityPrivateHint">Private — only your typist account</span>
+          </label>
+          <label class="vis-choice">
+            <input id="template-vis-public" type="radio" name="template-visibility" value="public">
+            <span data-i18n="visibilityPublicHint">Public — community users can use it (+1 credit per document)</span>
+          </label>
+        </div>
+        <p id="template-visibility-guest" class="hint" data-i18n="templateGuestSaveHint">Saves privately in this browser. Sign in as a typist to publish templates publicly and earn credits.</p>
         <div class="actions template-actions">
           <button id="template-back-paste" type="button" class="secondary">
             <span data-i18n="backToEditing">Back to editing</span></button>
@@ -148,6 +212,10 @@
               <div id="document-choices" class="choices"></div>
             </fieldset>
             <div class="template-add-row">
+              <a id="browse-templates-link" href="/templates" class="browse-link-pill">
+                <span data-i18n="browseTemplates">Browse all templates</span>
+                <span id="browse-templates-count" hidden></span> →
+              </a>
               <button id="add-template-button" type="button" class="link">
                 + <span data-i18n="addCustomTemplate">Paste your own format</span></button>
             </div>
@@ -300,18 +368,48 @@
             <span data-i18n="legalWarning">Check the stamp duty and registration rules with the office before you sign.</span></p>
           <p id="deposit-warning" hidden>
             <span data-i18n="depositWarning">The deposit is more than three months' rent. Check whether this is allowed.</span></p>
+          <p id="community-warning" hidden>
+            <span data-i18n="communityTemplateNote">Community template shared by</span>: <strong id="community-author-name"></strong>
+          </p>
         </div>
 
         <div class="print-bar">
-          <button id="print-button" type="button">
-            <span data-i18n="printButton">Print / Save as PDF</span></button>
-          <p class="hint"><span data-i18n="printHint">In the print window, choose your printer or “Save as PDF”. Turn off “Headers and footers”.</span></p>
+          <div class="doc-actions">
+            <button id="print-button" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span data-i18n="printButton">Print / Save as PDF</span>
+            </button>
+            <button id="export-docx-button" type="button" class="secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M12 18v-6"/><polyline points="9 15 12 18 15 15"/>
+              </svg>
+              <span data-i18n="exportWord">Download Word (.docx)</span>
+            </button>
+            <button id="read-aloud-button" type="button" class="secondary read-aloud-btn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <span data-i18n="readAloud">Read aloud</span>
+            </button>
+          </div>
+          <p id="read-aloud-status" class="bad-text" role="status" hidden></p>
+          <p class="hint print-hint"><span data-i18n="printHint">In the print window, choose your printer or “Save as PDF”. Turn off “Headers and footers”.</span></p>
         </div>
 
         <div class="document-layout">
           <div class="details-column">
-            <h3><span data-i18n="detailsTitle">Details</span></h3>
-            <p id="missing-note" class="bad-text"><span data-i18n="blankCount">Required boxes still empty</span>: <strong id="missing-count"></strong></p>
+            <div class="details-head">
+              <h3><span data-i18n="detailsTitle">Details</span></h3>
+              <button id="missing-note" type="button" class="missing-pill"><span data-i18n="blankCount">Required boxes still empty</span>: <strong id="missing-count"></strong></button>
+            </div>
             <details class="help">
               <summary><span data-i18n="help">Help</span></summary>
               <p><span data-i18n="missingFields">Red boxes are required and still empty. Marked * means required.</span></p>
@@ -356,12 +454,14 @@
   <script src="/static/review.js?v=7"></script>
   <script src="/static/fielddictation.js?v=9"></script>
   <script src="/static/dictation.js?v=9"></script>
-  <script src="/static/docrender.js?v=9"></script>
-  <script src="/static/followup.js?v=9"></script>
-  <script src="/static/documents.js?v=9"></script>
-  <script src="/static/templates.js?v=9"></script>
-  <script src="/static/guide.js?v=9"></script>
-  <script src="/static/printing.js?v=9"></script>
-  <script src="/static/app.js?v=9"></script>
+  <script src="/static/docrender.js?v=13"></script>
+  <script src="/static/readaloud.js?v=13"></script>
+  <script src="/static/followup.js?v=13"></script>
+  <script src="/static/documents.js?v=13"></script>
+  <script src="/static/templates.js?v=13"></script>
+  <script src="/static/typists.js?v=13"></script>
+  <script src="/static/guide.js?v=13"></script>
+  <script src="/static/printing.js?v=13"></script>
+  <script src="/static/app.js?v=13"></script>
 </body>
 </html>

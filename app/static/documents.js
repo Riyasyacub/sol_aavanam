@@ -16,7 +16,9 @@ const Documents = (() => {
   let lastFailedTurn = null;
   let listLanguage = null; // language the list of formats is showing
   let currentList = []; // documents in the current screen language
+  const dbTemplates = new Map(); // id -> custom template fetched from DB
   let builtFor = null; // the document currently on screen
+  let lastRendered = null; // { title, language, pieces } for Word export & Read Aloud
 
   function loadCustomTemplates() {
     try {
@@ -28,7 +30,7 @@ const Documents = (() => {
     try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(list)); } catch { /* blocked */ }
   }
   function getCustomTemplate(id) {
-    return loadCustomTemplates().find((item) => item.id === id) ?? null;
+    return dbTemplates.get(id) ?? loadCustomTemplates().find((item) => item.id === id) ?? null;
   }
 
   function load() {
@@ -64,9 +66,16 @@ const Documents = (() => {
   }
   async function loadTemplate(id, language) {
     if (id.startsWith("custom_")) {
-      const custom = getCustomTemplate(id);
-      if (!custom) throw Object.assign(new Error("unknown_document"), { code: "unknown_document" });
-      return custom;
+      const localOrCached = getCustomTemplate(id);
+      if (localOrCached) return localOrCached;
+      try {
+        const fetched = await request(`/api/documents/${id}?language=${language}`);
+        if (fetched?.id) {
+          dbTemplates.set(fetched.id, fetched);
+          return fetched;
+        }
+      } catch { /* fall through */ }
+      throw Object.assign(new Error("unknown_document"), { code: "unknown_document" });
     }
     return cached(`/api/documents/${id}?language=${language}`);
   }
@@ -88,13 +97,48 @@ const Documents = (() => {
     if (listLanguage === wanted) return;
     listLanguage = wanted;
     try {
-      const builtin = await cached(`/api/documents?language=${language}`);
+      const [builtin, dbCustom] = await Promise.all([
+        cached(`/api/documents?language=${language}`),
+        request(`/api/custom-templates?language=${language}`).catch(() => []),
+      ]);
       if (listLanguage !== wanted) return;
-      const custom = loadCustomTemplates()
-        .filter((tpl) => tpl.language === language)
-        .map((tpl) => ({ id: tpl.id, name: tpl.name, localName: tpl.name, custom: true }));
-      const list = [...builtin, ...custom];
-      currentList = list;
+      dbTemplates.clear();
+      const dbItems = (Array.isArray(dbCustom) ? dbCustom : []).map((tpl) => {
+        dbTemplates.set(tpl.id, tpl);
+        return {
+          id: tpl.id,
+          name: tpl.name,
+          localName: tpl.name,
+          custom: true,
+          source: "db",
+          visibility: tpl.visibility,
+          shopName: tpl.shop_name,
+          isOwner: Boolean(tpl.is_owner),
+        };
+      });
+      const localCustom = loadCustomTemplates()
+        .filter((tpl) => tpl.language === language && !dbTemplates.has(tpl.id))
+        .map((tpl) => ({ id: tpl.id, name: tpl.name, localName: tpl.name, custom: true, isOwner: true }));
+      const allCustom = [...dbItems, ...localCustom];
+      currentList = [...builtin, ...allCustom];
+
+      // Keep the first-page chat picker concise: show built-ins, any active custom choice,
+      // and at most 2 of the user's own custom templates; all others live on /templates.
+      const quickCustom = allCustom.filter((item) => item.id === state.choice || item.isOwner).slice(0, 3);
+      if (state.choice?.startsWith("custom_") && !quickCustom.some((i) => i.id === state.choice)) {
+        const chosenCustom = allCustom.find((i) => i.id === state.choice);
+        if (chosenCustom) quickCustom.unshift(chosenCustom);
+      }
+      const list = [...builtin, ...quickCustom];
+
+      const countBadge = $("browse-templates-count");
+      if (countBadge) {
+        countBadge.hidden = currentList.length === 0;
+        countBadge.textContent = `(${currentList.length})`;
+      }
+
+      // Refresh guide if a saved custom choice wasn't hydrated before showChoices resolved.
+      if (state.choice?.startsWith("custom_")) document.dispatchEvent(new Event("choice-changed"));
       updateGoalBanner();
       $("document-choices").replaceChildren(...list.map((item) => {
         const input = element("input", {
@@ -109,9 +153,15 @@ const Documents = (() => {
           document.dispatchEvent(new Event("choice-changed"));
         });
         const kindClass = item.custom ? "choice-custom" : `choice-${item.id}`;
-        return element("label", { className: `choice ${kindClass}` }, input,
-          element("span", { lang: I18n.screenCode() },
-            I18n.showingRegional() ? item.localName : item.name));
+        const labelText = I18n.showingRegional() ? item.localName : item.name;
+        const nodes = [input, element("span", { lang: I18n.screenCode() }, labelText)];
+        if (item.source === "db") {
+          const badge = item.visibility === "public"
+            ? `${I18n.plain("visibilityPublic") || "Public"}${item.isOwner ? "" : ` · ${item.shopName}`}`
+            : (I18n.plain("visibilityPrivate") || "Private");
+          nodes.push(element("span", { className: `choice-badge ${item.visibility === "public" ? "is-public" : ""}` }, badge));
+        }
+        return element("label", { className: `choice ${kindClass}` }, ...nodes);
       }));
     } catch (error) {
       console.error(error);
@@ -134,7 +184,7 @@ const Documents = (() => {
     nameNode.lang = I18n.screenCode();
     nameNode.textContent = I18n.showingRegional() ? item.localName : item.name;
     const delBtn = $("delete-template-button");
-    if (delBtn) delBtn.hidden = !item.custom || hasChatTurns();
+    if (delBtn) delBtn.hidden = !item.custom || !item.isOwner || hasChatTurns();
 
     const activeValues = state.chat?.type === item.id
       ? state.chat.values
@@ -212,7 +262,7 @@ const Documents = (() => {
       if (only === null || only.length > 0) {
         const body = { language, transcript: clean };
         if (only) body.only = only;
-        if (type.startsWith("custom_")) body.template = template;
+        if (type.startsWith("custom_") && template?.source !== "db") body.template = template;
         result = await request(`/api/documents/${type}/extract`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -226,6 +276,7 @@ const Documents = (() => {
       state.chat = {
         type,
         language,
+        clientDocId: existing.clientDocId ?? crypto.randomUUID?.() ?? String(Date.now()),
         sourceText: existing.sourceText ? `${existing.sourceText} ${clean}` : clean,
         values: applied.values,
         check: applied.check,
@@ -259,8 +310,10 @@ const Documents = (() => {
         }
       }
     }
+    const clientDocId = prev?.clientDocId ?? state.chat.clientDocId ?? String(Date.now());
     state.doc = {
       id: Date.now(),
+      clientDocId,
       type: state.chat.type,
       language: state.chat.language,
       sourceText: state.chat.sourceText,
@@ -274,9 +327,19 @@ const Documents = (() => {
     errorCode = null;
     save();
     update();
+    if (state.doc.type.startsWith("custom_") && dbTemplates.get(state.doc.type)?.visibility === "public") {
+      request(`/api/custom-templates/${encodeURIComponent(state.doc.type)}/use`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client_doc_id: clientDocId }),
+      }).then((res) => {
+        if (res?.awarded && typeof Typists !== "undefined") Typists.refresh();
+      }).catch(() => { /* best effort */ });
+    }
   }
 
   function backToChat() {
+    if (typeof ReadAloud !== "undefined") ReadAloud.stop();
     state.step2 = false;
     errorCode = null;
     save();
@@ -284,6 +347,7 @@ const Documents = (() => {
   }
 
   function resetChat() {
+    if (typeof ReadAloud !== "undefined") ReadAloud.stop();
     state.chat = null;
     state.doc = null;
     state.step2 = false;
@@ -311,6 +375,12 @@ const Documents = (() => {
   function refreshPreview(template) {
     const doc = state.doc;
     const pieces = DocRender.render(template, doc.values, doc.clauses);
+    lastRendered = {
+      title: template.name || doc.type || "Document",
+      language: doc.language,
+      pieces,
+    };
+    if (typeof ReadAloud !== "undefined") ReadAloud.stop();
     let clauseNumber = 0;
     $("preview").lang = doc.language;
     $("preview").dataset.type = doc.type;
@@ -406,9 +476,13 @@ const Documents = (() => {
     let sourceNote = null;
     const sourceSentence = doc.sources?.[field.key];
     if (sourceSentence) {
-      sourceNote = element("p", { className: "source-note", lang: doc.language },
-        translated("span", "sourceLabel"),
-        document.createTextNode(` “${sourceSentence}”`));
+      sourceNote = element("p", {
+        className: "source-note",
+        lang: doc.language,
+        title: sourceSentence,
+      },
+      translated("span", "sourceLabel"),
+      document.createTextNode(` “${sourceSentence}”`));
       wrapper.append(sourceNote);
     }
     if (field.computed) wrapper.append(translated("p", "computedValue", "hint"));
@@ -485,6 +559,14 @@ const Documents = (() => {
       $("clause-list").replaceChildren(
         ...options.map((option) => buildClauseOption(template, option)));
       $("legal-warning").hidden = !template.legal;
+      const community = $("community-warning");
+      if (community) {
+        const isCommunity = template.source === "db" && template.visibility === "public";
+        community.hidden = !isCommunity;
+        if (isCommunity) {
+          $("community-author-name").textContent = template.shop_name || template.author_username || "";
+        }
+      }
       refreshPreview(template);
       FieldDictation.refresh(); // the new boxes are on the page now
       await relabel(doc);
@@ -541,10 +623,15 @@ const Documents = (() => {
     document.dispatchEvent(new Event("choice-changed"));
   }
 
-  function deleteCustomTemplate(id) {
+  async function deleteCustomTemplate(id) {
     if (!id?.startsWith("custom_")) return;
     if (!window.confirm(I18n.plain("deleteTemplateQuestion"))) return;
-    saveCustomTemplates(loadCustomTemplates().filter((t) => t.id !== id));
+    const dbEntry = dbTemplates.get(id);
+    if (dbEntry?.is_owner && typeof Typists !== "undefined") {
+      await Typists.deleteFromDb(id);
+    } else {
+      saveCustomTemplates(loadCustomTemplates().filter((t) => t.id !== id));
+    }
     if (state.choice === id) state.choice = null;
     if (state.chat?.type === id) state.chat = null;
     if (state.doc?.type === id) {
@@ -557,10 +644,86 @@ const Documents = (() => {
     document.dispatchEvent(new Event("choice-changed"));
   }
 
+  function selectTemplate(id, language) {
+    if (language && I18n.current()?.code !== language) {
+      const picker = $("language-select");
+      if (picker) {
+        picker.value = language;
+        picker.dispatchEvent(new Event("change"));
+      }
+    }
+    if (state.chat?.type && state.chat.type !== id) {
+      state.chat = null;
+      state.doc = null;
+      state.step2 = false;
+    }
+    state.choice = id;
+    listLanguage = null;
+    errorCode = null;
+    save();
+    update();
+    document.dispatchEvent(new Event("choice-changed"));
+  }
+
   // The chosen type, or null while none is chosen.
   const chosen = () => state.choice;
 
+  async function exportWord() {
+    if (!lastRendered) return;
+    const btn = $("export-docx-button");
+    if (btn) btn.disabled = true;
+    errorCode = null;
+    try {
+      const headers = typeof AppApi !== "undefined"
+        ? AppApi.headers({ "Content-Type": "application/json" })
+        : { "Content-Type": "application/json" };
+      const res = await fetch("/api/documents/export/docx", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          title: lastRendered.title,
+          language: lastRendered.language,
+          sections: lastRendered.pieces,
+        }),
+      });
+      if (!res.ok) throw new Error("docx_export_failed");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const slug = String(lastRendered.title || "document")
+        .toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-|-$/g, "");
+      a.download = `${slug || "sol-aavanam-document"}.docx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error(error);
+      errorCode = "network";
+      showMessage();
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function toggleReadAloud() {
+    if (!lastRendered || typeof ReadAloud === "undefined") return;
+    const blankWord = I18n.plain("blankSpoken") || "blank";
+    const spoken = DocRender.toSpeechText(lastRendered.pieces, blankWord);
+    ReadAloud.toggle(lastRendered.language, spoken);
+  }
+
   function init() {
+    $("export-docx-button")?.addEventListener("click", exportWord);
+    $("read-aloud-button")?.addEventListener("click", toggleReadAloud);
+    $("missing-note")?.addEventListener("click", () => {
+      const box = document.querySelector(".field.missing input, .field.missing textarea");
+      if (box) {
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        box.focus();
+      }
+    });
     $("delete-template-button")?.addEventListener("click", () => deleteCustomTemplate(state.choice));
     $("followup-retry")?.addEventListener("click", () => {
       if (lastFailedTurn) submitChatTurn(lastFailedTurn.text, lastFailedTurn.language);
@@ -596,5 +759,6 @@ const Documents = (() => {
     getCustomTemplate,
     saveCustomTemplate,
     deleteCustomTemplate,
+    selectTemplate,
   };
 })();

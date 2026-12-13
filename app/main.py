@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from app import db
 from app.config import settings
 from app.correction_api import router as correction_router
 from app.documents_api import router as documents_router
@@ -15,6 +16,8 @@ from app.safety import RateLimiter, SpendingCap, valid_access_code
 from app.sessions_api import router as sessions_router
 from app.templates_api import router as templates_router
 from app.transcribe_api import router as transcribe_router
+from app.tts_api import router as tts_router
+from app.typists_api import router as typists_router
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -24,7 +27,7 @@ def _estimated_cost_inr(method: str, path: str) -> float:
         return 0.0
     if path == "/api/transcribe":
         return 0.50
-    if path in ("/api/correct", "/api/templates/draft") or path.endswith(
+    if path in ("/api/correct", "/api/templates/draft", "/api/speech/tts") or path.endswith(
         ("/extract", "/session", "/answer")
     ):
         return 0.25
@@ -37,6 +40,8 @@ async def lifespan(app: FastAPI):
         app.state.http = client
         app.state.flow = build_graph(client)
         app.state.settings = settings
+        app.state.db_path = settings.db_path
+        db.init_db(settings.db_path)
         app.state.rate_limiter = RateLimiter(settings.rate_limit_per_minute)
         app.state.spending_cap = SpendingCap(settings.daily_spend_cap_inr)
         yield
@@ -48,6 +53,8 @@ app.include_router(documents_router)
 app.include_router(sessions_router)
 app.include_router(correction_router)
 app.include_router(templates_router)
+app.include_router(tts_router)
+app.include_router(typists_router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
@@ -74,7 +81,7 @@ async def guard_and_cache_headers(request: Request, call_next):
         return response
 
     response = await call_next(request)
-    if path == "/" or path.startswith("/static/"):
+    if path in ("/", "/templates") or path.startswith("/static/"):
         response.headers.setdefault("Cache-Control", "no-cache")
     return response
 
@@ -82,6 +89,11 @@ async def guard_and_cache_headers(request: Request, call_next):
 @app.get("/", include_in_schema=False)
 def main_screen() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/templates", include_in_schema=False)
+def templates_index_screen() -> FileResponse:
+    return FileResponse(STATIC_DIR / "templates_index.html")
 
 
 @app.get("/health")

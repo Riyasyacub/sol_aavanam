@@ -79,4 +79,16 @@ describe("DocRender.render with amount in words", () => {
       "உரிமையாளர் முருகன், வாடகை 8000 (Rupees Eight Thousand only).",
     );
   });
+
+  it("converts pieces to clean speech text with localized blank word", () => {
+    const pieces = [
+      { kind: "title", lines: [[{ text: "Rental", blank: false }]] },
+      { kind: "clauses", heading: "Terms", lines: [[{ text: "Rent is ", blank: false }, { text: DocRender.BLANK, blank: true }]] },
+      { kind: "signature", lines: [[{ text: "Sign: " + DocRender.BLANK, blank: false }]] },
+    ];
+    assert.equal(
+      DocRender.toSpeechText(pieces, "blank"),
+      "Rental\nTerms\n1. Rent is blank\nSign: blank",
+    );
+  });
 });

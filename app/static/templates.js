@@ -54,6 +54,12 @@ const Templates = (() => {
       });
       return box;
     }));
+
+    const signedIn = typeof Typists !== "undefined" && Boolean(Typists.current());
+    const visRow = $("template-visibility-row");
+    const visGuest = $("template-visibility-guest");
+    if (visRow) visRow.hidden = !signedIn;
+    if (visGuest) visGuest.hidden = signedIn;
   }
 
   function render() {
@@ -110,13 +116,35 @@ const Templates = (() => {
     render();
   }
 
-  function save() {
-    if (!draft?.template) return;
+  async function save() {
+    if (!draft?.template || busy) return;
     const name = $("template-name-input").value.trim();
     if (!name) return;
     const template = draft.template;
     template.name = name;
     template.text[`${template.id}.title`] = name;
+
+    const signedIn = typeof Typists !== "undefined" && Boolean(Typists.current());
+    if (signedIn) {
+      const pub = $("template-vis-public")?.checked;
+      const visibility = pub ? "public" : "private";
+      busy = true;
+      errorCode = null;
+      render();
+      try {
+        const saved = await Typists.saveToDb(template, visibility);
+        busy = false;
+        close();
+        Documents.selectTemplate(saved.id, saved.language);
+        return;
+      } catch (error) {
+        console.error(error);
+        busy = false;
+        errorCode = error.code || "invalid_template";
+        render();
+        return;
+      }
+    }
     Documents.saveCustomTemplate(template);
     close();
   }
@@ -149,6 +177,7 @@ const Templates = (() => {
       render();
     });
     $("template-save")?.addEventListener("click", save);
+    document.addEventListener("typist-changed", render);
     render();
   }
 
