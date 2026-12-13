@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sol Aavanam (சொல் ஆவணம்) — Evaluation Hub & Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">SOL AAVANAM</span>
+        <span>சொல் ஆவணம்</span>
+      </a>
+      <nav class="nav">
+        <a href="#prototype">Interactive Prototype</a>
+        <a href="./deck.html">Pitch Deck (8 Slides)</a>
+        <a href="#rubric">4×25% Rubric</a>
+        <a href="#downloads">PDF &amp; PPTX Downloads</a>
+        <a href="https://github.com/Riyasyacub/sol_aavanam" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <span class="pill">SCALER + WISPR HACKATHON · EVALUATION HUB</span>
+      <h1>Speak in your own language. Get a typed, print-ready document.</h1>
+      <p class="lead">
+        A voice-first regional document drafting system for <strong>Tamil, Telugu, Hindi &amp; Kannada</strong> —
+        turning colloquial dictation and follow-up voice answers into grounded, formal legal and civic documents
+        for typing centres, e-Sevai operators, and citizens.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#prototype">Try Interactive Prototype ↓</a>
+        <a class="btn btn-secondary" href="./deck.html">Open Pitch Deck (Web Slides) →</a>
+        <a class="btn btn-secondary" href="./assets/Sol_Aavanam_Pitch_Deck.pdf" download>Download Deck (PDF)</a>
+        <a class="btn btn-secondary" href="./assets/Sol_Aavanam_Pitch_Deck.pptx" download>Download PPT (.pptx)</a>
+        <a class="btn btn-secondary" href="./assets/Sol_Aavanam_Evaluation_Brief.pdf" download>Judge Brief (PDF)</a>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <strong>4 Languages · 5+ Formats</strong>
+          <span>Tamil, Telugu, Hindi, Kannada + pasted shop templates</span>
+        </div>
+        <div class="metric-box">
+          <strong>LangGraph + Sarvam AI</strong>
+          <span>saaras:v4 STT, sarvam-105b extraction, bulbul:v3 Read Aloud</span>
+        </div>
+        <div class="metric-box">
+          <strong>117 / 117 Tests Passing</strong>
+          <span>86 pytest + 31 Node.js unit tests + 6-case eval suite</span>
+        </div>
+        <div class="metric-box">
+          <strong>~₹3–5 AI Cost / Doc</strong>
+          <span>Strong margin vs ₹20–₹100+ regional typist fees</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prototype" class="block">
+    <div class="container">
+      <h2>Interactive Prototype</h2>
+      <p class="sub">
+        Test the core Sol Aavanam workflow right here in your browser: colloquial dictation → LangGraph follow-up question loop → grounded A4 document preview with <em>Check this</em> flags and print-ready PDF export.
+      </p>
+
+      <div class="studio">
+        <div class="studio-bar">
+          <div class="studio-controls">
+            <label for="demo-scenario" style="font-size:0.85rem;color:#cbd5e1;">Scenario:</label>
+            <select id="demo-scenario"></select>
+            <button id="demo-reset-btn" type="button" class="btn btn-secondary btn-sm">Reset</button>
+          </div>
+          <div class="studio-controls">
+            <input id="demo-api-url" type="url" placeholder="Optional live server (e.g. http://localhost:8000)" style="min-width:260px;">
+            <span id="demo-api-status" style="font-size:0.82rem;color:#5eead4;font-weight:600;">Demo Mode</span>
+          </div>
+        </div>
+
+        <div class="studio-body">
+          <div class="studio-left">
+            <h3 style="margin-top:0;">1. Dictated Speech (Any Order, Colloquial)</h3>
+            <textarea id="demo-transcript" class="transcript-box"></textarea>
+            <div id="demo-translation" class="translation-note"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="demo-extract-btn" type="button" class="btn btn-primary">Confirm &amp; Extract Details →</button>
+            </div>
+
+            <div id="demo-followup" class="followup-box" hidden>
+              <h4>2. LangGraph Follow-Up Question (Missing Required Fields)</h4>
+              <p id="demo-fq-text" style="margin:4px 0;font-weight:700;"></p>
+              <p id="demo-fq-en" style="margin:0 0 8px;font-size:0.85rem;color:#475569;"></p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="demo-fq-input" type="text" placeholder="Type or click simulated voice answer..." style="flex:1;min-width:180px;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;">
+                <button id="demo-fq-submit" type="button" class="btn btn-primary btn-sm">Send</button>
+                <button id="demo-fq-skip" type="button" class="btn btn-outline btn-sm">Skip</button>
+              </div>
+              <div id="demo-fq-quick" class="followup-chips"></div>
+            </div>
+          </div>
+
+          <div class="studio-right">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+              <h3 style="margin:0;">3. Live Grounded A4 Document</h3>
+              <button id="demo-print-btn" type="button" class="btn btn-outline btn-sm">Print / Save as PDF</button>
+            </div>
+            <div id="printable-doc" class="a4-sheet"></div>
+            <div id="demo-grounding" class="grounding-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rubric" class="block" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <h2>Hackathon Evaluation Criteria (4 × 25%)</h2>
+      <p class="sub">Every requirement from the Scaler + Wispr evaluation rubric mapped directly to verified repository modules and evidence.</p>
+
+      <div class="grid-2">
+        <article class="card top-teal">
+          <span class="rubric-tag">25% · PROBLEM &amp; MARKET OPPORTUNITY</span>
+          <h3>Two-Person Bottleneck Outside Regional Offices</h3>
+          <p>Millions speak Tamil, Telugu, Hindi, or Kannada fluently but cannot type complex Indic keyboards. Getting a rental deed, complaint, or petition takes two people: one dictates, one types.</p>
+          <ul>
+            <li><strong>Beachhead:</strong> Regional typing centres, e-Sevai / CSC shops &amp; advocates' clerks.</li>
+            <li><strong>Unit economics:</strong> ~₹3–5 Sarvam AI cost/doc vs ₹20–₹100+ shop fees.</li>
+            <li><strong>Scale math:</strong> 10 docs/day × 25 days @ ₹20 = ₹5,000/mo per shop (20 shops = ₹1L/mo).</li>
+          </ul>
+        </article>
+
+        <article class="card top-indigo">
+          <span class="rubric-tag">25% · COMPETITIVE EDGE &amp; ADOPTION</span>
+          <h3>Sell TO the Typist + Custom Shop Templates</h3>
+          <p>Phone voice typing dumps raw prose without legal format; online portals (IndiaFilings ₹1,899+GST) target English metro users; PleadEasy targets court advocates.</p>
+          <ul>
+            <li><strong>B2B2C distribution:</strong> Make typing centres 3× faster instead of bypassing them.</li>
+            <li><strong>Paste-your-own-format:</strong> AI extracts blanks without rewriting shop wording.</li>
+            <li><strong>Credit ledger:</strong> Public shop templates earn usage credits (<code>app/db.py</code>).</li>
+          </ul>
+        </article>
+
+        <article class="card top-dark">
+          <span class="rubric-tag">25% · TECHNICAL DEPTH &amp; RELEVANCE</span>
+          <h3>Purpose-Built Voice, LangGraph &amp; Grounding Engine</h3>
+          <p>Not an LLM prompt wrapper — engineered around real Indian-language speech, legal boilerplate safety, and arithmetic precision.</p>
+          <ul>
+            <li><strong>Audio &amp; STT:</strong> Silence compression to ~0.3s + auto quick (≤29s) / batch (&gt;29s) Sarvam routing.</li>
+            <li><strong>LangGraph flow:</strong> Stateful <code>interrupt()</code>/<code>resume</code> follow-ups + IST date &amp; <code>end_date</code> calculation.</li>
+            <li><strong>Grounding &amp; export:</strong> Restores split survey numbers (<code>112/3</code>), virama-aware <em>Check this</em> flags, pure-Python OOXML <code>.docx</code>, and <code>bulbul:v3</code> TTS.</li>
+          </ul>
+        </article>
+
+        <article class="card top-amber">
+          <span class="rubric-tag">25% · RISKS, LIMITATIONS &amp; MITIGATIONS</span>
+          <h3>Disciplined Controls for Legal &amp; AI Risks</h3>
+          <ul>
+            <li><strong>Unreviewed formats:</strong> Marked "Draft only"; Tamil-first 5-format lawyer review before paid rollout.</li>
+            <li><strong>Role swaps / noise:</strong> <em>Check this</em> badges + source sentences + Read Aloud audio review + 50–100 recording eval set.</li>
+            <li><strong>DPDP Act privacy:</strong> Sarvam training opt-out, ephemeral memory sessions, clear-data controls.</li>
+            <li><strong>Cost abuse:</strong> Per-IP rate limiter, daily INR spending cap &amp; access codes (<code>app/safety.py</code>).</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads" class="block">
+    <div class="container">
+      <h2>Submission Downloads &amp; Repository Links</h2>
+      <p class="sub">All required hackathon deliverables, verified against the codebase and ready for jury review.</p>
+      <div class="download-grid">
+        <div class="card">
+          <h3>Pitch Deck (PDF)</h3>
+          <p>8-slide 16:9 widescreen PDF covering Problem &amp; Market, Competitive Edge, Technical Depth, Risks, Live Demo &amp; Roadmap.</p>
+          <a class="btn btn-primary btn-sm" href="./assets/Sol_Aavanam_Pitch_Deck.pdf" download>Download PDF</a>
+        </div>
+        <div class="card">
+          <h3>PowerPoint Presentation (.pptx)</h3>
+          <p>Native editable 16:9 PowerPoint deck including presenter speaker notes for both 4-minute Round 1 and 6-minute Round 2 pitches.</p>
+          <a class="btn btn-outline btn-sm" href="./assets/Sol_Aavanam_Pitch_Deck.pptx" download>Download .pptx</a>
+        </div>
+        <div class="card">
+          <h3>Judge Evaluation Brief (PDF)</h3>
+          <p>2-page A4 executive handover sheet with rubric mapping, 4-minute demo script, and module inventory.</p>
+          <a class="btn btn-outline btn-sm" href="./assets/Sol_Aavanam_Evaluation_Brief.pdf" download>Download Brief PDF</a>
+        </div>
+        <div class="card">
+          <h3>Run Full Backend Locally</h3>
+          <p><code>docker compose up --build</code> → <code>http://localhost:8000</code><br>Tests: <code>.venv/bin/pytest</code> (86 passed) &amp; <code>node --test tests/*.test.js</code> (31 passed).</p>
+          <a class="btn btn-outline btn-sm" href="https://github.com/Riyasyacub/sol_aavanam" target="_blank" rel="noopener">Open GitHub Repo ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>Sol Aavanam (சொல் ஆவணம்) — Scaler + Wispr Hackathon Submission</span>
+      <span><a href="./deck.html">Web Presentation</a> · <a href="https://github.com/Riyasyacub/sol_aavanam">GitHub Repository</a></span>
+    </div>
+  </footer>
+
+  <script src="./demo.js"></script>
+</body>
+</html>
