@@ -4,7 +4,7 @@
 // text creates it, and step 2 is for filling gaps and correcting.
 const Documents = (() => {
   const STATE_KEY = "documentState";
-  const VOICE_TYPES = ["name", "text", "long"];
+  const VOICE_TYPES = ["name", "text", "long", "number", "amount", "date"];
   const $ = (id) => document.getElementById(id);
   const cache = new Map();
 
@@ -174,13 +174,13 @@ const Documents = (() => {
       const template = await loadTemplate(type, language);
       const existing = state.chat?.type === type && state.chat.language === language
         ? state.chat
-        : { type, language, sourceText: "", values: {}, check: [], turns: [] };
+        : { type, language, sourceText: "", values: {}, check: [], sources: {}, turns: [] };
 
       const only = existing.turns.length > 0
         ? FollowUp.missingAskableFields(template.fields, existing.values)
         : null;
 
-      let result = { values: {}, check: [] };
+      let result = { values: {}, check: [], sources: {} };
       if (only === null || only.length > 0) {
         const body = { language, transcript: clean };
         if (only) body.only = only;
@@ -200,6 +200,7 @@ const Documents = (() => {
         sourceText: existing.sourceText ? `${existing.sourceText} ${clean}` : clean,
         values: applied.values,
         check: applied.check,
+        sources: { ...(existing.sources ?? {}), ...(result.sources ?? {}) },
         turns: [...existing.turns, { text: clean, added: applied.added }],
       };
       lastFailedTurn = null;
@@ -236,6 +237,7 @@ const Documents = (() => {
       sourceText: state.chat.sourceText,
       values,
       check: state.chat.check,
+      sources: state.chat.sources ?? {},
       clauses: prev?.clauses ?? {},
       edited: prev?.edited ?? false,
     };
@@ -313,6 +315,12 @@ const Documents = (() => {
       const empty = !String(values[field.key] ?? "").trim();
       input.closest(".field").classList.toggle("missing", field.required && empty);
       if (field.required && empty) missing++;
+      const wordsNode = input.closest(".field").querySelector(".amount-words");
+      if (wordsNode) {
+        const words = DocRender.amountInWords(values[field.key]);
+        wordsNode.hidden = !words;
+        wordsNode.textContent = words ?? "";
+      }
     }
     $("missing-note").hidden = missing === 0;
     $("missing-count").textContent = missing;
@@ -329,9 +337,34 @@ const Documents = (() => {
     if (field.type === "date") input.placeholder = "DD-MM-YYYY";
     const label = element("label", { htmlFor: input.id });
     const wrapper = element("div", { className: "field" }, label, input);
-    // Numbers and amounts can be typed on any keyboard.
     if (VOICE_TYPES.includes(field.type) && !field.computed) {
-      FieldDictation.attach(input, { language: () => doc.language, label: field.label });
+      FieldDictation.attach(input, {
+        language: () => doc.language,
+        label: field.label,
+        normalize: ["date", "amount", "number"].includes(field.type)
+          ? async (spoken) => {
+            if (!FieldDictation.needsModelFormat(field.type, spoken)) return spoken;
+            try {
+              const result = await request(`/api/documents/${doc.type}/extract`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  language: doc.language,
+                  transcript: spoken,
+                  only: [field.key],
+                }),
+              });
+              return result.values?.[field.key] || spoken;
+            } catch (error) {
+              console.error(error);
+              return spoken;
+            }
+          }
+          : undefined,
+      });
+    }
+    if (field.type === "amount") {
+      wrapper.append(element("p", { className: "hint amount-words", hidden: true }));
     }
     let note = null;
     if (doc.check.includes(field.key)) {
@@ -339,13 +372,23 @@ const Documents = (() => {
       wrapper.append(note);
       wrapper.classList.add("check");
     }
+    let sourceNote = null;
+    const sourceSentence = doc.sources?.[field.key];
+    if (sourceSentence) {
+      sourceNote = element("p", { className: "source-note", lang: doc.language },
+        translated("span", "sourceLabel"),
+        document.createTextNode(` “${sourceSentence}”`));
+      wrapper.append(sourceNote);
+    }
     if (field.computed) wrapper.append(translated("p", "computedValue", "hint"));
     input.addEventListener("input", () => {
       doc.values[field.key] = input.value;
       doc.edited = true;
       doc.check = doc.check.filter((key) => key !== field.key);
+      if (doc.sources) delete doc.sources[field.key];
       wrapper.classList.remove("check");
       note?.remove();
+      sourceNote?.remove();
       save();
       refreshPreview(template);
     });

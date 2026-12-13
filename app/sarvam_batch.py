@@ -16,7 +16,9 @@ log = logging.getLogger("uvicorn.error")
 
 JOB_URL = "https://api.sarvam.ai/speech-to-text/job/v1"
 AUDIO_NAME = "speech.wav"
-POLL_SECONDS = 4  # stays under the 20 requests/minute pay-as-you-go limit
+POLL_SECONDS = 4  # initial poll interval; backs off to stay well under rate limits
+MAX_POLL_SECONDS = 15
+POLL_BACKOFF = 1.5
 MAX_WAIT_SECONDS = 5 * 60
 TIMEOUT = httpx.Timeout(60.0, connect=10.0)
 
@@ -35,10 +37,15 @@ async def _api(client: httpx.AsyncClient, method: str, path: str, body=None) -> 
 
 
 async def _wait_for_result(client: httpx.AsyncClient, job_id: str) -> str:
-    """Poll until the job ends. Returns the name of the output file."""
+    """Poll with backoff until the job ends. Returns the name of the output file."""
     deadline = time.monotonic() + MAX_WAIT_SECONDS
-    while time.monotonic() < deadline:
-        await asyncio.sleep(POLL_SECONDS)
+    delay = POLL_SECONDS
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        await asyncio.sleep(min(delay, remaining))
+        delay = min(delay * POLL_BACKOFF, MAX_POLL_SECONDS)
         status = await _api(client, "GET", f"/{job_id}/status")
         state = status.get("job_state")
         if state not in ("Completed", "Failed", "PartiallyCompleted"):

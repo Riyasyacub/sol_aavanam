@@ -11,6 +11,51 @@ const DocRender = (() => {
     return /^\d+$/.test(plain) ? Number(plain) : null;
   }
 
+  const ONES = [
+    "", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+    "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen",
+    "Seventeen", "Eighteen", "Nineteen",
+  ];
+  const TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+  function twoDigits(n) {
+    if (n < 20) return ONES[n];
+    const unit = n % 10;
+    return TENS[Math.floor(n / 10)] + (unit ? `-${ONES[unit]}` : "");
+  }
+
+  function underThousand(n) {
+    const hundreds = Math.floor(n / 100);
+    const rest = n % 100;
+    const parts = [];
+    if (hundreds) parts.push(`${ONES[hundreds]} Hundred`);
+    if (rest) parts.push(twoDigits(rest));
+    return parts.join(" ");
+  }
+
+  // Indian numbering system (Crore, Lakh, Thousand) for Rupee amounts.
+  function amountInWords(value) {
+    const num = parseAmount(value);
+    if (num === null || num >= 1e11) return null;
+    if (num === 0) return "Rupees Zero only";
+    const scales = [
+      [1e7, "Crore"],
+      [1e5, "Lakh"],
+      [1e3, "Thousand"],
+    ];
+    let rest = num;
+    const parts = [];
+    for (const [unit, label] of scales) {
+      if (rest >= unit) {
+        const count = Math.floor(rest / unit);
+        parts.push(`${count >= 100 ? underThousand(count) : twoDigits(count)} ${label}`);
+        rest %= unit;
+      }
+    }
+    if (rest > 0) parts.push(underThousand(rest));
+    return `Rupees ${parts.join(" ")} only`;
+  }
+
   // Fills in values the app calculates itself, such as the sale balance.
   function withComputed(template, values) {
     const result = { ...values };
@@ -39,12 +84,37 @@ const DocRender = (() => {
     const slot = (key) => (valueOf(key) ? part(valueOf(key)) : part(BLANK, true));
     // An empty optional field is left out; an empty required one stays blank.
     const shown = (key) => valueOf(key) !== "" || fields[key].required;
-    const labelled = (key) => [part(`${fields[key].localLabel}: `), slot(key)];
+    const labelled = (key) => {
+      const parts = [part(`${fields[key].localLabel}: `), slot(key)];
+      const words = fields[key]?.type === "amount" && valueOf(key) ? amountInWords(valueOf(key)) : null;
+      if (words) parts.push(part(` (${words})`));
+      return parts;
+    };
     const say = (id) => template.text[id];
 
-    // "Rent is Rs. {monthly_rent}/-" -> text parts with the values slotted in.
-    const sentence = (id) =>
-      say(id).split(/\{(\w+)\}/).map((piece, i) => (i % 2 ? slot(piece) : part(piece)));
+    // "Rent is Rs. {monthly_rent}/-" -> text parts with values (and amount words) slotted in.
+    const sentence = (id) => {
+      const tokens = say(id).split(/\{(\w+)\}/);
+      const parts = [];
+      for (let i = 0; i < tokens.length; i++) {
+        if (i % 2 === 0) {
+          if (tokens[i]) parts.push(part(tokens[i]));
+          continue;
+        }
+        const key = tokens[i];
+        parts.push(slot(key));
+        const words = fields[key]?.type === "amount" && valueOf(key) ? amountInWords(valueOf(key)) : null;
+        if (words) {
+          const next = tokens[i + 1] ?? "";
+          if (next.startsWith("/-")) {
+            parts.push(part("/-"));
+            tokens[i + 1] = next.slice(2);
+          }
+          parts.push(part(` (${words})`));
+        }
+      }
+      return parts;
+    };
 
     const pieces = [];
     const add = (kind, lines, heading) => pieces.push({ kind, lines, heading });
@@ -109,7 +179,7 @@ const DocRender = (() => {
     return pieces;
   }
 
-  return { render, withComputed, depositTooHigh, parseAmount, BLANK };
+  return { render, withComputed, depositTooHigh, parseAmount, amountInWords, BLANK };
 })();
 
 if (typeof module !== "undefined") module.exports = DocRender;

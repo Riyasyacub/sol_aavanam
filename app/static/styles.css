@@ -841,6 +841,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .field.missing input, .field.missing textarea { border-color: #eda5a8; background: #fffafa; }
 .field.check input, .field.check textarea { border-color: #e0a11f; background: var(--warn-soft); }
 .check-note { margin: 0.3rem 0 0; color: var(--warn); font-size: 0.83rem; }
+.amount-words { margin: 0.25rem 0 0; font-size: 0.82rem; font-weight: 500; color: var(--good); }
+.source-note { margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+.source-note span { font-weight: 600; }
 #missing-note { display: inline-block; margin: 0 0 0.75rem; padding: 0.25rem 0.9rem; background: var(--live-soft); border-radius: 999px; font-size: 0.86rem; }
 .details-column .help { margin: 0 0 0.85rem; }
 .clause-options { margin-bottom: 1rem; padding: 0.25rem 1rem 0.5rem; background: var(--bg); border-radius: var(--radius); }

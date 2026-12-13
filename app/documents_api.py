@@ -5,6 +5,7 @@ from pydantic import BaseModel
 
 from app import documents
 from app.extraction import extract_and_check
+from app.grounding import source_sentences
 from app.sarvam_common import SpeechError
 
 # A 10-minute dictation is well under this.
@@ -70,4 +71,6 @@ async def extract(document_id: str, body: ExtractRequest, request: Request):
         )
     except SpeechError as error:
         return _error(error.code, error.http_status)
-    return {"values": values, "check": check}
+    types = {f["key"]: f["type"] for f in structure["fields"]}
+    sources = source_sentences(values, types, transcript)
+    return {"values": values, "check": check, "sources": sources}

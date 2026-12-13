@@ -6,7 +6,7 @@ example when a number spoken as words was turned into digits.
 import re
 import unicodedata
 
-CHECKED_TYPES = ("name", "number", "amount", "date")
+CHECKED_TYPES = ("name", "number", "amount", "date", "long")
 # Marks that suppress a final vowel. Names often lose them when a suffix is
 # added, e.g. Tamil "குமார்" appears inside "குமாருக்கு".
 VIRAMAS = "्்్್"
@@ -84,10 +84,64 @@ def needs_check(value: str, field_type: str, transcript: str) -> bool:
         return False
     value, transcript = normalise(value), normalise(transcript)
     digits = re.findall(r"\d+", value)
-    if field_type != "name" and digits:
+    if field_type in ("number", "amount", "date") and digits:
         if _lost_part(value, transcript):
             return True
         spoken = _numbers(transcript)
         whole = "".join(digits)
         return not (whole in spoken or all(part in spoken for part in digits))
     return value.rstrip(VIRAMAS) not in transcript
+
+
+def source_sentences(
+    values: dict[str, str], field_types: dict[str, str], transcript: str
+) -> dict[str, str]:
+    """Pick the sentence in `transcript` that each extracted value came from."""
+    sentences = [
+        s.strip()
+        for s in re.split(r"(?<=[.?!।\n])\s+", transcript.strip())
+        if s.strip()
+    ]
+    if not sentences:
+        return {}
+    if len(sentences) == 1:
+        return {k: sentences[0] for k, v in values.items() if str(v).strip()}
+
+    norm_sentences = [normalise(s) for s in sentences]
+    sentence_nums = [_numbers(s) for s in norm_sentences]
+    sentence_words = [
+        {w.rstrip(VIRAMAS) for w in ns.split() if len(w) >= 2}
+        for ns in norm_sentences
+    ]
+
+    result: dict[str, str] = {}
+    for key, raw_value in values.items():
+        value = str(raw_value).strip()
+        if not value:
+            continue
+        nv = normalise(value)
+        ftype = field_types.get(key, "text")
+        digits = re.findall(r"\d+", nv)
+        val_words = {w.rstrip(VIRAMAS) for w in nv.split() if len(w) >= 2}
+
+        best_idx = -1
+        best_score = 0
+        for i, ns in enumerate(norm_sentences):
+            score = 0
+            if nv.rstrip(VIRAMAS) in ns:
+                score = 100
+            elif ftype in ("number", "amount", "date") and digits:
+                whole = "".join(digits)
+                if whole in sentence_nums[i] or all(p in sentence_nums[i] for p in digits):
+                    score = 90
+            if score == 0 and val_words:
+                score = len(val_words & sentence_words[i]) * 10
+            if score > best_score:
+                best_score = score
+                best_idx = i
+
+        if best_idx >= 0:
+            result[key] = sentences[best_idx]
+        elif ftype == "long":
+            result[key] = max(sentences, key=len)
+    return result

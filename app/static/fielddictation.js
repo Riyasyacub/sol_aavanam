@@ -17,6 +17,15 @@ const FieldDictation = (() => {
   let active = null; // the one control that is using the microphone
   let keyAvailable = false;
 
+  function needsModelFormat(fieldType, spoken) {
+    const clean = String(spoken ?? "").trim();
+    if (!clean) return false;
+    if (fieldType === "date") return !/^\d{2}-\d{2}-\d{4}$/.test(clean);
+    if (fieldType === "amount") return !/^\d+$/.test(clean);
+    if (fieldType === "number") return !/^[0-9A-Za-z/-]+$/.test(clean);
+    return false;
+  }
+
   // Returns the new text and where the cursor should end up.
   function insertText(value, spoken, start, end, singleLine) {
     let words = spoken.trim();
@@ -120,7 +129,10 @@ const FieldDictation = (() => {
       await control.recorder.stop();
       if (!control.recording) return finish(control, "noSpeech");
       const blob = control.recording;
-      const spoken = await Dictation.transcribe({ blob, language: control.language() });
+      let spoken = await Dictation.transcribe({ blob, language: control.language() });
+      if (spoken && control.normalize) {
+        spoken = await control.normalize(spoken);
+      }
       const { target } = control;
       const [from, to] = control.selection;
       const result = insertText(
@@ -140,7 +152,7 @@ const FieldDictation = (() => {
   }
 
   // Wraps a text box with its button. `language` says what will be spoken.
-  function attach(target, { language, label, onDictated }) {
+  function attach(target, { language, label, onDictated, normalize }) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "mic-button";
@@ -156,7 +168,7 @@ const FieldDictation = (() => {
     row.append(target, button);
     row.after(note);
 
-    const control = { target, button, note, language, onDictated, phase: "idle" };
+    const control = { target, button, note, language, onDictated, normalize, phase: "idle" };
     controls.add(control);
     button.addEventListener("click", () => {
       if (control === active) stop(control);
@@ -170,14 +182,18 @@ const FieldDictation = (() => {
     refresh();
   }
 
-  document.addEventListener("draft-changed", refresh);
-  document.addEventListener("language-changed", refresh);
-  // Audio that is still being turned into text is lost if the page closes.
-  window.addEventListener("beforeunload", (event) => {
-    if (active) event.preventDefault();
-  });
+  if (typeof document !== "undefined") {
+    document.addEventListener("draft-changed", refresh);
+    document.addEventListener("language-changed", refresh);
+  }
+  if (typeof window !== "undefined") {
+    // Audio that is still being turned into text is lost if the page closes.
+    window.addEventListener("beforeunload", (event) => {
+      if (active) event.preventDefault();
+    });
+  }
 
-  return { attach, refresh, isBusy, setKeyAvailable, insertText };
+  return { attach, refresh, isBusy, setKeyAvailable, insertText, needsModelFormat };
 })();
 
 if (typeof module !== "undefined") module.exports = FieldDictation;

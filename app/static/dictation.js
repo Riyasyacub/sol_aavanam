@@ -17,6 +17,8 @@ const Dictation = (() => {
   let checkForSilence = false;
   let shownStep = null;
   let typingOpen = false;
+  let longTimer = null;
+  let transcribingLong = false;
 
   function emptyDraft() {
     return { language: null, text: "", confirmed: false };
@@ -69,10 +71,27 @@ const Dictation = (() => {
     }
   }
 
+  function syncTranscriptionProgress() {
+    const waiting = phase === "stopping" || (queue.size > 0 && !queue.error);
+    if (waiting && !longTimer) {
+      longTimer = setTimeout(() => {
+        transcribingLong = true;
+        render();
+      }, 8000);
+    } else if (!waiting) {
+      clearTimeout(longTimer);
+      longTimer = null;
+      transcribingLong = false;
+    }
+  }
+
   const queue = new TranscriptionQueue({
     send: sendRecording,
     onText: appendText,
-    onChange: () => render(),
+    onChange: () => {
+      syncTranscriptionProgress();
+      render();
+    },
   });
 
   async function startRecording() {
@@ -110,6 +129,7 @@ const Dictation = (() => {
     if (phase !== "recording") return;
     phase = "stopping";
     clearInterval(timer);
+    syncTranscriptionProgress();
     render();
     try {
       await recorder.stop();
@@ -121,6 +141,7 @@ const Dictation = (() => {
     Wave.reset();
     notice = reason;
     checkForSilence = !reason;
+    syncTranscriptionProgress();
     render();
   }
 
@@ -139,7 +160,9 @@ const Dictation = (() => {
   function currentNotice(mismatch) {
     if (phase === "starting") return "micStarting";
     if (phase === "recording") return "recording";
-    if (phase === "stopping" || (queue.size && !queue.error)) return "transcribing";
+    if (phase === "stopping" || (queue.size && !queue.error)) {
+      return transcribingLong ? "transcribingLong" : "transcribing";
+    }
     if (mismatch) return "languageMismatch";
     if (!keyAvailable) return "keyNeeded";
     if (checkForSilence && !heardText && !queue.size) return "noSpeech";

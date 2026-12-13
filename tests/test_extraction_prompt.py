@@ -48,3 +48,14 @@ def test_every_template_has_a_persona_in_the_prompt():
         assert "first-person" in STRUCTURES[first_person_doc]["persona"].lower()
     for third_person_doc in ("rental", "sale"):
         assert "third-person" in STRUCTURES[third_person_doc]["persona"].lower() or "not in first person" in STRUCTURES[third_person_doc]["persona"].lower()
+
+
+def test_prompt_lists_expected_format_for_each_field_type():
+    system = build_messages(
+        STRUCTURES["rental"], "ta", "நேற்று", today=date(2026, 12, 13)
+    )[0]["content"]
+
+    assert "start_date (date, format: DD-MM-YYYY)" in system
+    assert "monthly_rent (amount, format: digits only 0-9)" in system
+    assert "rent_due_day (number, format: digits 0-9" in system
+    assert "owner_name (name, format:" in system
