@@ -7,452 +7,453 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 3 0 obj
-<< /Type /Pages /Count 8 /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R ] >>
+<< /Type /Pages /Count 10 /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R ] >>
 endobj
 4 0 obj
-<< /Length 2328 >>
+<< /Length 2605 >>
 stream
-q 0.059 0.090 0.165 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.118 0.161 0.231 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.369 0.918 0.831 rg 1 0 0 1 58.00 495.93 Tm (SCALER + WISPR HACKATHON  |  VOICE-FIRST REGIONAL LEGAL DOCS) Tj ET
-BT /F2 34.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 48.00 443.10 Tm (Sol Aavanam) Tj ET
-BT /F1 15.0 Tf 0.796 0.835 0.882 rg 1 0 0 1 48.00 415.25 Tm (Speak in your own language. Get a typed, print-ready document.) Tj ET
-q 0.118 0.161 0.231 rg 0.200 0.255 0.333 RG 1.00 w 48.00 233.00 418.00 122.00 re B Q
-q 0.078 0.722 0.651 rg 48.00 233.00 6.00 122.00 re f Q
-BT /F2 15.0 Tf 0.369 0.918 0.831 rg 1 0 0 1 68.00 322.25 Tm (4 Indian Languages) Tj ET
-BT /F1 12.0 Tf 0.886 0.910 0.941 rg 1 0 0 1 68.00 296.80 Tm (Tamil, Telugu, Hindi & Kannada voice + UI) Tj ET
-q 0.118 0.161 0.231 rg 0.200 0.255 0.333 RG 1.00 w 494.00 233.00 418.00 122.00 re B Q
-q 0.078 0.722 0.651 rg 494.00 233.00 6.00 122.00 re f Q
-BT /F2 15.0 Tf 0.369 0.918 0.831 rg 1 0 0 1 514.00 322.25 Tm (5 Legal Formats + Custom) Tj ET
-BT /F1 12.0 Tf 0.886 0.910 0.941 rg 1 0 0 1 514.00 296.80 Tm (Rental, Police Complaint, Petition, Sale,) Tj ET
-BT /F1 12.0 Tf 0.886 0.910 0.941 rg 1 0 0 1 514.00 279.80 Tm (Address + Shop Templates) Tj ET
-q 0.118 0.161 0.231 rg 0.200 0.255 0.333 RG 1.00 w 48.00 89.00 418.00 122.00 re B Q
-q 0.078 0.722 0.651 rg 48.00 89.00 6.00 122.00 re f Q
-BT /F2 15.0 Tf 0.369 0.918 0.831 rg 1 0 0 1 68.00 178.25 Tm (LangGraph + Sarvam AI) Tj ET
-BT /F1 12.0 Tf 0.886 0.910 0.941 rg 1 0 0 1 68.00 152.80 Tm (saaras:v4 STT, sarvam-105b extraction, bulbul:v3) Tj ET
-BT /F1 12.0 Tf 0.886 0.910 0.941 rg 1 0 0 1 68.00 135.80 Tm (Read Aloud) Tj ET
-q 0.118 0.161 0.231 rg 0.200 0.255 0.333 RG 1.00 w 494.00 89.00 418.00 122.00 re B Q
-q 0.078 0.722 0.651 rg 494.00 89.00 6.00 122.00 re f Q
-BT /F2 15.0 Tf 0.369 0.918 0.831 rg 1 0 0 1 514.00 178.25 Tm (117 Automated Tests) Tj ET
-BT /F1 12.0 Tf 0.886 0.910 0.941 rg 1 0 0 1 514.00 152.80 Tm (86 pytest + 31 Node.js tests + 6-case) Tj ET
-BT /F1 12.0 Tf 0.886 0.910 0.941 rg 1 0 0 1 514.00 135.80 Tm (offline/live eval suite) Tj ET
-BT /F1 9.0 Tf 0.580 0.639 0.722 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.580 0.639 0.722 rg 1 0 0 1 865.00 18.35 Tm (Slide 1 / 8) Tj ET
+q 0.957 0.961 0.996 rg 0.00 0.00 560.00 540.00 re f Q
+q 0.541 0.502 1.000 rg 560.00 0.00 400.00 540.00 re f Q
+BT /F2 10.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 499.50 Tm (SCALER + WISPR HACKATHON) Tj ET
+BT /F2 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 350.00 499.93 Tm (SOL AAVANAM | EVALUATION DECK) Tj ET
+BT /F2 10.0 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 356.50 Tm (DECEMBER 2026 | TAMIL | TELUGU | HINDI | KANNADA) Tj ET
+BT /F2 42.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 299.30 Tm (SOL AAVANAM) Tj ET
+BT /F2 42.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 251.30 Tm (PITCH DECK) Tj ET
+BT /F1 14.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 203.10 Tm (Speak in your own language. Get a typed,) Tj ET
+BT /F1 14.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 183.10 Tm (print-ready legal or civic document.) Tj ET
+q 0.059 0.078 0.259 rg 0.706 0.682 1.000 RG 2.00 w 602.00 72.00 310.00 396.00 re B Q
+q 0.431 0.388 0.961 rg 616.00 414.00 282.00 38.00 re f Q
+BT /F2 13.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 628.00 427.95 Tm (Rental Agreement \(Tamil\)) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 616.00 328.00 282.00 68.00 re B Q
+BT /F2 10.5 Tf 0.647 0.706 0.988 rg 1 0 0 1 626.00 375.07 Tm (Voice Input) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 357.67 Tm (Monthly rent 8000, advance 30000,) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 344.67 Tm (Gandhi St...) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 616.00 250.00 282.00 68.00 re B Q
+BT /F2 10.5 Tf 0.647 0.706 0.988 rg 1 0 0 1 626.00 297.07 Tm (Follow-Up \(only\)) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 279.67 Tm (Asked: start_date & term_months ->) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 266.67 Tm (01-01-2027, 11m) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 616.00 172.00 282.00 68.00 re B Q
+BT /F2 10.5 Tf 0.647 0.706 0.988 rg 1 0 0 1 626.00 219.07 Tm (Computed) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 201.67 Tm (end_date: 30-11-2027 | Rs. 8,000 in) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 188.67 Tm (words) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 616.00 94.00 282.00 68.00 re B Q
+BT /F2 10.5 Tf 0.647 0.706 0.988 rg 1 0 0 1 626.00 141.07 Tm (Export Ready) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 123.67 Tm (Check This flags + A4 PDF + OOXML) Tj ET
+BT /F1 9.8 Tf 0.886 0.910 0.941 rg 1 0 0 1 626.00 110.67 Tm (.docx) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 1 / 10) Tj ET
 endstream
 endobj
 5 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
 endobj
 6 0 obj
-<< /Length 4680 >>
+<< /Length 939 >>
 stream
-q 0.973 0.980 0.988 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.886 0.910 0.941 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.059 0.463 0.431 rg 1 0 0 1 58.00 495.93 Tm (25% RUBRIC  |  PROBLEM & MARKET OPPORTUNITY) Tj ET
-BT /F2 24.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 48.00 451.60 Tm (The Two-Person Regional Document Bottleneck) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 427.38 Tm (Millions speak Tamil, Telugu, Hindi, or Kannada fluently -- very few can type official scripts) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 410.38 Tm (cleanly.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 83.00 274.67 305.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 64.00 356.10 Tm (Who Faces This Pain) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 326.65 Tm (Citizens needing rental deeds,) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 311.65 Tm (police complaints, or petitions) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 285.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 286.65 Tm (Regional typing centres, e-Sevai /) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 271.65 Tm (CSC operators & advocates' clerks) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 245.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 246.65 Tm (Currently requires paying a) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 231.65 Tm (typist, waiting in queues, and) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 216.65 Tm (manual rework) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 342.67 83.00 274.67 305.00 re B Q
-q 0.706 0.325 0.035 rg 342.67 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 358.67 356.10 Tm (Why Current Tools Fail) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 358.67 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 326.65 Tm (Phone voice typing produces messy) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 311.65 Tm (text with no legal format or) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 296.65 Tm (blanks) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 358.67 270.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 271.65 Tm (Online portals \(e.g. IndiaFilings) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 256.65 Tm (Rs. 1,899+GST\) target English) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 241.65 Tm (metro users) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 358.67 215.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 216.65 Tm (People speak out of order, omit) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 201.65 Tm (dates/witnesses, and use) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 186.65 Tm (colloquial slang) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 637.33 83.00 274.67 305.00 re B Q
-q 0.310 0.275 0.898 rg 637.33 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 653.33 356.10 Tm (Unit Economics & Market Size) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 653.33 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 326.65 Tm (Sarvam cost: ~Rs. 3-5/doc \(7 min) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 311.65 Tm (audio @ Rs. 0.49/min + <Rs. 0.50) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 296.65 Tm (LLM\)) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 653.33 270.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 271.65 Tm (Typical shop charge: Rs.) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 256.65 Tm (20-100+/doc -> strong gross margin) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 653.33 230.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 231.65 Tm (10 docs/day x 25 days @ Rs. 20 =) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 216.65 Tm (Rs. 5,000/mo/shop \(20 shops = Rs.) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 201.65 Tm (1L/mo\)) Tj ET
-q 0.059 0.090 0.165 rg 48.00 40.00 864.00 30.00 re f Q
-BT /F2 10.5 Tf 0.369 0.918 0.831 rg 1 0 0 1 62.00 52.08 Tm (Evidence: Built from real Tamil register-office workflows; 5 common civic & legal formats mapped across 4 languages.) Tj ET
-BT /F1 9.0 Tf 0.392 0.455 0.545 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.278 0.333 0.412 rg 1 0 0 1 865.00 18.35 Tm (Slide 2 / 8) Tj ET
+q 0.541 0.502 1.000 rg 0.00 0.00 960.00 540.00 re f Q
+BT /F2 11.0 Tf 0.894 0.886 0.988 rg 1 0 0 1 430.44 375.65 Tm (MISSION STATEMENT) Tj ET
+BT /F2 26.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 238.85 322.90 Tm (Turn every regional typing shop and) Tj ET
+BT /F2 26.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 176.84 288.90 Tm (smartphone voice note into a fast, grounded,) Tj ET
+BT /F2 26.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 225.07 254.90 Tm (print-ready legal document -- without) Tj ET
+BT /F2 26.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 259.52 220.90 Tm (needing to type complex scripts.) Tj ET
+BT /F1 12.0 Tf 0.894 0.886 0.988 rg 1 0 0 1 138.96 178.80 Tm (Built for the 90%+ who speak regional languages fluently but rely on two-person dictation outside registrar offices.) Tj ET
+BT /F1 9.0 Tf 0.894 0.886 0.988 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.894 0.886 0.988 rg 1 0 0 1 864.00 20.35 Tm (Slide 2 / 10) Tj ET
 endstream
 endobj
 7 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 5539 >>
+<< /Length 3114 >>
 stream
-q 0.973 0.980 0.988 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.886 0.910 0.941 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.059 0.463 0.431 rg 1 0 0 1 58.00 495.93 Tm (25% RUBRIC  |  COMPETITIVE EDGE & ADOPTION POTENTIAL) Tj ET
-BT /F2 24.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 48.00 451.60 Tm (Sell TO the Typist First -- Don't Fight Them) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 427.38 Tm (B2B2C distribution through typing centres, paired with shop-owned custom templates.) Tj ET
-q 0.059 0.090 0.165 rg 48.00 368.00 540.00 30.00 re f Q
-BT /F2 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 56.00 380.50 Tm (Alternative) Tj ET
-BT /F2 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 201.00 380.50 Tm (What It Does) Tj ET
-BT /F2 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 386.00 380.50 Tm (Sol Aavanam Edge) Tj ET
-q 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 0.60 w 48.00 322.00 540.00 46.00 re B Q
-BT /F2 9.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 56.00 351.93 Tm (Human Typist) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 351.93 Tm (Knows local formats; slow) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 339.43 Tm (manual entry) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 351.93 Tm (Makes typists 3x faster; they) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 339.43 Tm (keep walk-in customers) Tj ET
-q 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 0.60 w 48.00 276.00 540.00 46.00 re B Q
-BT /F2 9.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 56.00 305.93 Tm (Phone Voice Typing) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 305.93 Tm (Raw speech-to-text, no) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 293.43 Tm (structure) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 305.93 Tm (Structured fields, legal) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 293.43 Tm (boilerplate, formal rewrite) Tj ET
-q 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 0.60 w 48.00 230.00 540.00 46.00 re B Q
-BT /F2 9.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 56.00 259.93 Tm (PleadEasy \(Rs. 499/mo\)) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 259.93 Tm (Voice-to-court-drafts for) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 247.43 Tm (advocates) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 259.93 Tm (Serves everyday civic/shop docs &) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 247.43 Tm (multi-language) Tj ET
-q 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 0.60 w 48.00 184.00 540.00 46.00 re B Q
-BT /F2 9.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 56.00 213.93 Tm (Online Rental Portals) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 213.93 Tm (Rs. 1,899+GST fixed English) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 201.43 Tm (forms) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 213.93 Tm (Draft-only from Rs. 20-49;) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 201.43 Tm (regional-first voice) Tj ET
-q 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 0.60 w 48.00 138.00 540.00 46.00 re B Q
-BT /F2 9.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 56.00 167.93 Tm (TNREGINET Online) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 167.93 Tm (Govt deed portal \(registrable) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 201.00 155.43 Tm (deeds\)) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 167.93 Tm (Covers complaints, petitions,) Tj ET
-BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 386.00 155.43 Tm (rentals & shop formats) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 608.00 254.00 304.00 144.00 re B Q
-q 0.059 0.463 0.431 rg 608.00 393.00 304.00 5.00 re f Q
-BT /F2 13.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 622.00 372.95 Tm (Why Shops Adopt) Tj ET
-BT /F2 11.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 622.00 348.65 Tm (*) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 349.07 Tm (Paste any shop's existing format -> AI) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 335.07 Tm (turns blanks into voice fields without) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 321.07 Tm (rewriting text) Tj ET
-BT /F2 11.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 622.00 300.65 Tm (*) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 301.07 Tm (Public template sharing earns usage) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 287.07 Tm (credits \(typist portal + SQLite ledger\)) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 608.00 96.00 304.00 144.00 re B Q
-q 0.310 0.275 0.898 rg 608.00 235.00 304.00 5.00 re f Q
-BT /F2 13.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 622.00 214.95 Tm (Pricing & Go-To-Market) Tj ET
-BT /F2 11.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 622.00 190.65 Tm (*) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 191.07 Tm (Operator Packs \(Rs. 499 / 25 docs\) ->) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 177.07 Tm (Pay-per-doc \(Rs. 49\) -> Shop SaaS \(Rs.) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 163.07 Tm (999/mo\)) Tj ET
-BT /F2 11.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 622.00 142.65 Tm (*) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 143.07 Tm (GTM: Visit 10-15 typing centres -> 5) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 129.07 Tm (free shop pilots -> convert to paid) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 634.00 115.08 Tm (packs) Tj ET
-BT /F1 9.0 Tf 0.392 0.455 0.545 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.278 0.333 0.412 rg 1 0 0 1 865.00 18.35 Tm (Slide 3 / 8) Tj ET
+q 0.957 0.961 0.996 rg 0.00 0.00 960.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 497.07 Tm (OVERVIEW / AT A GLANCE) Tj ET
+BT /F2 24.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 457.60 Tm (High-margin regional document) Tj ET
+BT /F2 24.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 427.60 Tm (drafting -- built and verified.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 286.00 420.00 96.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 286.00 5.00 96.00 re f Q
+BT /F2 12.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 357.80 Tm (Product & Languages) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 337.07 Tm (5 built-in legal/civic formats + custom shop) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 322.57 Tm (templates across Tamil, Telugu, Hindi & Kannada.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 178.00 420.00 96.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 178.00 5.00 96.00 re f Q
+BT /F2 12.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 249.80 Tm (Target Customers) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 229.07 Tm (B2B2C beachhead: regional typing centres,) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 214.57 Tm (e-Sevai / CSC operators & advocates' clerks.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 70.00 420.00 96.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 70.00 5.00 96.00 re f Q
+BT /F2 12.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 141.80 Tm (Engineering Proof) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 121.08 Tm (86 pytest + 31 Node.js tests \(117/117 passing\) +) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 106.58 Tm (6/6 offline extraction & tone evals.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 500.00 70.00 412.00 312.00 re B Q
+BT /F2 9.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 520.00 355.93 Tm (ILLUSTRATIVE MONTHLY REVENUE \(RS. THOUSANDS / AT RS. 20/DOC\)) Tj ET
+q 0.541 0.502 1.000 rg 530.00 124.00 42.00 3.70 re f Q
+BT /F2 9.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 545.97 137.62 Tm (5K) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 537.77 106.35 Tm (1 Shop) Tj ET
+q 0.541 0.502 1.000 rg 604.00 124.00 42.00 18.50 re f Q
+BT /F2 9.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 617.45 152.43 Tm (25K) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 609.57 106.35 Tm (5 Pilot) Tj ET
+q 0.541 0.502 1.000 rg 678.00 124.00 42.00 37.00 re f Q
+BT /F2 9.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 691.45 170.93 Tm (50K) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 681.36 106.35 Tm (10 Shops) Tj ET
+q 0.431 0.388 0.961 rg 752.00 124.00 42.00 74.00 re f Q
+BT /F2 9.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 762.93 207.93 Tm (100K) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 755.36 106.35 Tm (20 Shops) Tj ET
+q 0.431 0.388 0.961 rg 826.00 124.00 42.00 185.00 re f Q
+BT /F2 9.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 836.93 318.93 Tm (250K) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 829.36 106.35 Tm (50 Shops) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 3 / 10) Tj ET
 endstream
 endobj
 9 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3544 >>
+<< /Length 2974 >>
 stream
-q 0.973 0.980 0.988 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.886 0.910 0.941 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.059 0.463 0.431 rg 1 0 0 1 58.00 495.93 Tm (25% RUBRIC  |  TECHNICAL DEPTH \(1/2\)) Tj ET
-BT /F2 24.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 48.00 451.60 Tm (Voice-First LangGraph Pipeline \(Not a Wrapper\)) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 427.38 Tm (End-to-end audio compression, smart batch routing, stateful follow-up interviews &) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 410.38 Tm (zero-hallucination formatting.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 338.00 864.00 56.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 338.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 362.97 Tm (1. Browser Audio) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 371.65 Tm (PCM Worklet + WAV silence trimmer cuts pauses to ~0.3s so long pauses don't break) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 356.65 Tm (sentences \(up to 10 min main / 2 min field mic\).) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 272.00 864.00 56.00 re B Q
-q 0.118 0.161 0.231 rg 48.00 272.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 296.97 Tm (2. Smart STT Routing) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 305.65 Tm (Sarvam saaras:v4 quick API \(<=29s\) or automatic batch job polling \(>29s\) with) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 290.65 Tm (registrar-office vocabulary hints.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 206.00 864.00 56.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 206.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 230.97 Tm (3. Reviewed Grammar) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 239.65 Tm (Optional word-by-word diff \(correction.py\); auto-rejects edits that alter digits or change) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 224.65 Tm (length drastically.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 140.00 864.00 56.00 re B Q
-q 0.118 0.161 0.231 rg 48.00 140.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 164.97 Tm (4. LangGraph Flow) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 173.65 Tm (Stateful StateGraph \(flow.py\) extracts fields via sarvam-105b, pauses via interrupt\(\) for) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 158.65 Tm (up to 5 grouped follow-ups, & resumes.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 74.00 864.00 56.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 74.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 98.97 Tm (5. Deterministic Output) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 107.65 Tm (Fixed template clauses + IST relative dates + computed rental end_date + Indian) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 92.65 Tm (lakhs/crores in words + OOXML .docx + A4 PDF.) Tj ET
-q 0.059 0.090 0.165 rg 48.00 40.00 864.00 30.00 re f Q
-BT /F2 10.5 Tf 0.369 0.918 0.831 rg 1 0 0 1 62.00 52.08 Tm (Key Innovation: Colloquial-to-official persona rewriting turns casual speech/Tanglish into formal first-person or third-person regional prose.) Tj ET
-BT /F1 9.0 Tf 0.392 0.455 0.545 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.278 0.333 0.412 rg 1 0 0 1 865.00 18.35 Tm (Slide 4 / 8) Tj ET
+q 0.957 0.961 0.996 rg 0.00 0.00 480.00 540.00 re f Q
+q 0.541 0.502 1.000 rg 480.00 0.00 480.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 173.22 436.07 Tm (25% RUBRIC | THE PROBLEM) Tj ET
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 94.25 389.30 Tm (Why is getting a regional) Tj ET
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 100.08 361.30 Tm (document drafted still a) Tj ET
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 111.74 333.30 Tm (slow two-person queue?) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 244.00 384.00 54.00 re B Q
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 62.00 277.07 Tm (Citizens speak Tamil/Hindi/Telugu/Kannada) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 62.00 263.07 Tm (fluently, but regional keyboards are hard.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 180.00 384.00 54.00 re B Q
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 62.00 213.07 Tm (Phone voice typing outputs messy prose with) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 62.00 199.07 Tm (no legal structure or blanks.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 116.00 384.00 54.00 re B Q
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 62.00 149.07 Tm (Online portals \(Rs. 1,899+GST\) serve) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 62.00 135.07 Tm (English-literate metro users, not local) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 62.00 121.08 Tm (shops.) Tj ET
+BT /F2 10.5 Tf 0.894 0.886 0.988 rg 1 0 0 1 697.74 436.07 Tm (WHY NOW?) Tj ET
+BT /F2 22.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 585.91 389.30 Tm (Indic voice + LLM costs) Tj ET
+BT /F2 22.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 580.08 361.30 Tm (just dropped to ~Rs. 3-5) Tj ET
+BT /F2 22.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 644.21 333.30 Tm (per document.) Tj ET
+q 0.431 0.388 0.961 rg 0.616 0.588 1.000 RG 0.80 w 528.00 244.00 384.00 54.00 re B Q
+BT /F1 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 542.00 277.07 Tm (Sarvam saaras:v4 STT \(Rs. 0.49/min\) +) Tj ET
+BT /F1 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 542.00 263.07 Tm (sarvam-105b handle colloquial speech &) Tj ET
+BT /F1 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 542.00 249.07 Tm (Tanglish.) Tj ET
+q 0.431 0.388 0.961 rg 0.616 0.588 1.000 RG 0.80 w 528.00 180.00 384.00 54.00 re B Q
+BT /F1 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 542.00 213.07 Tm (At Rs. 20-100+ typist fees, shops get 3x) Tj ET
+BT /F1 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 542.00 199.07 Tm (throughput and immediate margin.) Tj ET
+q 0.431 0.388 0.961 rg 0.616 0.588 1.000 RG 0.80 w 528.00 116.00 384.00 54.00 re B Q
+BT /F1 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 542.00 149.07 Tm (Selling TO typing centres gives us built-in) Tj ET
+BT /F1 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 542.00 135.07 Tm (walk-in demand and printers on day one.) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 4 / 10) Tj ET
 endstream
 endobj
 11 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4792 >>
+<< /Length 3213 >>
 stream
-q 0.973 0.980 0.988 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.886 0.910 0.941 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.059 0.463 0.431 rg 1 0 0 1 58.00 495.93 Tm (25% RUBRIC  |  TECHNICAL DEPTH \(2/2\)) Tj ET
-BT /F2 24.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 48.00 451.60 Tm (Grounding, Safety Guardrails & Full-Stack Engineering) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 427.38 Tm (Built for high-stakes names, survey numbers, legal boilerplate integrity, and public deployment) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 410.38 Tm (safety.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 83.00 274.67 305.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 64.00 356.10 Tm (Anti-Hallucination Grounding) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 326.65 Tm (Restores split compound numbers) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 311.65 Tm (\(e.g. survey 112/3 if LLM drops) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 296.65 Tm (/3\)) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 270.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 271.65 Tm (Indic virama-aware 'Check this') Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 256.65 Tm (flags on names, amounts, dates &) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 241.65 Tm (long text) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 215.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 216.65 Tm (Source-sentence attribution shown) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 201.65 Tm (beside each extracted field) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 175.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 176.65 Tm (Strict sale clauses \(forfeiture /) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 161.65 Tm (double refund\) OFF by default) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 342.67 83.00 274.67 305.00 re B Q
-q 0.706 0.325 0.035 rg 342.67 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 358.67 356.10 Tm (Security & Cost Controls) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 358.67 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 326.65 Tm (Per-IP rate limiter, daily INR) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 311.65 Tm (spending cap & optional) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 296.65 Tm (X-Access-Code) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 358.67 270.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 271.65 Tm (Prompt-injection guards on pasted) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 256.65 Tm (custom templates \(8K char / 40) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 241.65 Tm (field cap\)) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 358.67 215.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 216.65 Tm (Scrypt-hashed typist auth,) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 201.65 Tm (HttpOnly cookies & idempotent) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 186.65 Tm (credit_events) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 637.33 83.00 274.67 305.00 re B Q
-q 0.310 0.275 0.898 rg 637.33 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 653.33 356.10 Tm (Verification & Export Stack) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 653.33 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 326.65 Tm (Pure-Python OOXML .docx generator) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 311.65 Tm (\(app/docx_export.py, zero C deps\)) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 653.33 285.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 286.65 Tm (Sarvam bulbul:v3 chunked) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 271.65 Tm (Read-Aloud TTS for audio) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 256.65 Tm (verification) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 653.33 230.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 231.65 Tm (86 Python tests + 31 Node.js tests) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 216.65 Tm (+ 6-case eval harness \(100%) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 201.65 Tm (passing\)) Tj ET
-BT /F1 9.0 Tf 0.392 0.455 0.545 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.278 0.333 0.412 rg 1 0 0 1 865.00 18.35 Tm (Slide 5 / 8) Tj ET
+q 1.000 1.000 1.000 rg 0.00 0.00 960.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 495.07 Tm (25% RUBRIC | MARKET OPPORTUNITY) Tj ET
+BT /F2 20.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 461.00 Tm (From Tamil Nadu typing centres to) Tj ET
+BT /F2 20.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 435.00 Tm (pan-India civic & legal drafting.) Tj ET
+BT /F2 11.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 392.23 Tm (Total Addressable Market \(TAM\)) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 375.50 Tm (Hundreds of millions of Indian citizens & businesses) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 361.50 Tm (needing regional rental, police, petition & property) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 347.50 Tm (drafts.) Tj ET
+BT /F2 11.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 316.23 Tm (Serviceable Addressable Market \(SAM\)) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 299.50 Tm (Thousands of regional typing centres, e-Sevai / CSC) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 285.50 Tm (kiosks & advocate clerk desks across TN, AP/TS, KA &) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 271.50 Tm (Hindi states.) Tj ET
+BT /F2 11.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 240.22 Tm (Target Beachhead) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 223.50 Tm (Tamil Nadu register-office & taluk typing shops \(5) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 209.50 Tm (free pilot shops -> 20-50 paid shops\).) Tj ET
+BT /F2 11.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 178.22 Tm (Unit Margin) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 161.50 Tm (Rs. 3-5 Sarvam cost/doc vs Rs. 20-49 app pack or Rs.) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 147.50 Tm (20-100+ shop fee.) Tj ET
+q 0.773 0.753 0.980 rg 880.00 252.00 m 880.00 351.41 799.41 432.00 700.00 432.00 c 600.59 432.00 520.00 351.41 520.00 252.00 c 520.00 152.59 600.59 72.00 700.00 72.00 c 799.41 72.00 880.00 152.59 880.00 252.00 c f Q
+BT /F2 9.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 644.62 405.93 Tm (TAM: All Regional Docs) Tj ET
+q 0.635 0.608 0.996 rg 834.00 206.00 m 834.00 280.01 774.01 340.00 700.00 340.00 c 625.99 340.00 566.00 280.01 566.00 206.00 c 566.00 131.99 625.99 72.00 700.00 72.00 c 774.01 72.00 834.00 131.99 834.00 206.00 c f Q
+BT /F2 9.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 642.10 313.93 Tm (SAM: Typing & CSC Shops) Tj ET
+q 0.486 0.447 1.000 rg 790.00 162.00 m 790.00 211.71 749.71 252.00 700.00 252.00 c 650.29 252.00 610.00 211.71 610.00 162.00 c 610.00 112.29 650.29 72.00 700.00 72.00 c 749.71 72.00 790.00 112.29 790.00 162.00 c f Q
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 644.62 225.93 Tm (TARGET: TN Pilot Shops) Tj ET
+q 0.345 0.298 0.910 rg 752.00 124.00 m 752.00 152.72 728.72 176.00 700.00 176.00 c 671.28 176.00 648.00 152.72 648.00 124.00 c 648.00 95.28 671.28 72.00 700.00 72.00 c 728.72 72.00 752.00 95.28 752.00 124.00 c f Q
+BT /F2 9.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 659.46 140.35 Tm (UNIT: Rs.3-5 Cost) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 5 / 10) Tj ET
 endstream
 endobj
 13 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3665 >>
+<< /Length 2791 >>
 stream
-q 0.973 0.980 0.988 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.886 0.910 0.941 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.059 0.463 0.431 rg 1 0 0 1 58.00 495.93 Tm (25% RUBRIC  |  RISKS, LIMITATIONS & MITIGATION) Tj ET
-BT /F2 24.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 48.00 451.60 Tm (Honest Limitations & Concrete Mitigations) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 427.38 Tm (We treat legal drafting and regional AI with discipline -- every risk has an architectural or) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 410.38 Tm (operational control.) Tj ET
-q 0.059 0.090 0.165 rg 48.00 362.00 864.00 32.00 re f Q
-BT /F2 11.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 374.65 Tm (Risk / Limitation) Tj ET
-BT /F2 11.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 295.00 374.65 Tm (Impact) Tj ET
-BT /F2 11.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 520.00 374.65 Tm (Current Control & Next Mitigation) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 0.70 w 48.00 302.00 864.00 60.00 re B Q
-BT /F2 10.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 60.00 342.07 Tm (Unreviewed legal templates) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 295.00 342.07 Tm (Wrong clause erodes user trust) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 342.07 Tm ('Draft only' notice; launch Tamil-only \(5 formats\) with lawyer) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 328.07 Tm (review badge) Tj ET
-q 0.945 0.961 0.976 rg 0.796 0.835 0.882 RG 0.70 w 48.00 242.00 864.00 60.00 re B Q
-BT /F2 10.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 60.00 282.07 Tm (AI swaps \(owner vs tenant\) & noise) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 295.00 282.07 Tm (Silent factual error in document) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 282.07 Tm ('Check this' flags, source sentences, Read Aloud TTS; build) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 268.07 Tm (50-100 audio eval set) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 0.70 w 48.00 182.00 864.00 60.00 re B Q
-BT /F2 10.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 60.00 222.07 Tm (Citizen data privacy \(DPDP 2027\)) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 295.00 222.07 Tm (PII in audio/text sent to AI) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 222.07 Tm (Sarvam training opt-out, zero transcript DB \(ephemeral memory\),) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 208.07 Tm (consent & clear controls) Tj ET
-q 0.945 0.961 0.976 rg 0.796 0.835 0.882 RG 0.70 w 48.00 122.00 864.00 60.00 re B Q
-BT /F2 10.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 60.00 162.07 Tm (Single-vendor & API credit drain) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 295.00 162.07 Tm (Downtime or public link abuse) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 162.07 Tm (Rate limit + daily INR spend cap + access code;) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 148.07 Tm (provider-abstracted client modules) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 0.70 w 48.00 62.00 864.00 60.00 re B Q
-BT /F2 10.5 Tf 0.059 0.090 0.165 rg 1 0 0 1 60.00 102.08 Tm (Desktop-first POC UX) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 295.00 102.08 Tm (Individuals arrive on mobile) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 102.08 Tm (B2B typing-centre desktop launch first; mobile responsive) Tj ET
-BT /F1 10.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 520.00 88.08 Tm (recording in Phase 2) Tj ET
-BT /F1 9.0 Tf 0.392 0.455 0.545 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.278 0.333 0.412 rg 1 0 0 1 865.00 18.35 Tm (Slide 6 / 8) Tj ET
+q 0.957 0.961 0.996 rg 0.00 0.00 960.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 491.07 Tm (SOLUTION | CORE CAPABILITIES) Tj ET
+BT /F2 24.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 451.60 Tm (Three pillars turn spoken speech into) Tj ET
+BT /F2 24.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 421.60 Tm (verified, print-ready documents.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 72.00 272.00 310.00 re B Q
+q 0.925 0.922 1.000 rg 48.00 290.00 272.00 92.00 re f Q
+BT /F2 13.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 87.54 332.95 Tm (01 | Multi-Turn Voice Intake) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 68.00 258.65 Tm (Speak out of order in Tamil,) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 68.00 242.65 Tm (Telugu, Hindi or Kannada.) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 68.00 226.65 Tm (Browser silence-trimming +) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 68.00 210.65 Tm (stateless follow-up turns ask) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 68.00 194.65 Tm (only missing fields \(`only`) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 68.00 178.65 Tm (parameter\).) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 344.00 72.00 272.00 310.00 re B Q
+q 0.894 0.886 0.988 rg 344.00 290.00 272.00 92.00 re f Q
+BT /F2 13.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 376.65 332.95 Tm (02 | Zero-Invented Boilerplate) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 364.00 258.65 Tm (Fixed legal clauses stay locked) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 364.00 242.65 Tm (in templates. Colloquial speech) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 364.00 226.65 Tm (is rewritten to formal official) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 364.00 210.65 Tm (tone; survey numbers like 112/3) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 364.00 194.65 Tm (are restored & flagged.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 640.00 72.00 272.00 310.00 re B Q
+q 0.847 0.831 0.980 rg 640.00 290.00 272.00 92.00 re f Q
+BT /F2 13.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 682.99 332.95 Tm (03 | Print, Word & Audio QA) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 660.00 258.65 Tm (Live A4 PDF print, Indian) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 660.00 242.65 Tm (lakhs/crores in words,) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 660.00 226.65 Tm (pure-Python OOXML .docx export,) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 660.00 210.65 Tm (and Sarvam bulbul:v3 Read Aloud) Tj ET
+BT /F1 11.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 660.00 194.65 Tm (audio review.) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 6 / 10) Tj ET
 endstream
 endobj
 15 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 3294 >>
+<< /Length 4454 >>
 stream
-q 0.973 0.980 0.988 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.886 0.910 0.941 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.059 0.463 0.431 rg 1 0 0 1 58.00 495.93 Tm (LIVE DEMO SCRIPT  |  ROUND 1 \(4 MIN\) & ROUND 2 \(6 MIN\)) Tj ET
-BT /F2 24.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 48.00 451.60 Tm (Live Demo: Speak -> Follow-Up -> Print & Export) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 427.38 Tm (Remember: our deck supports the live demo -- here is the exact end-to-end flow.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 338.00 864.00 56.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 338.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 362.97 Tm (1. Pick Format & Language) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 371.65 Tm (Select Tamil + House Rental Agreement; show 'What to mention' checklist & English/Tamil UI) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 356.65 Tm (toggle.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 272.00 864.00 56.00 re B Q
-q 0.118 0.161 0.231 rg 48.00 272.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 296.97 Tm (2. Colloquial Voice Input) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 305.65 Tm (Dictate rental terms naturally, intentionally omitting start_date and witness names.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 206.00 864.00 56.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 206.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 230.97 Tm (3. LangGraph Follow-Up) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 239.65 Tm (App pauses before Document view, asks missing start_date & term -> answer by voice \('next) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 224.65 Tm (month 1st for 12 months'\).) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 140.00 864.00 56.00 re B Q
-q 0.118 0.161 0.231 rg 48.00 140.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 164.97 Tm (4. Grounded Live Preview) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 173.65 Tm (Inspect calculated end_date, Indian rupees in words, 'Check this' flags & source) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 158.65 Tm (sentences.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 74.00 864.00 56.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 74.00 215.00 56.00 re f Q
-BT /F2 11.8 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 98.97 Tm (5. Export, Read Aloud & Custom) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 107.65 Tm (Read Aloud in Tamil \(bulbul:v3\), print A4 PDF / download .docx, & demo) Tj ET
-BT /F1 11.0 Tf 0.118 0.161 0.231 rg 1 0 0 1 276.00 92.65 Tm (Paste-Your-Own-Format typist template.) Tj ET
-q 0.059 0.090 0.165 rg 48.00 40.00 864.00 30.00 re f Q
-BT /F2 10.5 Tf 0.369 0.918 0.831 rg 1 0 0 1 62.00 52.08 Tm (Offline Backup: GitHub Pages Evaluation Hub includes an interactive client-side simulator across Tamil, Telugu, Hindi & Kannada.) Tj ET
-BT /F1 9.0 Tf 0.392 0.455 0.545 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.278 0.333 0.412 rg 1 0 0 1 865.00 18.35 Tm (Slide 7 / 8) Tj ET
+q 0.957 0.961 0.996 rg 0.00 0.00 590.00 540.00 re f Q
+q 0.541 0.502 1.000 rg 590.00 0.00 370.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 495.07 Tm (25% RUBRIC | TECHNICAL DEPTH) Tj ET
+BT /F2 21.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 460.15 Tm (Purpose-built voice, grounding &) Tj ET
+BT /F2 21.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 434.15 Tm (safety stack -- not a thin LLM) Tj ET
+BT /F2 21.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 408.15 Tm (wrapper.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 322.00 508.00 76.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 322.00 5.00 76.00 re f Q
+BT /F2 11.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 378.65 Tm (Browser Audio Engineering) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 362.93 Tm (PCM Worklet compresses silences to ~0.3s so natural pauses don't) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 349.93 Tm (split sentences \(10m main / 2m field mic\).) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 236.00 508.00 76.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 236.00 5.00 76.00 re f Q
+BT /F2 11.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 292.65 Tm (Smart Sarvam Routing) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 276.93 Tm (saaras:v4 quick STT \(<=29s\) or automatic batch job polling \(>29s\)) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 263.93 Tm (+ registrar vocabulary hints + digit-safe grammar diff.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 150.00 508.00 76.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 150.00 5.00 76.00 re f Q
+BT /F2 11.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 206.65 Tm (Multi-Turn Extraction Flow) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 190.93 Tm (Live UI \(documents.js + followup.js\) tracks missing fields & calls) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 177.93 Tm (POST /api/documents/{id}/extract with `only`; backend also) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 164.93 Tm (includes compiled LangGraph StateGraph \(/session & /answer\) in) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 151.93 Tm (flow.py.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 64.00 508.00 76.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 64.00 5.00 76.00 re f Q
+BT /F2 11.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 120.65 Tm (Grounding & Safety Guardrails) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 104.92 Tm (Indic virama-aware 'Check this' flags, source-sentence chips,) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 91.92 Tm (computed rental end_date, per-IP rate limit, daily INR spend cap &) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 78.92 Tm (access code.) Tj ET
+q 0.059 0.078 0.259 rg 0.706 0.682 1.000 RG 1.50 w 620.00 72.00 300.00 380.00 re B Q
+BT /F2 14.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 642.00 416.10 Tm (Verified Engineering Stack) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 642.00 318.00 256.00 66.00 re B Q
+BT /F2 10.0 Tf 0.647 0.706 0.988 rg 1 0 0 1 654.00 363.50 Tm (Backend) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 345.50 Tm (FastAPI + SQLite \(scrypt\) +) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 332.00 Tm (OOXML .docx) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 642.00 242.00 256.00 66.00 re B Q
+BT /F2 10.0 Tf 0.647 0.706 0.988 rg 1 0 0 1 654.00 287.50 Tm (AI Models) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 269.50 Tm (saaras:v4 | sarvam-105b |) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 256.00 Tm (bulbul:v3) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 642.00 166.00 256.00 66.00 re B Q
+BT /F2 10.0 Tf 0.647 0.706 0.988 rg 1 0 0 1 654.00 211.50 Tm (Frontend) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 193.50 Tm (Zero-build ES modules \(4 Indic) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 180.00 Tm (UIs\)) Tj ET
+q 0.118 0.141 0.361 rg 0.227 0.259 0.541 RG 0.80 w 642.00 90.00 256.00 66.00 re B Q
+BT /F2 10.0 Tf 0.647 0.706 0.988 rg 1 0 0 1 654.00 135.50 Tm (Tests & Evals) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 117.50 Tm (86 pytest + 31 Node + 6/6) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 654.00 104.00 Tm (offline evals) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 7 / 10) Tj ET
 endstream
 endobj
 17 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 3948 >>
+<< /Length 3888 >>
 stream
-q 0.973 0.980 0.988 rg 0.00 0.00 960.00 540.00 re f Q
-q 0.078 0.722 0.651 rg 0.00 534.00 960.00 6.00 re f Q
-q 0.886 0.910 0.941 rg 48.00 488.00 475.00 22.00 re f Q
-BT /F2 9.5 Tf 0.059 0.463 0.431 rg 1 0 0 1 58.00 495.93 Tm (EXECUTION ROADMAP  |  WEEKS 1-12 & EVALUATION LINKS) Tj ET
-BT /F2 24.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 48.00 451.60 Tm (From Hackathon POC to Revenue-Generating Pilot) Tj ET
-BT /F1 12.5 Tf 0.278 0.333 0.412 rg 1 0 0 1 48.00 427.38 Tm (Clear 12-week validation milestones before scaling across states and languages.) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 48.00 83.00 274.67 305.00 re B Q
-q 0.059 0.463 0.431 rg 48.00 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 64.00 356.10 Tm (Weeks 1-5: Ground Truth) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 326.65 Tm (Visit 10-15 typing centres;) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 311.65 Tm (collect 5 real shop formats) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 285.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 286.65 Tm (Lawyer & native-reader review of) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 271.65 Tm (Tamil templates) Tj ET
-BT /F2 12.0 Tf 0.059 0.463 0.431 rg 1 0 0 1 64.00 245.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 246.65 Tm (50-100 noisy audio eval set \(>=95%) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 76.00 231.65 Tm (name/number accuracy\)) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 342.67 83.00 274.67 305.00 re B Q
-q 0.310 0.275 0.898 rg 342.67 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 358.67 356.10 Tm (Weeks 6-12: Pilot & Monetize) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 358.67 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 326.65 Tm (Free pilot in 5 shops \(target: >=3) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 311.65 Tm (weekly active shops\)) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 358.67 285.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 286.65 Tm (Measure documents printed/week &) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 271.65 Tm (field edit rate) Tj ET
-BT /F2 12.0 Tf 0.310 0.275 0.898 rg 1 0 0 1 358.67 245.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 246.65 Tm (Launch Rs. 499/25-doc packs &) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 370.67 231.65 Tm (public template credits) Tj ET
-q 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 1.00 w 637.33 83.00 274.67 305.00 re B Q
-q 0.706 0.325 0.035 rg 637.33 382.00 274.67 6.00 re f Q
-BT /F2 14.0 Tf 0.059 0.090 0.165 rg 1 0 0 1 653.33 356.10 Tm (Evaluation Links) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 653.33 325.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 326.65 Tm (GitHub Repo:) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 311.65 Tm (github.com/Riyasyacub/sol_aavanam) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 653.33 285.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 286.65 Tm (GitHub Pages Hub:) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 271.65 Tm (riyasyacub.github.io/sol_aavanam/) Tj ET
-BT /F2 12.0 Tf 0.706 0.325 0.035 rg 1 0 0 1 653.33 245.80 Tm (*) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 246.65 Tm (Run Locally: docker compose up) Tj ET
-BT /F1 11.0 Tf 0.200 0.255 0.333 rg 1 0 0 1 665.33 231.65 Tm (--build \(port 8000\)) Tj ET
-q 0.059 0.090 0.165 rg 48.00 40.00 864.00 30.00 re f Q
-BT /F2 10.5 Tf 0.369 0.918 0.831 rg 1 0 0 1 62.00 52.08 Tm (Thank you! Ready for live demo and Q&A.) Tj ET
-BT /F1 9.0 Tf 0.392 0.455 0.545 rg 1 0 0 1 48.00 18.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon Submission) Tj ET
-BT /F2 9.0 Tf 0.278 0.333 0.412 rg 1 0 0 1 865.00 18.35 Tm (Slide 8 / 8) Tj ET
+q 0.957 0.961 0.996 rg 0.00 0.00 960.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 497.07 Tm (25% RUBRIC | COMPETITIVE EDGE & REVENUE) Tj ET
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 461.30 Tm (How we win adoption & monetize typing centres.) Tj ET
+q 0.059 0.078 0.259 rg 48.00 382.00 520.00 30.00 re f Q
+BT /F2 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 58.00 394.50 Tm (Alternative) Tj ET
+BT /F2 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 203.00 394.50 Tm (Limitation) Tj ET
+BT /F2 10.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 368.00 394.50 Tm (Sol Aavanam Edge) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 304.00 520.00 78.00 re B Q
+BT /F2 10.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 58.00 359.50 Tm (Human Typist) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 203.00 359.50 Tm (Manual typing bottleneck) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 368.00 359.50 Tm (3x faster drafting; keeps walk-in) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 368.00 345.50 Tm (footfall) Tj ET
+q 0.925 0.922 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 226.00 520.00 78.00 re B Q
+BT /F2 10.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 58.00 281.50 Tm (Phone Voice Typing) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 203.00 281.50 Tm (No legal format or blanks) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 368.00 281.50 Tm (Fixed clauses + formal tone +) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 368.00 267.50 Tm (fields) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 148.00 520.00 78.00 re B Q
+BT /F2 10.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 58.00 203.50 Tm (PleadEasy \(Rs.499/mo\)) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 203.00 203.50 Tm (Advocate court pleadings) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 368.00 203.50 Tm (Everyday shop docs + 4 languages) Tj ET
+q 0.925 0.922 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 70.00 520.00 78.00 re B Q
+BT /F2 10.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 58.00 125.50 Tm (IndiaFilings /) Tj ET
+BT /F2 10.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 58.00 111.50 Tm (TNREGINET) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 203.00 125.50 Tm (Rs.1,899+ / deeds only) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 368.00 125.50 Tm (Rs.20-49 drafts; complaints &) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 368.00 111.50 Tm (shop formats) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 592.00 310.00 320.00 102.00 re B Q
+q 0.431 0.388 0.961 rg 592.00 407.00 320.00 5.00 re f Q
+BT /F2 11.0 Tf 0.431 0.388 0.961 rg 1 0 0 1 608.00 388.65 Tm (Operator Packs) Tj ET
+BT /F2 17.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 608.00 363.55 Tm (Rs. 499 / 25 docs) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 608.00 341.50 Tm (Primary GTM wedge for typing shops) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 592.00 194.00 320.00 102.00 re B Q
+q 0.431 0.388 0.961 rg 592.00 291.00 320.00 5.00 re f Q
+BT /F2 11.0 Tf 0.431 0.388 0.961 rg 1 0 0 1 608.00 272.65 Tm (Pay-Per-Doc / SaaS) Tj ET
+BT /F2 17.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 608.00 247.55 Tm (Rs. 49 or Rs. 999/mo) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 608.00 225.50 Tm (Walk-in citizen & high-volume shop tiers) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 592.00 78.00 320.00 102.00 re B Q
+q 0.431 0.388 0.961 rg 592.00 175.00 320.00 5.00 re f Q
+BT /F2 11.0 Tf 0.431 0.388 0.961 rg 1 0 0 1 608.00 156.65 Tm (Template Flywheel) Tj ET
+BT /F2 17.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 608.00 131.55 Tm (Private / Public Credits) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 608.00 109.50 Tm (Paste shop doc -> extract blanks -> earn) Tj ET
+BT /F1 10.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 608.00 96.00 Tm (credits) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 8 / 10) Tj ET
 endstream
 endobj
 19 0 obj
 << /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
+<< /Length 2925 >>
+stream
+q 0.957 0.961 0.996 rg 0.00 0.00 960.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 497.07 Tm (25% RUBRIC | RISKS & LIMITATIONS) Tj ET
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 461.30 Tm (Transparent limitations with concrete architectural) Tj ET
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 433.30 Tm (& pilot controls.) Tj ET
+q 0.059 0.078 0.259 rg 48.00 380.00 864.00 32.00 re f Q
+BT /F2 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 393.07 Tm (Risk / Limitation) Tj ET
+BT /F2 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 285.00 393.07 Tm (Why It Matters) Tj ET
+BT /F2 10.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 520.00 393.07 Tm (Current Control & Next Step) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 300.00 864.00 80.00 re B Q
+BT /F2 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 60.00 357.07 Tm (Unreviewed legal formats) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 285.00 357.07 Tm (Templates come from online samples) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 357.07 Tm ('Draft only' banner; Tamil-only 5-format lawyer review before) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 342.57 Tm (charging) Tj ET
+q 0.925 0.922 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 220.00 864.00 80.00 re B Q
+BT /F2 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 60.00 277.07 Tm (AI role swaps & noisy shops) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 285.00 277.07 Tm (Owner/tenant swapped in early test;) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 285.00 262.57 Tm (WER unmeasured) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 277.07 Tm ('Check this' flags, source sentences, Read Aloud TTS & 50-100) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 262.57 Tm (audio eval set) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 140.00 864.00 80.00 re B Q
+BT /F2 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 60.00 197.07 Tm (Citizen PII \(DPDP 2027\)) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 285.00 197.07 Tm (Names/complaints sent to STT/LLM) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 197.07 Tm (Sarvam training opt-out, zero transcript DB, consent &) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 182.57 Tm (clear-draft controls) Tj ET
+q 0.925 0.922 1.000 rg 0.847 0.855 0.941 RG 0.70 w 48.00 60.00 864.00 80.00 re B Q
+BT /F2 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 60.00 117.08 Tm (Single vendor & API drain) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 285.00 117.08 Tm (Credit abuse on public demo links) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 117.08 Tm (Per-IP rate limit + daily INR spend cap + access code; modular) Tj ET
+BT /F1 10.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 520.00 102.58 Tm (clients) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 9 / 10) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 3522 >>
+stream
+q 0.957 0.961 0.996 rg 0.00 0.00 960.00 540.00 re f Q
+BT /F2 10.5 Tf 0.431 0.388 0.961 rg 1 0 0 1 48.00 497.07 Tm (LIVE DEMO & 12-WEEK ROADMAP) Tj ET
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 48.00 461.30 Tm (4-minute live demo flow & validation milestones.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 342.00 200.00 84.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 421.00 200.00 5.00 re f Q
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 64.00 391.30 Tm (86 + 31) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 64.00 365.93 Tm (Automated Python & JS Tests) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 269.00 342.00 200.00 84.00 re B Q
+q 0.431 0.388 0.961 rg 269.00 421.00 200.00 5.00 re f Q
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 285.00 391.30 Tm (6 / 6) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 285.00 365.93 Tm (Offline Extraction Evals) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 490.00 342.00 200.00 84.00 re B Q
+q 0.431 0.388 0.961 rg 490.00 421.00 200.00 5.00 re f Q
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 506.00 391.30 Tm (~Rs. 3-5) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 506.00 365.93 Tm (Sarvam Cost per Document) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 711.00 342.00 200.00 84.00 re B Q
+q 0.431 0.388 0.961 rg 711.00 421.00 200.00 5.00 re f Q
+BT /F2 22.0 Tf 0.059 0.078 0.259 rg 1 0 0 1 727.00 391.30 Tm (5 Shops) Tj ET
+BT /F1 9.5 Tf 0.278 0.302 0.439 rg 1 0 0 1 727.00 365.93 Tm (Weeks 6-9 Pilot Target) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 268.00 864.00 52.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 268.00 235.00 52.00 re f Q
+BT /F2 11.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 62.00 291.65 Tm (Weeks 1-2 | Field Discovery) Tj ET
+BT /F1 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 298.00 293.07 Tm (Visit 10-15 typing centres; collect 5 real shop formats & pricing.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 208.00 864.00 52.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 208.00 235.00 52.00 re f Q
+BT /F2 11.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 62.00 231.65 Tm (Weeks 2-5 | Review & Eval) Tj ET
+BT /F1 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 298.00 233.07 Tm (Lawyer/native review of Tamil templates + 50-100 recording eval \(>=95% key/num) Tj ET
+BT /F1 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 298.00 219.07 Tm (accuracy\).) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 148.00 864.00 52.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 148.00 235.00 52.00 re f Q
+BT /F2 11.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 62.00 171.65 Tm (Weeks 6-9 | Free Shop Pilot) Tj ET
+BT /F1 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 298.00 173.07 Tm (Deploy in 5 shops; target >=3 weekly active shops & track docs printed/week.) Tj ET
+q 1.000 1.000 1.000 rg 0.847 0.855 0.941 RG 1.00 w 48.00 88.00 864.00 52.00 re B Q
+q 0.431 0.388 0.961 rg 48.00 88.00 235.00 52.00 re f Q
+BT /F2 11.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 62.00 111.65 Tm (Weeks 10-12 | Paid Launch) Tj ET
+BT /F1 10.5 Tf 0.059 0.078 0.259 rg 1 0 0 1 298.00 113.08 Tm (Convert to Rs. 499/25-doc packs & scale custom template sharing.) Tj ET
+q 0.059 0.078 0.259 rg 48.00 46.00 864.00 28.00 re f Q
+BT /F2 9.5 Tf 0.780 0.824 0.996 rg 1 0 0 1 170.35 56.92 Tm (Repo: github.com/Riyasyacub/sol_aavanam   |   Hub: riyasyacub.github.io/sol_aavanam/   |   Local: docker compose up --build) Tj ET
+BT /F1 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 48.00 20.35 Tm (Sol Aavanam | Scaler + Wispr Hackathon) Tj ET
+BT /F2 9.0 Tf 0.278 0.302 0.439 rg 1 0 0 1 864.00 20.35 Tm (Slide 10 / 10) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 22 0 R >>
+endobj
+24 0 obj
 << /Type /Catalog /Pages 3 0 R >>
 endobj
 xref
-0 21
+0 25
 0000000000 65535 f 
 0000000015 00000 n 
 0000000085 00000 n 
 0000000160 00000 n 
-0000000266 00000 n 
-0000002646 00000 n 
-0000002782 00000 n 
-0000007514 00000 n 
-0000007650 00000 n 
-0000013241 00000 n 
-0000013377 00000 n 
-0000016974 00000 n 
-0000017112 00000 n 
-0000021957 00000 n 
-0000022095 00000 n 
-0000025813 00000 n 
-0000025951 00000 n 
-0000029298 00000 n 
-0000029436 00000 n 
-0000033437 00000 n 
-0000033575 00000 n 
+0000000281 00000 n 
+0000002938 00000 n 
+0000003074 00000 n 
+0000004064 00000 n 
+0000004200 00000 n 
+0000007366 00000 n 
+0000007502 00000 n 
+0000010529 00000 n 
+0000010667 00000 n 
+0000013933 00000 n 
+0000014071 00000 n 
+0000016915 00000 n 
+0000017053 00000 n 
+0000021560 00000 n 
+0000021698 00000 n 
+0000025639 00000 n 
+0000025777 00000 n 
+0000028755 00000 n 
+0000028893 00000 n 
+0000032468 00000 n 
+0000032606 00000 n 
 trailer
-<< /Size 21 /Root 20 0 R >>
+<< /Size 25 /Root 24 0 R >>
 startxref
-33625
+32656
 %%EOF

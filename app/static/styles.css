@@ -1478,3 +1478,20 @@ button.vis-toggle.is-public {
   border-top: 1px solid var(--line);
 }
 .dir-use-btn { padding: 0.42rem 0.95rem; font-size: 0.85rem; }
+
+.goal-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.goal-switch:hover {
+  background: rgb(255 255 255 / 0.18);
+}

@@ -95,7 +95,7 @@ const TemplatesIndex = (() => {
       name: item.name,
       localName: item.localName,
       author: "",
-      usesCount: 0,
+      usesCount: item.uses_count || 0,
       updatedAt: 0,
       fieldLabels: builtinFields(item.id),
     }));
@@ -128,10 +128,12 @@ const TemplatesIndex = (() => {
         if (b.kind === "official" && a.kind !== "official") return -1;
         return (b.updatedAt || 0) - (a.updatedAt || 0);
       }
-      // popular: official first, then highest public uses
+      // popular: sort highest uses across built-in and community templates; official precedes on ties
+      const diff = (b.usesCount || 0) - (a.usesCount || 0);
+      if (diff !== 0) return diff;
       if (a.kind === "official" && b.kind !== "official") return -1;
       if (b.kind === "official" && a.kind !== "official") return 1;
-      return (b.usesCount || 0) - (a.usesCount || 0);
+      return 0;
     });
 
     const summary = $("dir-summary");
@@ -172,7 +174,7 @@ const TemplatesIndex = (() => {
       useBtn.addEventListener("click", () => selectTemplateAndGo(item));
 
       const footerNodes = [];
-      if (item.isPublic && item.kind !== "official") {
+      if (item.kind === "official" || item.isPublic) {
         const usesWord = I18n.plain("typistUsesWord") || "uses";
         footerNodes.push(el("span", { className: "hint" }, `${item.usesCount} ${usesWord}`));
       } else {

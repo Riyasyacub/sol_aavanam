@@ -1,13 +1,16 @@
-"""Generate hackathon evaluation artifacts:
-1. submission/Sol_Aavanam_Pitch_Deck.pptx (native 16:9 PowerPoint with speaker notes)
-2. submission/Sol_Aavanam_Pitch_Deck.pdf  (matching 16:9 landscape vector PDF)
-3. submission/Sol_Aavanam_Evaluation_Brief.pdf (A4 2-page judge handout PDF)
+"""Generate hackathon evaluation artifacts styled after the VC Pitch Deck reference:
+1. submission/Sol_Aavanam_Pitch_Deck.pptx (10-slide 16:9 PowerPoint with speaker notes)
+2. submission/Sol_Aavanam_Pitch_Deck.pdf  (10-slide 16:9 vector PDF matching the VC theme)
+3. submission/Sol_Aavanam_Evaluation_Brief.pdf (A4 2-page judge handover PDF)
 
 Also copies deliverables into docs/assets/ for GitHub Pages download.
-Uses only Python's standard library so it is reproducible anywhere.
+Accurately reflects the live architecture: client-driven multi-turn extraction via
+POST /api/documents/{id}/extract (with `only` missing fields) in documents.js + followup.js,
+and the backend LangGraph StateGraph (/session & /answer) in app/flow.py.
 """
 from __future__ import annotations
 
+import math
 import shutil
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -17,253 +20,220 @@ ROOT = Path(__file__).resolve().parent.parent
 SUBMISSION_DIR = ROOT / "submission"
 DOCS_ASSETS_DIR = ROOT / "docs" / "assets"
 
+# VC Pitch Deck Palette (inspired by Zacht Studios reference)
+BG_ICE = "F4F5FE"
+BG_WHITE = "FFFFFF"
+INK_NAVY = "0F1442"
+INK_SLATE = "474D70"
+VIOLET = "6E63F5"
+VIOLET_LIGHT = "8A80FF"
+VIOLET_SOFT = "E4E2FC"
+VIOLET_MIST = "ECEBFF"
+BORDER_SOFT = "D8DAF0"
+TEAL_ACCENT = "0F766E"
+AMBER_ACCENT = "B45309"
 
-# ---------------------------------------------------------------------------
-# Slide content (aligned 1:1 with the Scaler + Wispr Hackathon 4x25% rubric)
-# ---------------------------------------------------------------------------
 
 SLIDES = [
     {
-        "badge": "SCALER + WISPR HACKATHON  |  VOICE-FIRST REGIONAL LEGAL DOCS",
-        "title": "Sol Aavanam",
-        "subtitle": "Speak in your own language. Get a typed, print-ready document.",
-        "kind": "hero",
+        "kind": "hero_split",
+        "top_left": "SCALER + WISPR HACKATHON",
+        "top_right": "SOL AAVANAM · EVALUATION DECK",
+        "kicker": "DECEMBER 2026 · TAMIL · TELUGU · HINDI · KANNADA",
+        "title": "SOL AAVANAM\nPITCH DECK",
+        "subtitle": "Speak in your own language. Get a typed, print-ready legal or civic document.",
+        "mockup_title": "Rental Agreement (Tamil)",
+        "mockup_items": [
+            ("Voice Input", "Monthly rent 8000, advance 30000, Gandhi St..."),
+            ("Follow-Up (only)", "Asked: start_date & term_months -> 01-01-2027, 11m"),
+            ("Computed", "end_date: 30-11-2027 | Rs. 8,000 in words"),
+            ("Export Ready", "Check This flags + A4 PDF + OOXML .docx"),
+        ],
+        "notes": (
+            "Slide 1 (15s): Introduce Sol Aavanam -- voice-first regional document drafting in Tamil, Telugu, "
+            "Hindi, and Kannada for typing centres, e-Sevai shops, and citizens."
+        ),
+    },
+    {
+        "kind": "mission_violet",
+        "kicker": "MISSION STATEMENT",
+        "statement": (
+            "Turn every regional typing shop and smartphone voice note into a fast, "
+            "grounded, print-ready legal document -- without needing to type complex scripts."
+        ),
+        "sub": "Built for the 90%+ who speak regional languages fluently but rely on two-person dictation outside registrar offices.",
+        "notes": (
+            "Slide 2 (15s): State the mission simply. Outside register offices, taluk offices, and police stations, "
+            "one person dictates while another types. We collapse that two-person bottleneck into one voice-first workflow."
+        ),
+    },
+    {
+        "kind": "overview_chart",
+        "kicker": "OVERVIEW / AT A GLANCE",
+        "title": "High-margin regional document drafting -- built and verified.",
         "highlights": [
-            ("4 Indian Languages", "Tamil, Telugu, Hindi & Kannada voice + UI"),
-            ("5 Legal Formats + Custom", "Rental, Police Complaint, Petition, Sale, Address + Shop Templates"),
-            ("LangGraph + Sarvam AI", "saaras:v4 STT, sarvam-105b extraction, bulbul:v3 Read Aloud"),
-            ("117 Automated Tests", "86 pytest + 31 Node.js tests + 6-case offline/live eval suite"),
+            ("Product & Languages", "5 built-in legal/civic formats + custom shop templates across Tamil, Telugu, Hindi & Kannada."),
+            ("Target Customers", "B2B2C beachhead: regional typing centres, e-Sevai / CSC operators & advocates' clerks."),
+            ("Engineering Proof", "86 pytest + 31 Node.js tests (117/117 passing) + 6/6 offline extraction & tone evals."),
+        ],
+        "chart_title": "ILLUSTRATIVE MONTHLY REVENUE (RS. THOUSANDS / AT RS. 20/DOC)",
+        "bars": [
+            ("1 Shop", 5, "5K"),
+            ("5 Pilot", 25, "25K"),
+            ("10 Shops", 50, "50K"),
+            ("20 Shops", 100, "100K"),
+            ("50 Shops", 250, "250K"),
         ],
         "notes": (
-            "Hook (20s): Outside every registrar office, taluk office, and police station in India, "
-            "drafting a regional-language document takes two people: one dictates, another types. "
-            "Sol Aavanam turns spoken regional speech into a formatted, grounded, print-ready document."
+            "Slide 3 (25s): Summarize traction & unit economics. At 10 docs/day x 25 days @ Rs. 20/doc, one shop generates "
+            "Rs. 5,000/month (~Rs. 3-5 Sarvam AI cost/doc). Twenty shops = Rs. 1 Lakh/month recurring."
         ),
     },
     {
-        "badge": "25% RUBRIC  |  PROBLEM & MARKET OPPORTUNITY",
-        "title": "The Two-Person Regional Document Bottleneck",
-        "subtitle": "Millions speak Tamil, Telugu, Hindi, or Kannada fluently -- very few can type official scripts cleanly.",
-        "kind": "cards",
-        "cards": [
-            {
-                "head": "Who Faces This Pain",
-                "accent": "0F766E",
-                "bullets": [
-                    "Citizens needing rental deeds, police complaints, or petitions",
-                    "Regional typing centres, e-Sevai / CSC operators & advocates' clerks",
-                    "Currently requires paying a typist, waiting in queues, and manual rework",
-                ],
-            },
-            {
-                "head": "Why Current Tools Fail",
-                "accent": "B45309",
-                "bullets": [
-                    "Phone voice typing produces messy text with no legal format or blanks",
-                    "Online portals (e.g. IndiaFilings Rs. 1,899+GST) target English metro users",
-                    "People speak out of order, omit dates/witnesses, and use colloquial slang",
-                ],
-            },
-            {
-                "head": "Unit Economics & Market Size",
-                "accent": "4F46E5",
-                "bullets": [
-                    "Sarvam cost: ~Rs. 3-5/doc (7 min audio @ Rs. 0.49/min + <Rs. 0.50 LLM)",
-                    "Typical shop charge: Rs. 20-100+/doc -> strong gross margin",
-                    "10 docs/day x 25 days @ Rs. 20 = Rs. 5,000/mo/shop (20 shops = Rs. 1L/mo)",
-                ],
-            },
+        "kind": "split_50_50",
+        "left_kicker": "25% RUBRIC · THE PROBLEM",
+        "left_q": "Why is getting a regional document drafted still a slow two-person queue?",
+        "left_points": [
+            "Citizens speak Tamil/Hindi/Telugu/Kannada fluently, but regional keyboards are hard.",
+            "Phone voice typing outputs messy prose with no legal structure or blanks.",
+            "Online portals (Rs. 1,899+GST) serve English-literate metro users, not local shops.",
         ],
-        "footer": "Evidence: Built from real Tamil register-office workflows; 5 common civic & legal formats mapped across 4 languages.",
+        "right_kicker": "WHY NOW?",
+        "right_q": "Indic voice + LLM costs just dropped to ~Rs. 3-5 per document.",
+        "right_points": [
+            "Sarvam saaras:v4 STT (Rs. 0.49/min) + sarvam-105b handle colloquial speech & Tanglish.",
+            "At Rs. 20-100+ typist fees, shops get 3x throughput and immediate margin.",
+            "Selling TO typing centres gives us built-in walk-in demand and printers on day one.",
+        ],
         "notes": (
-            "Problem & Market (45s): Focus on the two-person friction outside registrar offices. "
-            "Mention unit economics: Rs. 3-5 Sarvam AI cost per document vs Rs. 20-100+ typist fee, "
-            "and why typing centres and e-Sevai shops are our immediate beachhead."
+            "Slide 4 (35s): Cover Problem & Why Now (25% rubric). Focus on the real register-office friction and why "
+            "modern Indian-language voice AI finally makes unit economics work."
         ),
     },
     {
-        "badge": "25% RUBRIC  |  COMPETITIVE EDGE & ADOPTION POTENTIAL",
-        "title": "Sell TO the Typist First -- Don't Fight Them",
-        "subtitle": "B2B2C distribution through typing centres, paired with shop-owned custom templates.",
-        "kind": "table_and_cards",
-        "table": {
-            "headers": ["Alternative", "What It Does", "Sol Aavanam Edge"],
-            "rows": [
-                ["Human Typist", "Knows local formats; slow manual entry", "Makes typists 3x faster; they keep walk-in customers"],
-                ["Phone Voice Typing", "Raw speech-to-text, no structure", "Structured fields, legal boilerplate, formal rewrite"],
-                ["PleadEasy (Rs. 499/mo)", "Voice-to-court-drafts for advocates", "Serves everyday civic/shop docs & multi-language"],
-                ["Online Rental Portals", "Rs. 1,899+GST fixed English forms", "Draft-only from Rs. 20-49; regional-first voice"],
-                ["TNREGINET Online", "Govt deed portal (registrable deeds)", "Covers complaints, petitions, rentals & shop formats"],
-            ],
-        },
-        "cards": [
-            {
-                "head": "Why Shops Adopt",
-                "accent": "0F766E",
-                "bullets": [
-                    "Paste any shop's existing format -> AI turns blanks into voice fields without rewriting text",
-                    "Public template sharing earns usage credits (typist portal + SQLite ledger)",
-                ],
-            },
-            {
-                "head": "Pricing & Go-To-Market",
-                "accent": "4F46E5",
-                "bullets": [
-                    "Operator Packs (Rs. 499 / 25 docs) -> Pay-per-doc (Rs. 49) -> Shop SaaS (Rs. 999/mo)",
-                    "GTM: Visit 10-15 typing centres -> 5 free shop pilots -> convert to paid packs",
-                ],
-            },
+        "kind": "market_circles",
+        "kicker": "25% RUBRIC · MARKET OPPORTUNITY",
+        "title": "From Tamil Nadu typing centres to pan-India civic & legal drafting.",
+        "tiers": [
+            ("Total Addressable Market (TAM)", "Hundreds of millions of Indian citizens & businesses needing regional rental, police, petition & property drafts."),
+            ("Serviceable Addressable Market (SAM)", "Thousands of regional typing centres, e-Sevai / CSC kiosks & advocate clerk desks across TN, AP/TS, KA & Hindi states."),
+            ("Target Beachhead", "Tamil Nadu register-office & taluk typing shops (5 free pilot shops -> 20-50 paid shops)."),
+            ("Unit Margin", "Rs. 3-5 Sarvam cost/doc vs Rs. 20-49 app pack or Rs. 20-100+ shop fee."),
+        ],
+        "circles": [
+            ("TAM", "All Regional Docs", "C5C0FA"),
+            ("SAM", "Typing & CSC Shops", "A29BFE"),
+            ("TARGET", "TN Pilot Shops", "7C72FF"),
+            ("UNIT", "Rs.3-5 Cost", "584CE8"),
         ],
         "notes": (
-            "Competitive Edge (45s): Instead of trying to acquire one-off citizens via ads, we sell to "
-            "typing centres who already have footfall, printers, and domain review. Custom pasted templates "
-            "create high switching costs, and public template credits incentivize sharing."
+            "Slide 5 (30s): Walk through TAM -> SAM -> Target Beachhead -> Unit Margin. "
+            "Show disciplined focus: launch Tamil-first in typing shops before scaling multi-state."
         ),
     },
     {
-        "badge": "25% RUBRIC  |  TECHNICAL DEPTH (1/2)",
-        "title": "Voice-First LangGraph Pipeline (Not a Wrapper)",
-        "subtitle": "End-to-end audio compression, smart batch routing, stateful follow-up interviews & zero-hallucination formatting.",
-        "kind": "pipeline",
-        "steps": [
-            ("1. Browser Audio", "PCM Worklet + WAV silence trimmer cuts pauses to ~0.3s so long pauses don't break sentences (up to 10 min main / 2 min field mic)."),
-            ("2. Smart STT Routing", "Sarvam saaras:v4 quick API (<=29s) or automatic batch job polling (>29s) with registrar-office vocabulary hints."),
-            ("3. Reviewed Grammar", "Optional word-by-word diff (correction.py); auto-rejects edits that alter digits or change length drastically."),
-            ("4. LangGraph Flow", "Stateful StateGraph (flow.py) extracts fields via sarvam-105b, pauses via interrupt() for up to 5 grouped follow-ups, & resumes."),
-            ("5. Deterministic Output", "Fixed template clauses + IST relative dates + computed rental end_date + Indian lakhs/crores in words + OOXML .docx + A4 PDF."),
+        "kind": "solution_3col",
+        "kicker": "SOLUTION · CORE CAPABILITIES",
+        "title": "Three pillars turn spoken speech into verified, print-ready documents.",
+        "cols": [
+            ("01 · Multi-Turn Voice Intake", "ECEBFF",
+             "Speak out of order in Tamil, Telugu, Hindi or Kannada. Browser silence-trimming + stateless follow-up turns ask only missing fields (`only` parameter)."),
+            ("02 · Zero-Invented Boilerplate", "E4E2FC",
+             "Fixed legal clauses stay locked in templates. Colloquial speech is rewritten to formal official tone; survey numbers like 112/3 are restored & flagged."),
+            ("03 · Print, Word & Audio QA", "D8D4FA",
+             "Live A4 PDF print, Indian lakhs/crores in words, pure-Python OOXML .docx export, and Sarvam bulbul:v3 Read Aloud audio review."),
         ],
-        "footer": "Key Innovation: Colloquial-to-official persona rewriting turns casual speech/Tanglish into formal first-person or third-person regional prose.",
         "notes": (
-            "Technical Depth 1 (50s): Walk through the 5 stages. Emphasize that pauses broke STT sentences "
-            "until we built client-side silence trimming, and recordings >29s seamlessly switch to Sarvam batch jobs. "
-            "LangGraph interrupt/resume handles missing fields without re-extracting the full transcript."
+            "Slide 6 (30s): Explain the 3 product capabilities that directly solve messy speech, legal clause safety, "
+            "and verification for users who struggle to read dense text."
         ),
     },
     {
-        "badge": "25% RUBRIC  |  TECHNICAL DEPTH (2/2)",
-        "title": "Grounding, Safety Guardrails & Full-Stack Engineering",
-        "subtitle": "Built for high-stakes names, survey numbers, legal boilerplate integrity, and public deployment safety.",
-        "kind": "cards",
-        "cards": [
-            {
-                "head": "Anti-Hallucination Grounding",
-                "accent": "0F766E",
-                "bullets": [
-                    "Restores split compound numbers (e.g. survey 112/3 if LLM drops /3)",
-                    "Indic virama-aware 'Check this' flags on names, amounts, dates & long text",
-                    "Source-sentence attribution shown beside each extracted field",
-                    "Strict sale clauses (forfeiture / double refund) OFF by default",
-                ],
-            },
-            {
-                "head": "Security & Cost Controls",
-                "accent": "B45309",
-                "bullets": [
-                    "Per-IP rate limiter, daily INR spending cap & optional X-Access-Code",
-                    "Prompt-injection guards on pasted custom templates (8K char / 40 field cap)",
-                    "Scrypt-hashed typist auth, HttpOnly cookies & idempotent credit_events",
-                ],
-            },
-            {
-                "head": "Verification & Export Stack",
-                "accent": "4F46E5",
-                "bullets": [
-                    "Pure-Python OOXML .docx generator (app/docx_export.py, zero C deps)",
-                    "Sarvam bulbul:v3 chunked Read-Aloud TTS for audio verification",
-                    "86 Python tests + 31 Node.js tests + 6-case eval harness (100% passing)",
-                ],
-            },
+        "kind": "tech_split",
+        "kicker": "25% RUBRIC · TECHNICAL DEPTH",
+        "title": "Purpose-built voice, grounding & safety stack -- not a thin LLM wrapper.",
+        "bullets": [
+            ("Browser Audio Engineering", "PCM Worklet compresses silences to ~0.3s so natural pauses don't split sentences (10m main / 2m field mic)."),
+            ("Smart Sarvam Routing", "saaras:v4 quick STT (<=29s) or automatic batch job polling (>29s) + registrar vocabulary hints + digit-safe grammar diff."),
+            ("Multi-Turn Extraction Flow", "Live UI (documents.js + followup.js) tracks missing fields & calls POST /api/documents/{id}/extract with `only`; backend also includes compiled LangGraph StateGraph (/session & /answer) in flow.py."),
+            ("Grounding & Safety Guardrails", "Indic virama-aware 'Check this' flags, source-sentence chips, computed rental end_date, per-IP rate limit, daily INR spend cap & access code."),
+        ],
+        "panel_title": "Verified Engineering Stack",
+        "panel_rows": [
+            ("Backend", "FastAPI + SQLite (scrypt) + OOXML .docx"),
+            ("AI Models", "saaras:v4 · sarvam-105b · bulbul:v3"),
+            ("Frontend", "Zero-build ES modules (4 Indic UIs)"),
+            ("Tests & Evals", "86 pytest + 31 Node + 6/6 offline evals"),
         ],
         "notes": (
-            "Technical Depth 2 (40s): Highlight survey number restoration (112/3 vs 112 means different land!), "
-            "Indic virama normalization in grounding.py, strict separation of fixed template clauses from LLM field extraction, "
-            "and our 117 passing tests + eval suite."
+            "Slide 7 (45s): Deep dive on technical depth (25% rubric). Be transparent: the live browser UI uses stateless "
+            "multi-turn /extract calls with `only` field targeting (plus custom template support), while app/flow.py also "
+            "provides a tested LangGraph interrupt/resume endpoint."
         ),
     },
     {
-        "badge": "25% RUBRIC  |  RISKS, LIMITATIONS & MITIGATION",
-        "title": "Honest Limitations & Concrete Mitigations",
-        "subtitle": "We treat legal drafting and regional AI with discipline -- every risk has an architectural or operational control.",
-        "kind": "table",
-        "table": {
-            "headers": ["Risk / Limitation", "Impact", "Current Control & Next Mitigation"],
-            "rows": [
-                ["Unreviewed legal templates", "Wrong clause erodes user trust", "'Draft only' notice; launch Tamil-only (5 formats) with lawyer review badge"],
-                ["AI swaps (owner vs tenant) & noise", "Silent factual error in document", "'Check this' flags, source sentences, Read Aloud TTS; build 50-100 audio eval set"],
-                ["Citizen data privacy (DPDP 2027)", "PII in audio/text sent to AI", "Sarvam training opt-out, zero transcript DB (ephemeral memory), consent & clear controls"],
-                ["Single-vendor & API credit drain", "Downtime or public link abuse", "Rate limit + daily INR spend cap + access code; provider-abstracted client modules"],
-                ["Desktop-first POC UX", "Individuals arrive on mobile", "B2B typing-centre desktop launch first; mobile responsive recording in Phase 2"],
-            ],
-        },
+        "kind": "edge_business",
+        "kicker": "25% RUBRIC · COMPETITIVE EDGE & REVENUE",
+        "title": "How we win adoption & monetize typing centres.",
+        "table_headers": ["Alternative", "Limitation", "Sol Aavanam Edge"],
+        "table_rows": [
+            ["Human Typist", "Manual typing bottleneck", "3x faster drafting; keeps walk-in footfall"],
+            ["Phone Voice Typing", "No legal format or blanks", "Fixed clauses + formal tone + fields"],
+            ["PleadEasy (Rs.499/mo)", "Advocate court pleadings", "Everyday shop docs + 4 languages"],
+            ["IndiaFilings / TNREGINET", "Rs.1,899+ / deeds only", "Rs.20-49 drafts; complaints & shop formats"],
+        ],
+        "plans": [
+            ("Operator Packs", "Rs. 499 / 25 docs", "Primary GTM wedge for typing shops"),
+            ("Pay-Per-Doc / SaaS", "Rs. 49 or Rs. 999/mo", "Walk-in citizen & high-volume shop tiers"),
+            ("Template Flywheel", "Private / Public Credits", "Paste shop doc -> extract blanks -> earn credits"),
+        ],
         "notes": (
-            "Risks & Challenges (35s): Judges award 25% here. Be transparent: templates haven't had lawyer sign-off yet, "
-            "and accuracy across noisy shop accents isn't benchmarked on 100 samples yet. Show our exact controls: "
-            "Check This flags, Read Aloud audio review, rate/spend caps, and lawyer-reviewed Tamil pilot."
+            "Slide 8 (35s): Cover Competitive Edge & Business Model (25% rubric). Highlight Paste-Your-Own-Format "
+            "custom templates (no boilerplate rewrite) and the SQLite credit ledger in app/typists_api.py."
         ),
     },
     {
-        "badge": "LIVE DEMO SCRIPT  |  ROUND 1 (4 MIN) & ROUND 2 (6 MIN)",
-        "title": "Live Demo: Speak -> Follow-Up -> Print & Export",
-        "subtitle": "Remember: our deck supports the live demo -- here is the exact end-to-end flow.",
-        "kind": "pipeline",
-        "steps": [
-            ("1. Pick Format & Language", "Select Tamil + House Rental Agreement; show 'What to mention' checklist & English/Tamil UI toggle."),
-            ("2. Colloquial Voice Input", "Dictate rental terms naturally, intentionally omitting start_date and witness names."),
-            ("3. LangGraph Follow-Up", "App pauses before Document view, asks missing start_date & term -> answer by voice ('next month 1st for 12 months')."),
-            ("4. Grounded Live Preview", "Inspect calculated end_date, Indian rupees in words, 'Check this' flags & source sentences."),
-            ("5. Export, Read Aloud & Custom", "Read Aloud in Tamil (bulbul:v3), print A4 PDF / download .docx, & demo Paste-Your-Own-Format typist template."),
+        "kind": "risks_table",
+        "kicker": "25% RUBRIC · RISKS & LIMITATIONS",
+        "title": "Transparent limitations with concrete architectural & pilot controls.",
+        "headers": ["Risk / Limitation", "Why It Matters", "Current Control & Next Step"],
+        "rows": [
+            ["Unreviewed legal formats", "Templates come from online samples", "'Draft only' banner; Tamil-only 5-format lawyer review before charging"],
+            ["AI role swaps & noisy shops", "Owner/tenant swapped in early test; WER unmeasured", "'Check this' flags, source sentences, Read Aloud TTS & 50-100 audio eval set"],
+            ["Citizen PII (DPDP 2027)", "Names/complaints sent to STT/LLM", "Sarvam training opt-out, zero transcript DB, consent & clear-draft controls"],
+            ["Single vendor & API drain", "Credit abuse on public demo links", "Per-IP rate limit + daily INR spend cap + access code; modular clients"],
         ],
-        "footer": "Offline Backup: GitHub Pages Evaluation Hub includes an interactive client-side simulator across Tamil, Telugu, Hindi & Kannada.",
         "notes": (
-            "Demo Walkthrough (30s intro before switching to live app): Walk through these exact 5 steps in the browser. "
-            "Keep the backup interactive simulator ready in case venue Wi-Fi or Sarvam latency spikes."
+            "Slide 9 (30s): Address Risks & Challenges (25% rubric) honestly. Judges reward self-awareness paired with "
+            "real engineered controls (rate limit, spend cap, Check This, Read Aloud)."
         ),
     },
     {
-        "badge": "EXECUTION ROADMAP  |  WEEKS 1-12 & EVALUATION LINKS",
-        "title": "From Hackathon POC to Revenue-Generating Pilot",
-        "subtitle": "Clear 12-week validation milestones before scaling across states and languages.",
-        "kind": "cards",
-        "cards": [
-            {
-                "head": "Weeks 1-5: Ground Truth",
-                "accent": "0F766E",
-                "bullets": [
-                    "Visit 10-15 typing centres; collect 5 real shop formats",
-                    "Lawyer & native-reader review of Tamil templates",
-                    "50-100 noisy audio eval set (>=95% name/number accuracy)",
-                ],
-            },
-            {
-                "head": "Weeks 6-12: Pilot & Monetize",
-                "accent": "4F46E5",
-                "bullets": [
-                    "Free pilot in 5 shops (target: >=3 weekly active shops)",
-                    "Measure documents printed/week & field edit rate",
-                    "Launch Rs. 499/25-doc packs & public template credits",
-                ],
-            },
-            {
-                "head": "Evaluation Links",
-                "accent": "B45309",
-                "bullets": [
-                    "GitHub Repo: github.com/Riyasyacub/sol_aavanam",
-                    "GitHub Pages Hub: riyasyacub.github.io/sol_aavanam/",
-                    "Run Locally: docker compose up --build (port 8000)",
-                ],
-            },
+        "kind": "roadmap_kpis",
+        "kicker": "LIVE DEMO & 12-WEEK ROADMAP",
+        "title": "4-minute live demo flow & validation milestones.",
+        "kpis": [
+            ("86 + 31", "Automated Python & JS Tests"),
+            ("6 / 6", "Offline Extraction Evals"),
+            ("~Rs. 3-5", "Sarvam Cost per Document"),
+            ("5 Shops", "Weeks 6-9 Pilot Target"),
         ],
-        "footer": "Thank you! Ready for live demo and Q&A.",
+        "phases": [
+            ("Weeks 1-2 · Field Discovery", "Visit 10-15 typing centres; collect 5 real shop formats & pricing."),
+            ("Weeks 2-5 · Review & Eval", "Lawyer/native review of Tamil templates + 50-100 recording eval (>=95% key/num accuracy)."),
+            ("Weeks 6-9 · Free Shop Pilot", "Deploy in 5 shops; target >=3 weekly active shops & track docs printed/week."),
+            ("Weeks 10-12 · Paid Launch", "Convert to Rs. 499/25-doc packs & scale custom template sharing."),
+        ],
+        "footer": "Repo: github.com/Riyasyacub/sol_aavanam   |   Hub: riyasyacub.github.io/sol_aavanam/   |   Local: docker compose up --build",
         "notes": (
-            "Closing (15s): Summarize the 12-week path from 5 pilot shops to paid document packs, "
-            "and invite the jury to try the GitHub Pages evaluation hub and live prototype."
+            "Slide 10 (20s): Close with verified KPIs, the 12-week validation roadmap, and links before switching to the live demo."
         ),
     },
 ]
 
 
 # ---------------------------------------------------------------------------
-# Pure-Python PDF 1.4 Vector Generator (WinAnsi safe)
+# Pure-Python PDF 1.4 Vector Generator (supports rounded-feel visuals, circles, bars)
 # ---------------------------------------------------------------------------
 
 def _pdf_safe(text: str) -> str:
@@ -279,6 +249,7 @@ def _pdf_safe(text: str) -> str:
         "\u2265": ">=",
         "\u2264": "<=",
         "\u20b9": "Rs. ",
+        "\u00b7": "|",
     }
     for src, dst in replacements.items():
         text = text.replace(src, dst)
@@ -287,19 +258,22 @@ def _pdf_safe(text: str) -> str:
 
 
 def _wrap_text(text: str, max_chars: int) -> list[str]:
-    words = text.split()
     lines: list[str] = []
-    cur = ""
-    for w in words:
-        candidate = f"{cur} {w}".strip()
-        if len(candidate) <= max_chars:
-            cur = candidate
-        else:
-            if cur:
-                lines.append(cur)
-            cur = w
-    if cur:
-        lines.append(cur)
+    for para in text.split("\n"):
+        words = para.split()
+        cur = ""
+        for w in words:
+            candidate = f"{cur} {w}".strip()
+            if len(candidate) <= max_chars:
+                cur = candidate
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = w
+        if cur:
+            lines.append(cur)
+        elif not words:
+            lines.append("")
     return lines or [""]
 
 
@@ -324,16 +298,28 @@ class PdfCanvas:
             r, g, b = _hex_rgb(stroke)
             parts.append(f"{r:.3f} {g:.3f} {b:.3f} RG {lw:.2f} w")
         parts.append(f"{x:.2f} {y:.2f} {w:.2f} {h:.2f} re")
-        if fill and stroke:
-            parts.append("B")
-        elif fill:
-            parts.append("f")
-        else:
-            parts.append("S")
+        parts.append("B" if (fill and stroke) else ("f" if fill else "S"))
         parts.append("Q")
         self.ops.append(" ".join(parts))
 
-    def text(self, x: float, y_top: float, s: str, size: float = 12, bold: bool = False, color: str = "0F172A"):
+    def circle(self, cx: float, cy_top: float, radius: float, fill: str):
+        cy = self.h - cy_top
+        k = 0.5522847498 * radius
+        r, g, b = _hex_rgb(fill)
+        ops = [
+            "q",
+            f"{r:.3f} {g:.3f} {b:.3f} rg",
+            f"{cx + radius:.2f} {cy:.2f} m",
+            f"{cx + radius:.2f} {cy + k:.2f} {cx + k:.2f} {cy + radius:.2f} {cx:.2f} {cy + radius:.2f} c",
+            f"{cx - k:.2f} {cy + radius:.2f} {cx - radius:.2f} {cy + k:.2f} {cx - radius:.2f} {cy:.2f} c",
+            f"{cx - radius:.2f} {cy - k:.2f} {cx - k:.2f} {cy - radius:.2f} {cx:.2f} {cy - radius:.2f} c",
+            f"{cx + k:.2f} {cy - radius:.2f} {cx + radius:.2f} {cy - k:.2f} {cx + radius:.2f} {cy:.2f} c",
+            "f",
+            "Q",
+        ]
+        self.ops.append(" ".join(ops))
+
+    def text(self, x: float, y_top: float, s: str, size: float = 12, bold: bool = False, color: str = INK_NAVY):
         y = self.h - y_top - size * 0.85
         r, g, b = _hex_rgb(color)
         font = "/F2" if bold else "/F1"
@@ -341,7 +327,11 @@ class PdfCanvas:
             f"BT {font} {size:.1f} Tf {r:.3f} {g:.3f} {b:.3f} rg 1 0 0 1 {x:.2f} {y:.2f} Tm ({_pdf_safe(s)}) Tj ET"
         )
 
-    def wrapped(self, x: float, y_top: float, s: str, max_chars: int, size: float = 11, leading: float = 15, bold: bool = False, color: str = "334155") -> float:
+    def centered_text(self, cx: float, y_top: float, s: str, size: float = 12, bold: bool = False, color: str = INK_NAVY):
+        approx_w = len(_pdf_safe(s)) * size * (0.53 if bold else 0.49)
+        self.text(cx - approx_w / 2.0, y_top, s, size=size, bold=bold, color=color)
+
+    def wrapped(self, x: float, y_top: float, s: str, max_chars: int, size: float = 11, leading: float = 15, bold: bool = False, color: str = INK_SLATE) -> float:
         y = y_top
         for line in _wrap_text(s, max_chars):
             self.text(x, y, line, size=size, bold=bold, color=color)
@@ -363,28 +353,20 @@ def compile_pdf(pages: list[PdfCanvas]) -> bytes:
     f2 = add_obj(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")
 
     page_ids: list[int] = []
-    pages_placeholder_id = add_obj(b"")  # replaced below
+    pages_id = add_obj(b"")
 
     for p in pages:
         raw = p.stream()
-        content_id = add_obj(
-            f"<< /Length {len(raw)} >>\nstream\n".encode("ascii") + raw + b"\nendstream"
+        cid = add_obj(f"<< /Length {len(raw)} >>\nstream\n".encode("ascii") + raw + b"\nendstream")
+        pid = add_obj(
+            f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {p.w:.0f} {p.h:.0f}] "
+            f"/Resources << /Font << /F1 {f1} 0 R /F2 {f2} 0 R >> >> /Contents {cid} 0 R >>".encode("ascii")
         )
-        page_id = add_obj(
-            (
-                f"<< /Type /Page /Parent {pages_placeholder_id} 0 R "
-                f"/MediaBox [0 0 {p.w:.0f} {p.h:.0f}] "
-                f"/Resources << /Font << /F1 {f1} 0 R /F2 {f2} 0 R >> >> "
-                f"/Contents {content_id} 0 R >>"
-            ).encode("ascii")
-        )
-        page_ids.append(page_id)
+        page_ids.append(pid)
 
     kids = " ".join(f"{pid} 0 R" for pid in page_ids)
-    objects[pages_placeholder_id - 1] = (
-        f"<< /Type /Pages /Count {len(page_ids)} /Kids [ {kids} ] >>"
-    ).encode("ascii")
-    catalog_id = add_obj(f"<< /Type /Catalog /Pages {pages_placeholder_id} 0 R >>".encode("ascii"))
+    objects[pages_id - 1] = f"<< /Type /Pages /Count {len(page_ids)} /Kids [ {kids} ] >>".encode("ascii")
+    cat_id = add_obj(f"<< /Type /Catalog /Pages {pages_id} 0 R >>".encode("ascii"))
 
     out = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
     offsets = [0]
@@ -395,275 +377,358 @@ def compile_pdf(pages: list[PdfCanvas]) -> bytes:
         out.extend(b"\nendobj\n")
 
     xref_pos = len(out)
-    out.extend(f"xref\n0 {len(objects) + 1}\n".encode("ascii"))
-    out.extend(b"0000000000 65535 f \n")
+    out.extend(f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode("ascii"))
     for off in offsets[1:]:
         out.extend(f"{off:010d} 00000 n \n".encode("ascii"))
-    out.extend(
-        (
-            f"trailer\n<< /Size {len(objects) + 1} /Root {catalog_id} 0 R >>\n"
-            f"startxref\n{xref_pos}\n%%EOF\n"
-        ).encode("ascii")
-    )
+    out.extend(f"trailer\n<< /Size {len(objects) + 1} /Root {cat_id} 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii"))
     return bytes(out)
 
 
 def render_deck_pdf() -> bytes:
-    # 16:9 widescreen points: 960 x 540
     W, H = 960.0, 540.0
     pages: list[PdfCanvas] = []
 
-    for idx, slide in enumerate(SLIDES, start=1):
+    for idx, s in enumerate(SLIDES, start=1):
         c = PdfCanvas(W, H)
-        is_hero = slide["kind"] == "hero"
-        c.rect(0, 0, W, H, fill="0F172A" if is_hero else "F8FAFC")
+        kind = s["kind"]
 
-        # Top accent stripe
-        c.rect(0, 0, W, 6, fill="14B8A6")
+        if kind == "hero_split":
+            c.rect(0, 0, 560, H, fill=BG_ICE)
+            c.rect(560, 0, W - 560, H, fill=VIOLET_LIGHT)
+            c.text(48, 32, s["top_left"], size=10, bold=True, color=INK_NAVY)
+            c.text(350, 32, s["top_right"], size=9.5, bold=True, color=INK_SLATE)
+            c.text(48, 175, s["kicker"], size=10, bold=True, color=VIOLET)
+            c.wrapped(48, 205, s["title"], max_chars=24, size=42, leading=48, bold=True, color=INK_NAVY)
+            c.wrapped(48, 325, s["subtitle"], max_chars=44, size=14, leading=20, color=INK_SLATE)
 
-        # Badge pill
-        c.rect(48, 30, 475, 22, fill="1E293B" if is_hero else "E2E8F0")
-        c.text(58, 36, slide["badge"], size=9.5, bold=True, color="5EEAD4" if is_hero else "0F766E")
+            # Right mockup phone/app card
+            mx, my, mw, mh = 602, 72, 310, 396
+            c.rect(mx, my, mw, mh, fill=INK_NAVY, stroke="B4AEFF", lw=2)
+            c.rect(mx + 14, my + 16, mw - 28, 38, fill=VIOLET)
+            c.text(mx + 26, my + 29, s["mockup_title"], size=13, bold=True, color="FFFFFF")
+            cy = my + 72
+            for k, v in s["mockup_items"]:
+                c.rect(mx + 14, cy, mw - 28, 68, fill="1E245C", stroke="3A428A", lw=0.8)
+                c.text(mx + 24, cy + 12, k, size=10.5, bold=True, color="A5B4FC")
+                c.wrapped(mx + 24, cy + 30, v, max_chars=36, size=9.8, leading=13, color="E2E8F0")
+                cy += 78
 
-        # Title & subtitle
-        c.text(
-            48,
-            68,
-            slide["title"],
-            size=34 if is_hero else 24,
-            bold=True,
-            color="FFFFFF" if is_hero else "0F172A",
-        )
-        c.wrapped(
-            48,
-            112 if is_hero else 102,
-            slide["subtitle"],
-            max_chars=82 if is_hero else 96,
-            size=15 if is_hero else 12.5,
-            leading=20 if is_hero else 17,
-            color="CBD5E1" if is_hero else "475569",
-        )
+        elif kind == "mission_violet":
+            c.rect(0, 0, W, H, fill=VIOLET_LIGHT)
+            c.centered_text(W / 2, 155, s["kicker"], size=11, bold=True, color="E4E2FC")
+            lines = _wrap_text(s["statement"], 44)
+            y = 195
+            for ln in lines:
+                c.centered_text(W / 2, y, ln, size=26, bold=True, color="FFFFFF")
+                y += 34
+            c.centered_text(W / 2, y + 20, s["sub"], size=12, color="E4E2FC")
 
-        if slide["kind"] == "hero":
-            y_start = 185
-            box_w = 418
-            box_h = 122
-            for i, (head, desc) in enumerate(slide["highlights"]):
-                col = i % 2
-                row = i // 2
-                bx = 48 + col * (box_w + 28)
-                by = y_start + row * (box_h + 22)
-                c.rect(bx, by, box_w, box_h, fill="1E293B", stroke="334155")
-                c.rect(bx, by, 6, box_h, fill="14B8A6")
-                c.text(bx + 20, by + 20, head, size=15, bold=True, color="5EEAD4")
-                c.wrapped(bx + 20, by + 48, desc, max_chars=48, size=12, leading=17, color="E2E8F0")
+        elif kind == "overview_chart":
+            c.rect(0, 0, W, H, fill=BG_ICE)
+            c.text(48, 34, s["kicker"], size=10.5, bold=True, color=VIOLET)
+            c.wrapped(48, 62, s["title"], max_chars=34, size=24, leading=30, bold=True, color=INK_NAVY)
 
-        elif slide["kind"] == "cards":
-            cards = slide["cards"]
-            gap = 20
-            cw = (W - 96 - gap * (len(cards) - 1)) / len(cards)
-            cy = 152
-            ch = 305
-            for i, card in enumerate(cards):
-                cx = 48 + i * (cw + gap)
-                c.rect(cx, cy, cw, ch, fill="FFFFFF", stroke="CBD5E1")
-                c.rect(cx, cy, cw, 6, fill=card["accent"])
-                c.text(cx + 16, cy + 20, card["head"], size=14, bold=True, color="0F172A")
-                by = cy + 52
-                for b in card["bullets"]:
-                    c.text(cx + 16, by, "*", size=12, bold=True, color=card["accent"])
-                    by = c.wrapped(cx + 28, by, b, max_chars=34, size=11, leading=15, color="334155") + 10
+            y = 158
+            for head, desc in s["highlights"]:
+                c.rect(48, y, 420, 96, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(48, y, 5, 96, fill=VIOLET)
+                c.text(64, y + 14, head, size=12, bold=True, color=INK_NAVY)
+                c.wrapped(64, y + 36, desc, max_chars=48, size=10.5, leading=14.5, color=INK_SLATE)
+                y += 108
 
-        elif slide["kind"] == "table_and_cards":
-            tbl = slide["table"]
-            tx, ty, tw = 48, 142, 540
-            row_h = 46
-            c.rect(tx, ty, tw, 30, fill="0F172A")
-            col_w = [145, 185, 210]
+            # Bar chart panel
+            bx, by, bw, bh = 500, 158, 412, 312
+            c.rect(bx, by, bw, bh, fill=BG_WHITE, stroke=BORDER_SOFT)
+            c.text(bx + 20, by + 18, s["chart_title"], size=9.5, bold=True, color=VIOLET)
+            max_val = 250.0
+            base_y = by + 258
+            for i, (lbl, val, txt) in enumerate(s["bars"]):
+                bar_h = (val / max_val) * 185.0
+                bar_x = bx + 30 + i * 74
+                c.rect(bar_x, base_y - bar_h, 42, bar_h, fill=VIOLET if i >= 3 else VIOLET_LIGHT)
+                c.centered_text(bar_x + 21, base_y - bar_h - 18, txt, size=9.5, bold=True, color=INK_NAVY)
+                c.centered_text(bar_x + 21, base_y + 10, lbl, size=9, color=INK_SLATE)
+
+        elif kind == "split_50_50":
+            c.rect(0, 0, 480, H, fill=BG_ICE)
+            c.rect(480, 0, 480, H, fill=VIOLET_LIGHT)
+            c.centered_text(240, 95, s["left_kicker"], size=10.5, bold=True, color=VIOLET)
+            y = 132
+            for ln in _wrap_text(s["left_q"], 26):
+                c.centered_text(240, y, ln, size=22, bold=True, color=INK_NAVY)
+                y += 28
+            py = y + 26
+            for pt in s["left_points"]:
+                c.rect(48, py, 384, 54, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.wrapped(62, py + 12, pt, max_chars=45, size=10.5, leading=14, color=INK_SLATE)
+                py += 64
+
+            c.centered_text(720, 95, s["right_kicker"], size=10.5, bold=True, color="E4E2FC")
+            y = 132
+            for ln in _wrap_text(s["right_q"], 26):
+                c.centered_text(720, y, ln, size=22, bold=True, color="FFFFFF")
+                y += 28
+            py = y + 26
+            for pt in s["right_points"]:
+                c.rect(528, py, 384, 54, fill=VIOLET, stroke="9D96FF", lw=0.8)
+                c.wrapped(542, py + 12, pt, max_chars=45, size=10.5, leading=14, color="FFFFFF")
+                py += 64
+
+        elif kind == "market_circles":
+            c.rect(0, 0, W, H, fill=BG_WHITE)
+            c.text(48, 36, s["kicker"], size=10.5, bold=True, color=VIOLET)
+            c.wrapped(48, 62, s["title"], max_chars=42, size=20, leading=26, bold=True, color=INK_NAVY)
+
+            y = 138
+            for head, desc in s["tiers"]:
+                c.text(48, y, head, size=11.5, bold=True, color=INK_NAVY)
+                y = c.wrapped(48, y + 18, desc, max_chars=52, size=10, leading=14, color=INK_SLATE) + 16
+
+            # Concentric circles (bottom-anchored inside TAM)
+            cx = 700.0
+            radii = [180.0, 134.0, 90.0, 52.0]
+            bottom_y = 468.0
+            for (tag, sub, col), rad in zip(s["circles"], radii):
+                cy = bottom_y - rad
+                c.circle(cx, cy, rad, fill=col)
+                c.centered_text(cx, cy - rad + (18 if rad > 60 else 28), f"{tag}: {sub}", size=9.5 if rad > 60 else 9, bold=True, color=INK_NAVY if rad > 110 else "FFFFFF")
+
+        elif kind == "solution_3col":
+            c.rect(0, 0, W, H, fill=BG_ICE)
+            c.text(48, 40, s["kicker"], size=10.5, bold=True, color=VIOLET)
+            c.wrapped(48, 68, s["title"], max_chars=44, size=24, leading=30, bold=True, color=INK_NAVY)
+
+            cw = 272.0
+            for i, (head, band, desc) in enumerate(s["cols"]):
+                cx = 48 + i * (cw + 24)
+                c.rect(cx, 158, cw, 310, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(cx, 158, cw, 92, fill=band)
+                c.centered_text(cx + cw / 2, 196, head, size=13, bold=True, color=INK_NAVY)
+                c.wrapped(cx + 20, 272, desc, max_chars=31, size=11, leading=16, color=INK_SLATE)
+
+        elif kind == "tech_split":
+            c.rect(0, 0, 590, H, fill=BG_ICE)
+            c.rect(590, 0, W - 590, H, fill=VIOLET_LIGHT)
+            c.text(48, 36, s["kicker"], size=10.5, bold=True, color=VIOLET)
+            c.wrapped(48, 62, s["title"], max_chars=38, size=21, leading=26, bold=True, color=INK_NAVY)
+
+            y = 142
+            for head, desc in s["bullets"]:
+                c.rect(48, y, 508, 76, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(48, y, 5, 76, fill=VIOLET)
+                c.text(64, y + 10, head, size=11, bold=True, color=INK_NAVY)
+                c.wrapped(64, y + 27, desc, max_chars=66, size=9.5, leading=13, color=INK_SLATE)
+                y += 86
+
+            c.rect(620, 88, 300, 380, fill=INK_NAVY, stroke="B4AEFF", lw=1.5)
+            c.text(642, 112, s["panel_title"], size=14, bold=True, color="FFFFFF")
+            py = 156
+            for k, v in s["panel_rows"]:
+                c.rect(642, py, 256, 66, fill="1E245C", stroke="3A428A", lw=0.8)
+                c.text(654, py + 12, k, size=10, bold=True, color="A5B4FC")
+                c.wrapped(654, py + 30, v, max_chars=30, size=10, leading=13.5, color="FFFFFF")
+                py += 76
+
+        elif kind == "edge_business":
+            c.rect(0, 0, W, H, fill=BG_ICE)
+            c.text(48, 34, s["kicker"], size=10.5, bold=True, color=VIOLET)
+            c.wrapped(48, 60, s["title"], max_chars=48, size=22, leading=28, bold=True, color=INK_NAVY)
+
+            # Left comparison table
+            tx, ty, tw = 48, 128, 520
+            c.rect(tx, ty, tw, 30, fill=INK_NAVY)
+            col_w = [145, 165, 210]
             cx = tx
-            for h_txt, w_col in zip(tbl["headers"], col_w):
-                c.text(cx + 8, ty + 9, h_txt, size=10, bold=True, color="FFFFFF")
-                cx += w_col
-            for r_i, row in enumerate(tbl["rows"]):
-                ry = ty + 30 + r_i * row_h
-                c.rect(tx, ry, tw, row_h, fill="FFFFFF" if r_i % 2 == 0 else "F1F5F9", stroke="E2E8F0", lw=0.6)
+            for h_txt, wc in zip(s["table_headers"], col_w):
+                c.text(cx + 10, ty + 9, h_txt, size=10, bold=True, color="FFFFFF")
+                cx += wc
+            for r_i, row in enumerate(s["table_rows"]):
+                ry = ty + 30 + r_i * 78
+                c.rect(tx, ry, tw, 78, fill=BG_WHITE if r_i % 2 == 0 else VIOLET_MIST, stroke=BORDER_SOFT, lw=0.7)
                 cx = tx
-                for c_i, (cell, w_col) in enumerate(zip(row, col_w)):
-                    c.wrapped(cx + 8, ry + 8, cell, max_chars=int(w_col / 6.2), size=9.5, leading=12.5, bold=(c_i == 0), color="0F172A" if c_i == 0 else "334155")
-                    cx += w_col
+                for c_i, (cell, wc) in enumerate(zip(row, col_w)):
+                    c.wrapped(cx + 10, ry + 14, cell, max_chars=int(wc / 6.2), size=10, leading=14, bold=(c_i == 0), color=INK_NAVY if c_i == 0 else INK_SLATE)
+                    cx += wc
 
-            rx = 608
-            rw = W - 48 - rx
-            for c_i, card in enumerate(slide["cards"]):
-                ry = 142 + c_i * 158
-                rh = 144
-                c.rect(rx, ry, rw, rh, fill="FFFFFF", stroke="CBD5E1")
-                c.rect(rx, ry, rw, 5, fill=card["accent"])
-                c.text(rx + 14, ry + 14, card["head"], size=13, bold=True, color="0F172A")
-                by = ry + 40
-                for b in card["bullets"]:
-                    c.text(rx + 14, by, "*", size=11, bold=True, color=card["accent"])
-                    by = c.wrapped(rx + 26, by, b, max_chars=40, size=10.5, leading=14, color="334155") + 6
+            # Right pricing cards
+            rx, rw = 592, 320
+            py = 128
+            for head, price, desc in s["plans"]:
+                c.rect(rx, py, rw, 102, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(rx, py, rw, 5, fill=VIOLET)
+                c.text(rx + 16, py + 14, head, size=11, bold=True, color=VIOLET)
+                c.text(rx + 16, py + 34, price, size=17, bold=True, color=INK_NAVY)
+                c.wrapped(rx + 16, py + 62, desc, max_chars=40, size=10, leading=13.5, color=INK_SLATE)
+                py += 116
 
-        elif slide["kind"] == "pipeline":
-            steps = slide["steps"]
-            sy = 146
-            sh = 56
-            for i, (head, desc) in enumerate(steps):
-                c.rect(48, sy, W - 96, sh, fill="FFFFFF", stroke="CBD5E1")
-                c.rect(48, sy, 215, sh, fill="0F766E" if i % 2 == 0 else "1E293B")
-                c.text(60, sy + 21, head, size=11.8, bold=True, color="FFFFFF")
-                c.wrapped(276, sy + 13, desc, max_chars=90, size=11, leading=15, color="1E293B")
-                sy += sh + 10
+        elif kind == "risks_table":
+            c.rect(0, 0, W, H, fill=BG_ICE)
+            c.text(48, 34, s["kicker"], size=10.5, bold=True, color=VIOLET)
+            c.wrapped(48, 60, s["title"], max_chars=52, size=22, leading=28, bold=True, color=INK_NAVY)
 
-        elif slide["kind"] == "table":
-            tbl = slide["table"]
-            tx, ty, tw = 48, 146, W - 96
-            row_h = 60
-            c.rect(tx, ty, tw, 32, fill="0F172A")
-            col_w = [235, 225, tw - 460]
+            tx, ty, tw = 48, 128, W - 96
+            c.rect(tx, ty, tw, 32, fill=INK_NAVY)
+            col_w = [225, 235, tw - 460]
             cx = tx
-            for h_txt, w_col in zip(tbl["headers"], col_w):
-                c.text(cx + 12, ty + 10, h_txt, size=11, bold=True, color="FFFFFF")
-                cx += w_col
-            for r_i, row in enumerate(tbl["rows"]):
-                ry = ty + 32 + r_i * row_h
-                c.rect(tx, ry, tw, row_h, fill="FFFFFF" if r_i % 2 == 0 else "F1F5F9", stroke="CBD5E1", lw=0.7)
+            for h_txt, wc in zip(s["headers"], col_w):
+                c.text(cx + 12, ty + 10, h_txt, size=10.5, bold=True, color="FFFFFF")
+                cx += wc
+            for r_i, row in enumerate(s["rows"]):
+                ry = ty + 32 + r_i * 80
+                c.rect(tx, ry, tw, 80, fill=BG_WHITE if r_i % 2 == 0 else VIOLET_MIST, stroke=BORDER_SOFT, lw=0.7)
                 cx = tx
-                for c_i, (cell, w_col) in enumerate(zip(row, col_w)):
-                    c.wrapped(cx + 12, ry + 11, cell, max_chars=int(w_col / 6.3), size=10.5, leading=14, bold=(c_i == 0), color="0F172A" if c_i == 0 else "334155")
-                    cx += w_col
+                for c_i, (cell, wc) in enumerate(zip(row, col_w)):
+                    c.wrapped(cx + 12, ry + 14, cell, max_chars=int(wc / 6.3), size=10.5, leading=14.5, bold=(c_i == 0), color=INK_NAVY if c_i == 0 else INK_SLATE)
+                    cx += wc
 
-        if "footer" in slide:
-            c.rect(48, 470, W - 96, 30, fill="0F172A")
-            c.text(62, 479, slide["footer"], size=10.5, bold=True, color="5EEAD4")
+        elif kind == "roadmap_kpis":
+            c.rect(0, 0, W, H, fill=BG_ICE)
+            c.text(48, 34, s["kicker"], size=10.5, bold=True, color=VIOLET)
+            c.wrapped(48, 60, s["title"], max_chars=50, size=22, leading=28, bold=True, color=INK_NAVY)
 
-        # Slide footer bar
-        c.text(48, 514, "Sol Aavanam | Scaler + Wispr Hackathon Submission", size=9, color="94A3B8" if is_hero else "64748B")
-        c.text(W - 95, 514, f"Slide {idx} / {len(SLIDES)}", size=9, bold=True, color="94A3B8" if is_hero else "475569")
+            kw = 200.0
+            for i, (num, lbl) in enumerate(s["kpis"]):
+                kx = 48 + i * (kw + 21)
+                c.rect(kx, 114, kw, 84, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(kx, 114, kw, 5, fill=VIOLET)
+                c.text(kx + 16, 130, num, size=22, bold=True, color=INK_NAVY)
+                c.text(kx + 16, 166, lbl, size=9.5, color=INK_SLATE)
+
+            py = 220
+            for head, desc in s["phases"]:
+                c.rect(48, py, W - 96, 52, fill=BG_WHITE, stroke=BORDER_SOFT)
+                c.rect(48, py, 235, 52, fill=VIOLET)
+                c.text(62, py + 19, head, size=11, bold=True, color="FFFFFF")
+                c.wrapped(298, py + 18, desc, max_chars=82, size=10.5, leading=14, color=INK_NAVY)
+                py += 60
+
+            c.rect(48, 466, W - 96, 28, fill=INK_NAVY)
+            c.centered_text(W / 2, 475, s["footer"], size=9.5, bold=True, color="C7D2FE")
+
+        # Slide footer
+        footer_col = "E4E2FC" if kind == "mission_violet" else INK_SLATE
+        c.text(48, 512, "Sol Aavanam | Scaler + Wispr Hackathon", size=9, color=footer_col)
+        c.text(W - 96, 512, f"Slide {idx} / {len(SLIDES)}", size=9, bold=True, color=footer_col)
         pages.append(c)
 
     return compile_pdf(pages)
 
 
 def render_brief_pdf() -> bytes:
-    """2-page A4 evaluation handover PDF for hackathon judges."""
-    W, H = 595.0, 842.0  # A4 portrait
+    """2-page A4 evaluation brief matching the VC theme and verified architecture."""
+    W, H = 595.0, 842.0
     pages: list[PdfCanvas] = []
 
-    # Page 1
     p1 = PdfCanvas(W, H)
-    p1.rect(0, 0, W, H, fill="FFFFFF")
-    p1.rect(0, 0, W, 88, fill="0F172A")
-    p1.rect(0, 88, W, 4, fill="14B8A6")
+    p1.rect(0, 0, W, H, fill=BG_WHITE)
+    p1.rect(0, 0, W, 88, fill=INK_NAVY)
+    p1.rect(0, 88, W, 5, fill=VIOLET)
     p1.text(36, 22, "SOL AAVANAM  --  HACKATHON EVALUATION BRIEF", size=17, bold=True, color="FFFFFF")
-    p1.text(36, 48, "Speak in Tamil, Telugu, Hindi, or Kannada. Get a typed, print-ready document.", size=11, color="CBD5E1")
-    p1.text(36, 65, "Scaler + Wispr Hackathon  |  Repository: github.com/Riyasyacub/sol_aavanam", size=9.5, color="5EEAD4")
+    p1.text(36, 48, "Speak in Tamil, Telugu, Hindi, or Kannada. Get a typed, print-ready document.", size=11, color="E4E2FC")
+    p1.text(36, 65, "Scaler + Wispr Hackathon  |  github.com/Riyasyacub/sol_aavanam", size=9.5, color="A5B4FC")
 
     y = 108
-    p1.text(36, y, "1. SUBMISSION CHECKLIST & EVALUATION LINKS", size=12, bold=True, color="0F766E")
+    p1.text(36, y, "1. SUBMISSION CHECKLIST & EVALUATION LINKS", size=12, bold=True, color=VIOLET)
     y += 20
     items = [
-        ("01. GitHub Repository", "https://github.com/Riyasyacub/sol_aavanam (FastAPI + LangGraph + SQLite + Tests)"),
-        ("02. Pitch Deck (PPTX / PDF)", "Sol_Aavanam_Pitch_Deck.pptx & Sol_Aavanam_Pitch_Deck.pdf (4x25% rubric aligned)"),
-        ("03. Live Hub & Prototype", "https://riyasyacub.github.io/sol_aavanam/ (Interactive demo + live backend connector)"),
-        ("04. Local Run (Docker)", "docker compose up --build  ->  http://localhost:8000 (works without API key for UI)"),
+        ("01. GitHub Repository", "https://github.com/Riyasyacub/sol_aavanam (FastAPI + SQLite + Tests)"),
+        ("02. Pitch Deck (PPTX / PDF)", "Sol_Aavanam_Pitch_Deck.pptx & Sol_Aavanam_Pitch_Deck.pdf (10 slides)"),
+        ("03. Live Hub & Prototype", "https://riyasyacub.github.io/sol_aavanam/ (Interactive demo + deck)"),
+        ("04. Local Run (Docker)", "docker compose up --build  ->  http://localhost:8000"),
     ]
     for k, v in items:
-        p1.rect(36, y, W - 72, 26, fill="F8FAFC", stroke="CBD5E1", lw=0.6)
-        p1.text(44, y + 8, k, size=9.5, bold=True, color="0F172A")
-        p1.text(192, y + 8, v, size=9.2, color="334155")
+        p1.rect(36, y, W - 72, 26, fill=BG_ICE, stroke=BORDER_SOFT, lw=0.6)
+        p1.text(44, y + 8, k, size=9.5, bold=True, color=INK_NAVY)
+        p1.text(192, y + 8, v, size=9.2, color=INK_SLATE)
         y += 30
 
     y += 12
-    p1.text(36, y, "2. JURY SCORING MATRIX COVERAGE (25% EACH)", size=12, bold=True, color="0F766E")
+    p1.text(36, y, "2. JURY SCORING MATRIX COVERAGE (25% EACH)", size=12, bold=True, color=VIOLET)
     y += 20
     pillars = [
-        ("Problem & Market (25%)", "0F766E",
+        ("Problem & Market (25%)", VIOLET,
          "Outside register offices & police stations, getting a document takes 2 people (one dictates, one types). "
-         "Target beachhead: regional typing centres, e-Sevai shops & advocates' clerks. Sarvam cost ~Rs. 3-5/doc vs Rs. 20-100+ typist fee."),
-        ("Competitive Edge (25%)", "4F46E5",
-         "Unlike raw voice typing (no format) or Rs. 1,899 online portals (English metro users), Sol Aavanam sells TO the typist. "
-         "Shops paste existing formats -> AI extracts blanks without rewriting boilerplate -> public templates earn usage credits."),
-        ("Technical Depth (25%)", "0F172A",
-         "Browser PCM silence compression (~0.3s) + smart Sarvam quick/batch STT routing (saaras:v4) + LangGraph interrupt/resume "
-         "follow-up questions (sarvam-105b) + anti-hallucination grounding (112/3 survey restore, virama-aware Check This flags) + OOXML .docx & bulbul:v3 TTS."),
-        ("Risks & Mitigation (25%)", "B45309",
-         "Draft-only legal posture pending Tamil lawyer review; Check This + source-sentence + Read Aloud audio review to catch role swaps; "
-         "DPDP-ready zero-transcript DB + Sarvam training opt-out; per-IP rate limiter + daily INR spending cap."),
+         "Beachhead: regional typing centres, e-Sevai shops & advocates' clerks. Sarvam cost ~Rs. 3-5/doc vs Rs. 20-100+ shop fee."),
+        ("Competitive Edge (25%)", TEAL_ACCENT,
+         "Sell TO the typist instead of fighting them. Shops paste existing formats -> AI extracts blanks without rewriting boilerplate -> "
+         "public templates earn usage credits in SQLite. Packs from Rs. 499/25 docs vs Rs. 1,899+ online portals."),
+        ("Technical Depth (25%)", INK_NAVY,
+         "Browser PCM silence compression (~0.3s) + smart Sarvam quick/batch STT (saaras:v4) + live UI multi-turn /extract with `only` missing fields "
+         "(plus compiled LangGraph StateGraph at /session & /answer) + 112/3 survey restore, virama-aware Check This flags, OOXML .docx & bulbul:v3 TTS."),
+        ("Risks & Mitigation (25%)", AMBER_ACCENT,
+         "Draft-only posture pending Tamil lawyer review; Check This + source sentences + Read Aloud audio review to catch role swaps; "
+         "DPDP-ready zero transcript DB + Sarvam training opt-out; per-IP rate limiter + daily INR spending cap."),
     ]
     for head, col, body in pillars:
-        p1.rect(36, y, W - 72, 82, fill="FFFFFF", stroke="CBD5E1", lw=0.7)
-        p1.rect(36, y, 5, 82, fill=col)
+        p1.rect(36, y, W - 72, 86, fill=BG_WHITE, stroke=BORDER_SOFT, lw=0.7)
+        p1.rect(36, y, 5, 86, fill=col)
         p1.text(50, y + 10, head, size=10.5, bold=True, color=col)
-        p1.wrapped(50, y + 28, body, max_chars=88, size=9.3, leading=13, color="334155")
-        y += 90
+        p1.wrapped(50, y + 28, body, max_chars=88, size=9.2, leading=13, color=INK_SLATE)
+        y += 94
 
-    y += 8
-    p1.text(36, y, "3. VERIFIED ENGINEERING INVENTORY", size=12, bold=True, color="0F766E")
+    y += 6
+    p1.text(36, y, "3. VERIFIED ENGINEERING INVENTORY", size=12, bold=True, color=VIOLET)
     y += 18
-    stats = [
+    for st in [
         "Automated Tests: 86 Python tests (pytest) + 31 JavaScript unit tests (node --test) = 117/117 passing.",
         "Extraction Evals: 6-case eval suite testing colloquial Tanglish -> formal tone, IST dates & survey numbers.",
         "Zero-Build Frontend: Vanilla HTML/CSS/ES modules; dual English + Tamil/Telugu/Hindi/Kannada UI.",
-    ]
-    for st in stats:
-        p1.text(44, y, f"* {st}", size=9.5, color="1E293B")
+    ]:
+        p1.text(44, y, f"* {st}", size=9.5, color=INK_NAVY)
         y += 15
 
-    p1.text(36, H - 28, "Sol Aavanam | Evaluation Brief", size=8.5, color="64748B")
-    p1.text(W - 85, H - 28, "Page 1 / 2", size=8.5, bold=True, color="475569")
+    p1.text(36, H - 28, "Sol Aavanam | Evaluation Brief", size=8.5, color=INK_SLATE)
+    p1.text(W - 85, H - 28, "Page 1 / 2", size=8.5, bold=True, color=INK_NAVY)
     pages.append(p1)
 
-    # Page 2
     p2 = PdfCanvas(W, H)
-    p2.rect(0, 0, W, H, fill="FFFFFF")
-    p2.rect(0, 0, W, 42, fill="0F172A")
-    p2.text(36, 14, "SOL AAVANAM  --  4-MINUTE LIVE DEMO SCRIPT & TECHNICAL ARCHITECTURE", size=11.5, bold=True, color="FFFFFF")
+    p2.rect(0, 0, W, H, fill=BG_WHITE)
+    p2.rect(0, 0, W, 42, fill=INK_NAVY)
+    p2.text(36, 14, "SOL AAVANAM  --  4-MINUTE LIVE DEMO SCRIPT & REPOSITORY MODULES", size=11.5, bold=True, color="FFFFFF")
 
     y = 62
-    p2.text(36, y, "4. RECOMMENDED 4-MINUTE ROUND 1 DEMO SCRIPT", size=12, bold=True, color="0F766E")
+    p2.text(36, y, "4. RECOMMENDED 4-MINUTE ROUND 1 DEMO SCRIPT", size=12, bold=True, color=VIOLET)
     y += 20
     demo_steps = [
         ("0:00 - 0:40 | Problem", "Explain the two-person registrar-office typing bottleneck and unit economics (Rs. 3-5 AI cost vs Rs. 20-100+ typist fee)."),
-        ("0:40 - 1:30 | Speak Out of Order", "Select Tamil + House Rental Agreement. Dictate rent, advance, and parties -- intentionally omitting start_date & witnesses."),
-        ("1:30 - 2:20 | LangGraph Follow-Up", "Show the stateful chat asking only for the missing start_date & term. Answer by voice ('next month 1st for 12 months')."),
+        ("0:40 - 1:30 | Speak Out of Order", "Select Tamil + House Rental Agreement. Dictate rent, advance, and parties -- omitting start_date & witnesses."),
+        ("1:30 - 2:20 | Multi-Turn Follow-Up", "Speak missing start_date & term ('next month 1st for 11 months'); UI calls /extract with `only` missing fields and computes end_date."),
         ("2:20 - 3:10 | Grounded Preview", "Show calculated end_date, Indian rupees in words, 'Check this' grounding badges, source sentences & Read Aloud (bulbul:v3)."),
         ("3:10 - 4:00 | Export & Typist Edge", "Show Print/PDF + .docx export + Paste-Your-Own-Format custom template + 12-week pilot roadmap."),
     ]
     for head, desc in demo_steps:
-        p2.rect(36, y, W - 72, 44, fill="F8FAFC", stroke="CBD5E1", lw=0.6)
-        p2.text(46, y + 8, head, size=9.8, bold=True, color="0F172A")
-        p2.wrapped(46, y + 23, desc, max_chars=88, size=9.2, leading=12.5, color="334155")
+        p2.rect(36, y, W - 72, 44, fill=BG_ICE, stroke=BORDER_SOFT, lw=0.6)
+        p2.text(46, y + 8, head, size=9.8, bold=True, color=INK_NAVY)
+        p2.wrapped(46, y + 23, desc, max_chars=88, size=9.2, leading=12.5, color=INK_SLATE)
         y += 50
 
     y += 14
-    p2.text(36, y, "5. KEY MODULES IN REPOSITORY", size=12, bold=True, color="0F766E")
+    p2.text(36, y, "5. KEY MODULES IN REPOSITORY", size=12, bold=True, color=VIOLET)
     y += 20
     modules = [
-        ("app/flow.py & app/follow_up.py", "LangGraph StateGraph with InMemorySaver, interrupt/resume, grouped question planner, IST end-date math."),
+        ("app/static/documents.js & followup.js", "Live UI multi-turn voice intake calling /extract with `only` missing fields, progress bar & JS end_date."),
+        ("app/flow.py & app/sessions_api.py", "Optional backend LangGraph StateGraph (interrupt/resume) & InMemorySaver session endpoints (/session, /answer)."),
         ("app/grounding.py", "Survey number restoration (112/3), Indic virama-aware Check This flags, source-sentence attribution."),
-        ("app/extraction.py & correction.py", "Sarvam-105B JSON schema extraction, formal persona rewriting, digit-preserving grammar diff."),
+        ("app/extraction.py & correction.py", "Sarvam-105B JSON extraction, formal persona rewriting, digit-preserving grammar diff."),
         ("app/sarvam.py & sarvam_batch.py", "Smart <=29s quick STT vs >29s batch job orchestration with exponential backoff polling."),
         ("app/templates_api.py & typists_api.py", "Custom template blank detection (no text rewrite) + SQLite scrypt auth & usage-credit ledger."),
-        ("app/docx_export.py & tts.py", "Pure-Python OOXML .docx builder + Sarvam bulbul:v3 chunked audio read-aloud."),
-        ("app/safety.py", "Per-IP rate limiter, daily INR spending cap & optional X-Access-Code middleware."),
+        ("app/docx_export.py, tts.py & safety.py", "Pure-Python OOXML .docx, Sarvam bulbul:v3 Read Aloud, per-IP rate limit & daily INR spend cap."),
     ]
     for mod, desc in modules:
-        p2.rect(36, y, W - 72, 42, fill="FFFFFF", stroke="E2E8F0", lw=0.6)
-        p2.text(44, y + 7, mod, size=9.3, bold=True, color="4F46E5")
-        p2.wrapped(44, y + 20, desc, max_chars=98, size=8.8, leading=11.5, color="334155")
+        p2.rect(36, y, W - 72, 42, fill=BG_WHITE, stroke=BORDER_SOFT, lw=0.6)
+        p2.text(44, y + 7, mod, size=9.3, bold=True, color=VIOLET)
+        p2.wrapped(44, y + 20, desc, max_chars=96, size=8.8, leading=11.5, color=INK_SLATE)
         y += 46
 
-    p2.text(36, H - 28, "Sol Aavanam | Evaluation Brief", size=8.5, color="64748B")
-    p2.text(W - 85, H - 28, "Page 2 / 2", size=8.5, bold=True, color="475569")
+    p2.text(36, H - 28, "Sol Aavanam | Evaluation Brief", size=8.5, color=INK_SLATE)
+    p2.text(W - 85, H - 28, "Page 2 / 2", size=8.5, bold=True, color=INK_NAVY)
     pages.append(p2)
 
     return compile_pdf(pages)
 
 
 # ---------------------------------------------------------------------------
-# Pure-Python 16:9 OOXML .pptx Generator
+# Pure-Python 16:9 OOXML .pptx Generator (VC Pitch Deck theme)
 # ---------------------------------------------------------------------------
 
 _CONTENT_TYPES_PPTX = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -683,27 +748,27 @@ _ROOT_RELS_PPTX = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </Relationships>"""
 
 _THEME_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="SolAavanam">
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="SolAavanamVC">
   <a:themeElements>
-    <a:clrScheme name="SolAavanam">
-      <a:dk1><a:srgbClr val="0F172A"/></a:dk1>
+    <a:clrScheme name="SolAavanamVC">
+      <a:dk1><a:srgbClr val="0F1442"/></a:dk1>
       <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
-      <a:dk2><a:srgbClr val="1E293B"/></a:dk2>
-      <a:lt2><a:srgbClr val="F8FAFC"/></a:lt2>
-      <a:accent1><a:srgbClr val="0F766E"/></a:accent1>
-      <a:accent2><a:srgbClr val="4F46E5"/></a:accent2>
-      <a:accent3><a:srgbClr val="B45309"/></a:accent3>
-      <a:accent4><a:srgbClr val="14B8A6"/></a:accent4>
-      <a:accent5><a:srgbClr val="334155"/></a:accent5>
-      <a:accent6><a:srgbClr val="64748B"/></a:accent6>
-      <a:hlink><a:srgbClr val="0F766E"/></a:hlink>
-      <a:folHlink><a:srgbClr val="4F46E5"/></a:folHlink>
+      <a:dk2><a:srgbClr val="474D70"/></a:dk2>
+      <a:lt2><a:srgbClr val="F4F5FE"/></a:lt2>
+      <a:accent1><a:srgbClr val="6E63F5"/></a:accent1>
+      <a:accent2><a:srgbClr val="8A80FF"/></a:accent2>
+      <a:accent3><a:srgbClr val="0F766E"/></a:accent3>
+      <a:accent4><a:srgbClr val="B45309"/></a:accent4>
+      <a:accent5><a:srgbClr val="1E245C"/></a:accent5>
+      <a:accent6><a:srgbClr val="E4E2FC"/></a:accent6>
+      <a:hlink><a:srgbClr val="6E63F5"/></a:hlink>
+      <a:folHlink><a:srgbClr val="8A80FF"/></a:folHlink>
     </a:clrScheme>
-    <a:fontScheme name="SolAavanam">
+    <a:fontScheme name="SolAavanamVC">
       <a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
       <a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
     </a:fontScheme>
-    <a:fmtScheme name="SolAavanam">
+    <a:fmtScheme name="SolAavanamVC">
       <a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>
       <a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="25400"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst>
       <a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>
@@ -735,33 +800,35 @@ _SLIDE_LAYOUT_RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
 </Relationships>"""
 
-PT_TO_EMU = 12700  # 1 pt = 12700 EMU; 960pt = 12192000 (13.333 in), 540pt = 6858000 (7.5 in)
+PT_TO_EMU = 12700
 
 
 def _emu(pt: float) -> int:
     return int(round(pt * PT_TO_EMU))
 
 
-def _shape_box(
+def _shape(
     shape_id: int,
     x_pt: float,
     y_pt: float,
     w_pt: float,
     h_pt: float,
     *,
+    geom: str = "rect",
     fill: str | None = None,
     line: str | None = None,
+    align: str = "l",
+    anchor: str = "t",
     paragraphs: list[tuple[str, int, bool, str]] | None = None,
 ) -> str:
     fill_xml = f'<a:solidFill><a:srgbClr val="{fill}"/></a:solidFill>' if fill else "<a:noFill/>"
     line_xml = f'<a:ln w="9525"><a:solidFill><a:srgbClr val="{line}"/></a:solidFill></a:ln>' if line else '<a:ln><a:noFill/></a:ln>'
-    p_xml = ""
     if paragraphs:
         chunks = []
         for text, sz_pt, bold, color in paragraphs:
             b_attr = ' b="1"' if bold else ""
             chunks.append(
-                f'<a:p><a:pPr marL="0" indent="0" algn="l"><a:spcAft><a:spcPts val="400"/></a:spcAft></a:pPr>'
+                f'<a:p><a:pPr marL="0" indent="0" algn="{align}"><a:spcAft><a:spcPts val="350"/></a:spcAft></a:pPr>'
                 f'<a:r><a:rPr lang="en-US" sz="{sz_pt * 100}"{b_attr} dirty="0">'
                 f'<a:solidFill><a:srgbClr val="{color}"/></a:solidFill>'
                 f'<a:latin typeface="Calibri"/><a:cs typeface="Calibri"/>'
@@ -769,38 +836,38 @@ def _shape_box(
             )
         p_xml = "".join(chunks)
     else:
-        p_xml = "<a:p><a:endParaRPr lang=\"en-US\"/></a:p>"
+        p_xml = '<a:p><a:endParaRPr lang="en-US"/></a:p>'
 
     return (
-        f'<p:sp><p:nvSpPr><p:cNvPr id="{shape_id}" name="Shape {shape_id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
+        f'<p:sp><p:nvSpPr><p:cNvPr id="{shape_id}" name="S{shape_id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
         f'<p:spPr><a:xfrm><a:off x="{_emu(x_pt)}" y="{_emu(y_pt)}"/><a:ext cx="{_emu(w_pt)}" cy="{_emu(h_pt)}"/></a:xfrm>'
-        f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{fill_xml}{line_xml}</p:spPr>'
-        f'<p:txBody><a:bodyPr wrap="square" lIns="76200" tIns="50800" rIns="76200" bIns="50800" anchor="t"/><a:lstStyle/>{p_xml}</p:txBody></p:sp>'
+        f'<a:prstGeom prst="{geom}"><a:avLst/></a:prstGeom>{fill_xml}{line_xml}</p:spPr>'
+        f'<p:txBody><a:bodyPr wrap="square" lIns="76200" tIns="50800" rIns="76200" bIns="50800" anchor="{anchor}"/><a:lstStyle/>{p_xml}</p:txBody></p:sp>'
     )
 
 
-def _table_shape(shape_id: int, x_pt: float, y_pt: float, col_widths_pt: list[float], headers: list[str], rows: list[list[str]], row_h_pt: float = 42) -> str:
+def _table(shape_id: int, x_pt: float, y_pt: float, col_widths_pt: list[float], headers: list[str], rows: list[list[str]], row_h_pt: float = 64) -> str:
     total_w = sum(col_widths_pt)
     total_h = 30 + row_h_pt * len(rows)
     grid_cols = "".join(f'<a:gridCol w="{_emu(w)}"/>' for w in col_widths_pt)
 
-    def cell_xml(txt: str, fill: str, sz: int, bold: bool, color: str) -> str:
+    def cell(txt: str, fill: str, sz: int, bold: bool, color: str) -> str:
         b_attr = ' b="1"' if bold else ""
         return (
-            f'<a:tc><a:txBody><a:bodyPr wrap="square" lIns="60000" tIns="40000" rIns="60000" bIns="40000"/>'
+            f'<a:tc><a:txBody><a:bodyPr wrap="square" lIns="60000" tIns="45000" rIns="60000" bIns="45000"/>'
             f'<a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="{sz * 100}"{b_attr}>'
             f'<a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:rPr><a:t>{escape(txt)}</a:t></a:r></a:p></a:txBody>'
             f'<a:tcPr><a:solidFill><a:srgbClr val="{fill}"/></a:solidFill></a:tcPr></a:tc>'
         )
 
-    tr_xml = [f'<a:tr h="{_emu(30)}">' + "".join(cell_xml(h, "0F172A", 10, True, "FFFFFF") for h in headers) + "</a:tr>"]
+    tr_xml = [f'<a:tr h="{_emu(30)}">' + "".join(cell(h, INK_NAVY, 10, True, "FFFFFF") for h in headers) + "</a:tr>"]
     for r_i, row in enumerate(rows):
-        bg = "FFFFFF" if r_i % 2 == 0 else "F1F5F9"
-        cells = "".join(cell_xml(c, bg, 10, i == 0, "0F172A" if i == 0 else "334155") for i, c in enumerate(row))
+        bg = BG_WHITE if r_i % 2 == 0 else VIOLET_MIST
+        cells = "".join(cell(c, bg, 10, i == 0, INK_NAVY if i == 0 else INK_SLATE) for i, c in enumerate(row))
         tr_xml.append(f'<a:tr h="{_emu(row_h_pt)}">{cells}</a:tr>')
 
     return (
-        f'<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="{shape_id}" name="Table {shape_id}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>'
+        f'<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="{shape_id}" name="T{shape_id}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>'
         f'<p:xfrm><a:off x="{_emu(x_pt)}" y="{_emu(y_pt)}"/><a:ext cx="{_emu(total_w)}" cy="{_emu(total_h)}"/></p:xfrm>'
         f'<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">'
         f'<a:tbl><a:tblPr firstRow="1" bandRow="1"/><a:tblGrid>{grid_cols}</a:tblGrid>{"".join(tr_xml)}</a:tbl>'
@@ -808,77 +875,165 @@ def _table_shape(shape_id: int, x_pt: float, y_pt: float, col_widths_pt: list[fl
     )
 
 
-def _slide_xml(slide: dict, idx: int, total: int) -> str:
+def _slide_xml(s: dict, idx: int, total: int) -> str:
     W, H = 960.0, 540.0
-    is_hero = slide["kind"] == "hero"
+    kind = s["kind"]
     shapes: list[str] = []
     sid = 2
 
-    # Background + top bar
-    shapes.append(_shape_box(sid, 0, 0, W, H, fill="0F172A" if is_hero else "F8FAFC")); sid += 1
-    shapes.append(_shape_box(sid, 0, 0, W, 6, fill="14B8A6")); sid += 1
+    if kind == "hero_split":
+        shapes.append(_shape(sid, 0, 0, 560, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 560, 0, W - 560, H, fill=VIOLET_LIGHT)); sid += 1
+        shapes.append(_shape(sid, 48, 28, 280, 24, paragraphs=[(s["top_left"], 10, True, INK_NAVY)])); sid += 1
+        shapes.append(_shape(sid, 340, 28, 210, 24, paragraphs=[(s["top_right"], 9, True, INK_SLATE)])); sid += 1
+        shapes.append(_shape(sid, 48, 165, 480, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 195, 480, 120, paragraphs=[("SOL AAVANAM (சொல் ஆவணம்)", 36, True, INK_NAVY), ("PITCH DECK", 36, True, INK_NAVY)])); sid += 1
+        shapes.append(_shape(sid, 48, 325, 480, 60, paragraphs=[(s["subtitle"], 14, False, INK_SLATE)])); sid += 1
 
-    # Badge + title + subtitle
-    shapes.append(_shape_box(sid, 48, 26, 480, 24, fill="1E293B" if is_hero else "E2E8F0",
-                             paragraphs=[(slide["badge"], 10, True, "5EEAD4" if is_hero else "0F766E")])); sid += 1
-    title_text = "Sol Aavanam (சொல் ஆவணம்)" if is_hero else slide["title"]
-    shapes.append(_shape_box(sid, 44, 56, W - 88, 42,
-                             paragraphs=[(title_text, 32 if is_hero else 23, True, "FFFFFF" if is_hero else "0F172A")])); sid += 1
-    shapes.append(_shape_box(sid, 44, 98, W - 88, 38,
-                             paragraphs=[(slide["subtitle"], 15 if is_hero else 12, False, "CBD5E1" if is_hero else "475569")])); sid += 1
+        mx, my, mw, mh = 602, 72, 310, 396
+        shapes.append(_shape(sid, mx, my, mw, mh, geom="roundRect", fill=INK_NAVY, line="B4AEFF")); sid += 1
+        shapes.append(_shape(sid, mx + 14, my + 16, mw - 28, 38, fill=VIOLET, paragraphs=[(s["mockup_title"], 13, True, "FFFFFF")])); sid += 1
+        cy = my + 72
+        for k, v in s["mockup_items"]:
+            shapes.append(_shape(sid, mx + 14, cy, mw - 28, 68, fill="1E245C", line="3A428A",
+                                 paragraphs=[(k, 10, True, "A5B4FC"), (v, 10, False, "E2E8F0")])); sid += 1
+            cy += 78
 
-    if slide["kind"] == "hero":
-        box_w, box_h = 418, 122
-        for i, (head, desc) in enumerate(slide["highlights"]):
-            bx = 48 + (i % 2) * (box_w + 28)
-            by = 178 + (i // 2) * (box_h + 22)
-            shapes.append(_shape_box(sid, bx, by, box_w, box_h, fill="1E293B", line="334155")); sid += 1
-            shapes.append(_shape_box(sid, bx, by, 6, box_h, fill="14B8A6")); sid += 1
-            shapes.append(_shape_box(sid, bx + 16, by + 14, box_w - 28, box_h - 24,
-                                     paragraphs=[(head, 15, True, "5EEAD4"), (desc, 12, False, "E2E8F0")])); sid += 1
+    elif kind == "mission_violet":
+        shapes.append(_shape(sid, 0, 0, W, H, fill=VIOLET_LIGHT)); sid += 1
+        shapes.append(_shape(sid, 120, 140, W - 240, 28, align="ctr", paragraphs=[(s["kicker"], 11, True, "E4E2FC")])); sid += 1
+        shapes.append(_shape(sid, 100, 180, W - 200, 190, align="ctr", paragraphs=[(s["statement"], 26, True, "FFFFFF")])); sid += 1
+        shapes.append(_shape(sid, 120, 385, W - 240, 48, align="ctr", paragraphs=[(s["sub"], 12, False, "E4E2FC")])); sid += 1
 
-    elif slide["kind"] == "cards":
-        cards = slide["cards"]
-        gap = 20
-        cw = (W - 96 - gap * (len(cards) - 1)) / len(cards)
-        for i, card in enumerate(cards):
-            cx = 48 + i * (cw + gap)
-            shapes.append(_shape_box(sid, cx, 148, cw, 308, fill="FFFFFF", line="CBD5E1")); sid += 1
-            shapes.append(_shape_box(sid, cx, 148, cw, 6, fill=card["accent"])); sid += 1
-            paras = [(card["head"], 14, True, "0F172A")] + [(f"• {b}", 11, False, "334155") for b in card["bullets"]]
-            shapes.append(_shape_box(sid, cx + 10, 162, cw - 20, 286, paragraphs=paras)); sid += 1
+    elif kind == "overview_chart":
+        shapes.append(_shape(sid, 0, 0, W, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 48, 30, 400, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 56, 460, 80, paragraphs=[(s["title"], 23, True, INK_NAVY)])); sid += 1
+        y = 158
+        for head, desc in s["highlights"]:
+            shapes.append(_shape(sid, 48, y, 420, 96, fill=BG_WHITE, line=BORDER_SOFT)); sid += 1
+            shapes.append(_shape(sid, 48, y, 5, 96, fill=VIOLET)); sid += 1
+            shapes.append(_shape(sid, 60, y + 8, 400, 80, paragraphs=[(head, 12, True, INK_NAVY), (desc, 10, False, INK_SLATE)])); sid += 1
+            y += 108
 
-    elif slide["kind"] == "table_and_cards":
-        tbl = slide["table"]
-        shapes.append(_table_shape(sid, 48, 142, [140, 185, 215], tbl["headers"], tbl["rows"], row_h_pt=48)); sid += 1
-        rx = 604
-        rw = W - 48 - rx
-        for c_i, card in enumerate(slide["cards"]):
-            ry = 142 + c_i * 158
-            shapes.append(_shape_box(sid, rx, ry, rw, 144, fill="FFFFFF", line="CBD5E1")); sid += 1
-            shapes.append(_shape_box(sid, rx, ry, rw, 5, fill=card["accent"])); sid += 1
-            paras = [(card["head"], 13, True, "0F172A")] + [(f"• {b}", 11, False, "334155") for b in card["bullets"]]
-            shapes.append(_shape_box(sid, rx + 8, ry + 10, rw - 16, 128, paragraphs=paras)); sid += 1
+        bx, by, bw, bh = 500, 158, 412, 312
+        shapes.append(_shape(sid, bx, by, bw, bh, fill=BG_WHITE, line=BORDER_SOFT)); sid += 1
+        shapes.append(_shape(sid, bx + 16, by + 12, bw - 32, 24, paragraphs=[(s["chart_title"], 9, True, VIOLET)])); sid += 1
+        base_y = by + 258
+        for i, (lbl, val, txt) in enumerate(s["bars"]):
+            bar_h = (val / 250.0) * 185.0
+            bar_x = bx + 30 + i * 74
+            shapes.append(_shape(sid, bar_x, base_y - bar_h, 42, bar_h, fill=VIOLET if i >= 3 else VIOLET_LIGHT)); sid += 1
+            shapes.append(_shape(sid, bar_x - 8, base_y - bar_h - 24, 58, 20, align="ctr", paragraphs=[(txt, 9, True, INK_NAVY)])); sid += 1
+            shapes.append(_shape(sid, bar_x - 8, base_y + 4, 58, 22, align="ctr", paragraphs=[(lbl, 9, False, INK_SLATE)])); sid += 1
 
-    elif slide["kind"] == "pipeline":
-        sy = 144
-        for i, (head, desc) in enumerate(slide["steps"]):
-            shapes.append(_shape_box(sid, 48, sy, W - 96, 56, fill="FFFFFF", line="CBD5E1")); sid += 1
-            shapes.append(_shape_box(sid, 48, sy, 215, 56, fill="0F766E" if i % 2 == 0 else "1E293B",
-                                     paragraphs=[(head, 11, True, "FFFFFF")])); sid += 1
-            shapes.append(_shape_box(sid, 270, sy + 4, W - 326, 48, paragraphs=[(desc, 11, False, "1E293B")])); sid += 1
-            sy += 65
+    elif kind == "split_50_50":
+        shapes.append(_shape(sid, 0, 0, 480, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 480, 0, 480, H, fill=VIOLET_LIGHT)); sid += 1
+        shapes.append(_shape(sid, 48, 86, 384, 24, align="ctr", paragraphs=[(s["left_kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 118, 384, 90, align="ctr", paragraphs=[(s["left_q"], 20, True, INK_NAVY)])); sid += 1
+        py = 230
+        for pt in s["left_points"]:
+            shapes.append(_shape(sid, 48, py, 384, 58, fill=BG_WHITE, line=BORDER_SOFT, paragraphs=[(pt, 10, False, INK_SLATE)])); sid += 1
+            py += 68
 
-    elif slide["kind"] == "table":
-        tbl = slide["table"]
-        shapes.append(_table_shape(sid, 48, 146, [230, 220, W - 546], tbl["headers"], tbl["rows"], row_h_pt=58)); sid += 1
+        shapes.append(_shape(sid, 528, 86, 384, 24, align="ctr", paragraphs=[(s["right_kicker"], 10, True, "E4E2FC")])); sid += 1
+        shapes.append(_shape(sid, 528, 118, 384, 90, align="ctr", paragraphs=[(s["right_q"], 20, True, "FFFFFF")])); sid += 1
+        py = 230
+        for pt in s["right_points"]:
+            shapes.append(_shape(sid, 528, py, 384, 58, fill=VIOLET, line="9D96FF", paragraphs=[(pt, 10, False, "FFFFFF")])); sid += 1
+            py += 68
 
-    if "footer" in slide:
-        shapes.append(_shape_box(sid, 48, 468, W - 96, 32, fill="0F172A",
-                                 paragraphs=[(slide["footer"], 10, True, "5EEAD4")])); sid += 1
+    elif kind == "market_circles":
+        shapes.append(_shape(sid, 0, 0, W, H, fill=BG_WHITE)); sid += 1
+        shapes.append(_shape(sid, 48, 34, 440, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 60, 450, 62, paragraphs=[(s["title"], 20, True, INK_NAVY)])); sid += 1
+        y = 136
+        for head, desc in s["tiers"]:
+            shapes.append(_shape(sid, 48, y, 435, 76, paragraphs=[(head, 11, True, INK_NAVY), (desc, 10, False, INK_SLATE)])); sid += 1
+            y += 84
 
-    shapes.append(_shape_box(sid, 44, 506, 500, 24, paragraphs=[("Sol Aavanam | Scaler + Wispr Hackathon Submission", 9, False, "94A3B8" if is_hero else "64748B")])); sid += 1
-    shapes.append(_shape_box(sid, W - 120, 506, 80, 24, paragraphs=[(f"Slide {idx} / {total}", 9, True, "94A3B8" if is_hero else "475569")])); sid += 1
+        cx = 700.0
+        radii = [180.0, 134.0, 90.0, 52.0]
+        bottom_y = 468.0
+        for (tag, sub, col), rad in zip(s["circles"], radii):
+            top_y = bottom_y - 2 * rad
+            shapes.append(_shape(sid, cx - rad, top_y, 2 * rad, 2 * rad, geom="ellipse", fill=col)); sid += 1
+            lbl_y = top_y + (16 if rad > 60 else 36)
+            shapes.append(_shape(sid, cx - rad + 10, lbl_y, 2 * rad - 20, 32, align="ctr",
+                                 paragraphs=[(f"{tag}: {sub}", 9, True, INK_NAVY if rad > 110 else "FFFFFF")])); sid += 1
+
+    elif kind == "solution_3col":
+        shapes.append(_shape(sid, 0, 0, W, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 48, 36, 480, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 64, 720, 64, paragraphs=[(s["title"], 23, True, INK_NAVY)])); sid += 1
+        cw = 272.0
+        for i, (head, band, desc) in enumerate(s["cols"]):
+            cx = 48 + i * (cw + 24)
+            shapes.append(_shape(sid, cx, 158, cw, 310, fill=BG_WHITE, line=BORDER_SOFT)); sid += 1
+            shapes.append(_shape(sid, cx, 158, cw, 92, fill=band, align="ctr", anchor="ctr", paragraphs=[(head, 13, True, INK_NAVY)])); sid += 1
+            shapes.append(_shape(sid, cx + 14, 266, cw - 28, 186, paragraphs=[(desc, 11, False, INK_SLATE)])); sid += 1
+
+    elif kind == "tech_split":
+        shapes.append(_shape(sid, 0, 0, 590, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 590, 0, W - 590, H, fill=VIOLET_LIGHT)); sid += 1
+        shapes.append(_shape(sid, 48, 32, 480, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 58, 515, 68, paragraphs=[(s["title"], 20, True, INK_NAVY)])); sid += 1
+        y = 142
+        for head, desc in s["bullets"]:
+            shapes.append(_shape(sid, 48, y, 508, 76, fill=BG_WHITE, line=BORDER_SOFT)); sid += 1
+            shapes.append(_shape(sid, 48, y, 5, 76, fill=VIOLET)); sid += 1
+            shapes.append(_shape(sid, 58, y + 6, 490, 66, paragraphs=[(head, 11, True, INK_NAVY), (desc, 9, False, INK_SLATE)])); sid += 1
+            y += 86
+
+        shapes.append(_shape(sid, 620, 88, 300, 380, geom="roundRect", fill=INK_NAVY, line="B4AEFF")); sid += 1
+        shapes.append(_shape(sid, 636, 106, 268, 32, paragraphs=[(s["panel_title"], 14, True, "FFFFFF")])); sid += 1
+        py = 156
+        for k, v in s["panel_rows"]:
+            shapes.append(_shape(sid, 642, py, 256, 66, fill="1E245C", line="3A428A",
+                                 paragraphs=[(k, 10, True, "A5B4FC"), (v, 10, False, "FFFFFF")])); sid += 1
+            py += 76
+
+    elif kind == "edge_business":
+        shapes.append(_shape(sid, 0, 0, W, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 48, 30, 480, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 56, 780, 56, paragraphs=[(s["title"], 22, True, INK_NAVY)])); sid += 1
+        shapes.append(_table(sid, 48, 128, [145, 165, 210], s["table_headers"], s["table_rows"], row_h_pt=76)); sid += 1
+        py = 128
+        for head, price, desc in s["plans"]:
+            shapes.append(_shape(sid, 592, py, 320, 102, fill=BG_WHITE, line=BORDER_SOFT)); sid += 1
+            shapes.append(_shape(sid, 592, py, 320, 5, fill=VIOLET)); sid += 1
+            shapes.append(_shape(sid, 604, py + 12, 296, 84, paragraphs=[(head, 11, True, VIOLET), (price, 16, True, INK_NAVY), (desc, 10, False, INK_SLATE)])); sid += 1
+            py += 116
+
+    elif kind == "risks_table":
+        shapes.append(_shape(sid, 0, 0, W, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 48, 30, 480, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 56, 820, 56, paragraphs=[(s["title"], 22, True, INK_NAVY)])); sid += 1
+        shapes.append(_table(sid, 48, 128, [225, 235, W - 556], s["headers"], s["rows"], row_h_pt=78)); sid += 1
+
+    elif kind == "roadmap_kpis":
+        shapes.append(_shape(sid, 0, 0, W, H, fill=BG_ICE)); sid += 1
+        shapes.append(_shape(sid, 48, 30, 480, 24, paragraphs=[(s["kicker"], 10, True, VIOLET)])); sid += 1
+        shapes.append(_shape(sid, 48, 56, 780, 48, paragraphs=[(s["title"], 22, True, INK_NAVY)])); sid += 1
+        kw = 200.0
+        for i, (num, lbl) in enumerate(s["kpis"]):
+            kx = 48 + i * (kw + 21)
+            shapes.append(_shape(sid, kx, 114, kw, 84, fill=BG_WHITE, line=BORDER_SOFT)); sid += 1
+            shapes.append(_shape(sid, kx, 114, kw, 5, fill=VIOLET)); sid += 1
+            shapes.append(_shape(sid, kx + 10, 126, kw - 20, 66, paragraphs=[(num, 22, True, INK_NAVY), (lbl, 9, False, INK_SLATE)])); sid += 1
+
+        py = 220
+        for head, desc in s["phases"]:
+            shapes.append(_shape(sid, 48, py, W - 96, 52, fill=BG_WHITE, line=BORDER_SOFT)); sid += 1
+            shapes.append(_shape(sid, 48, py, 235, 52, fill=VIOLET, anchor="ctr", paragraphs=[(head, 11, True, "FFFFFF")])); sid += 1
+            shapes.append(_shape(sid, 294, py + 6, W - 350, 40, anchor="ctr", paragraphs=[(desc, 10, False, INK_NAVY)])); sid += 1
+            py += 60
+        shapes.append(_shape(sid, 48, 466, W - 96, 28, fill=INK_NAVY, align="ctr", anchor="ctr", paragraphs=[(s["footer"], 9, True, "C7D2FE")])); sid += 1
+
+    footer_col = "E4E2FC" if kind == "mission_violet" else INK_SLATE
+    shapes.append(_shape(sid, 44, 504, 400, 24, paragraphs=[("Sol Aavanam | Scaler + Wispr Hackathon", 9, False, footer_col)])); sid += 1
+    shapes.append(_shape(sid, W - 120, 504, 80, 24, align="r", paragraphs=[(f"Slide {idx} / {total}", 9, True, footer_col)])); sid += 1
 
     return (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'

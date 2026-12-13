@@ -118,3 +118,14 @@ def test_templates_index_page_serves_html():
     res = client.get("/templates")
     assert res.status_code == 200
     assert "Template Library" in res.text
+
+
+def test_builtin_usage_count_increments_once_per_doc(tmp_path):
+    app.state.db_path = str(tmp_path / "builtin_uses.db")
+    client = TestClient(app)
+    assert client.post("/api/documents/rental/use", json={"client_doc_id": "d1"}).json()["uses_count"] == 1
+    assert client.post("/api/documents/rental/use", json={"client_doc_id": "d1"}).json()["uses_count"] == 1
+    assert client.post("/api/documents/rental/use", json={"client_doc_id": "d2"}).json()["uses_count"] == 2
+    items = client.get("/api/documents?language=ta").json()
+    rental = next(i for i in items if i["id"] == "rental")
+    assert rental["uses_count"] == 2

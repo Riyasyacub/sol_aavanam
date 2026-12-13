@@ -366,5 +366,6 @@
   "directoryEmpty": "No templates matched your search. Try another word or paste your own format.",
   "savedInBrowser": "Saved in browser",
   "useThisTemplate": "Use template →",
-  "fieldsWord": "fields"
+  "fieldsWord": "fields",
+  "changeTemplate": "Change template"
 }

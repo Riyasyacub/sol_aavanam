@@ -98,7 +98,7 @@ const Documents = (() => {
     listLanguage = wanted;
     try {
       const [builtin, dbCustom] = await Promise.all([
-        cached(`/api/documents?language=${language}`),
+        request(`/api/documents?language=${language}`),
         request(`/api/custom-templates?language=${language}`).catch(() => []),
       ]);
       if (listLanguage !== wanted) return;
@@ -113,23 +113,24 @@ const Documents = (() => {
           source: "db",
           visibility: tpl.visibility,
           shopName: tpl.shop_name,
+          usesCount: tpl.uses_count || 0,
           isOwner: Boolean(tpl.is_owner),
         };
       });
       const localCustom = loadCustomTemplates()
         .filter((tpl) => tpl.language === language && !dbTemplates.has(tpl.id))
-        .map((tpl) => ({ id: tpl.id, name: tpl.name, localName: tpl.name, custom: true, isOwner: true }));
+        .map((tpl) => ({ id: tpl.id, name: tpl.name, localName: tpl.name, custom: true, usesCount: 0, isOwner: true }));
+      const builtinItems = (Array.isArray(builtin) ? builtin : []).map((item) => ({
+        ...item,
+        usesCount: item.uses_count || 0,
+      }));
       const allCustom = [...dbItems, ...localCustom];
-      currentList = [...builtin, ...allCustom];
+      currentList = [...builtinItems, ...allCustom];
 
-      // Keep the first-page chat picker concise: show built-ins, any active custom choice,
-      // and at most 2 of the user's own custom templates; all others live on /templates.
-      const quickCustom = allCustom.filter((item) => item.id === state.choice || item.isOwner).slice(0, 3);
-      if (state.choice?.startsWith("custom_") && !quickCustom.some((i) => i.id === state.choice)) {
-        const chosenCustom = allCustom.find((i) => i.id === state.choice);
-        if (chosenCustom) quickCustom.unshift(chosenCustom);
-      }
-      const list = [...builtin, ...quickCustom];
+      // Show only the top 5 most-used templates as quick suggestions on the first page.
+      const list = [...currentList]
+        .sort((a, b) => (b.usesCount || 0) - (a.usesCount || 0))
+        .slice(0, 5);
 
       const countBadge = $("browse-templates-count");
       if (countBadge) {
@@ -334,6 +335,12 @@ const Documents = (() => {
         body: JSON.stringify({ client_doc_id: clientDocId }),
       }).then((res) => {
         if (res?.awarded && typeof Typists !== "undefined") Typists.refresh();
+      }).catch(() => { /* best effort */ });
+    } else if (!state.doc.type.startsWith("custom_")) {
+      request(`/api/documents/${encodeURIComponent(state.doc.type)}/use`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client_doc_id: clientDocId }),
       }).catch(() => { /* best effort */ });
     }
   }
@@ -592,6 +599,8 @@ const Documents = (() => {
     // The choices are on step 1, so they are drawn before anything is confirmed.
     showChoices(I18n.current().code);
     updateGoalBanner();
+    const chooseRow = $("chat-choose-row");
+    if (chooseRow) chooseRow.hidden = Boolean(state.choice);
     const locked = busy || hasChatTurns();
     for (const input of $("document-choices").querySelectorAll("input")) {
       input.disabled = locked;

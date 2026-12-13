@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fonts load from Google when online; the system fonts are used otherwise. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Serif+Telugu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Kannada:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/static/styles.css?v=13">
+  <link rel="stylesheet" href="/static/styles.css?v=14">
 </head>
 <body>
   <!-- English is written here. The second language fills each data-i18n element. -->
@@ -191,6 +191,9 @@
             <strong id="chat-goal-name" class="goal-title"></strong>
           </div>
           <div class="goal-meta">
+            <a id="switch-template-link" href="/templates" class="goal-switch">
+              <span data-i18n="changeTemplate">Change template</span> →
+            </a>
             <button id="delete-template-button" type="button" class="link goal-delete" hidden>
               <span data-i18n="deleteTemplate">Delete</span></button>
             <span id="chat-goal-count" class="goal-count"></span>
@@ -202,8 +205,8 @@
       </div>
 
       <div id="chat-messages" class="chat-messages">
-        <!-- Bot 1: choose template -->
-        <div class="chat-row bot">
+        <!-- Bot 1: choose template (top 5 suggestions; collapses once chosen) -->
+        <div id="chat-choose-row" class="chat-row bot">
           <span class="chat-sender"><span class="avatar-mini" aria-hidden="true">S</span> <span data-i18n="appName">Sol Aavanam</span></span>
           <div class="chat-msg bot">
             <p class="chat-prompt"><span data-i18n="chatChooseTemplate">Which template do you want to begin with?</span></p>
@@ -454,14 +457,14 @@
   <script src="/static/review.js?v=7"></script>
   <script src="/static/fielddictation.js?v=9"></script>
   <script src="/static/dictation.js?v=9"></script>
-  <script src="/static/docrender.js?v=13"></script>
-  <script src="/static/readaloud.js?v=13"></script>
-  <script src="/static/followup.js?v=13"></script>
-  <script src="/static/documents.js?v=13"></script>
-  <script src="/static/templates.js?v=13"></script>
-  <script src="/static/typists.js?v=13"></script>
-  <script src="/static/guide.js?v=13"></script>
-  <script src="/static/printing.js?v=13"></script>
-  <script src="/static/app.js?v=13"></script>
+  <script src="/static/docrender.js?v=14"></script>
+  <script src="/static/readaloud.js?v=14"></script>
+  <script src="/static/followup.js?v=14"></script>
+  <script src="/static/documents.js?v=14"></script>
+  <script src="/static/templates.js?v=14"></script>
+  <script src="/static/typists.js?v=14"></script>
+  <script src="/static/guide.js?v=14"></script>
+  <script src="/static/printing.js?v=14"></script>
+  <script src="/static/app.js?v=14"></script>
 </body>
 </html>

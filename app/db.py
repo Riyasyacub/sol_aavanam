@@ -98,6 +98,18 @@ def init_db(db_path: str) -> None:
                 created_at INTEGER NOT NULL,
                 PRIMARY KEY (template_id, client_doc_id)
             );
+
+            CREATE TABLE IF NOT EXISTS builtin_uses (
+                template_id TEXT PRIMARY KEY,
+                uses_count INTEGER NOT NULL DEFAULT 0
+            );
+
+            CREATE TABLE IF NOT EXISTS builtin_use_events (
+                template_id TEXT NOT NULL,
+                client_doc_id TEXT NOT NULL,
+                created_at INTEGER NOT NULL,
+                PRIMARY KEY (template_id, client_doc_id)
+            );
             """
         )
 
@@ -424,3 +436,39 @@ def record_public_usage(
         ).fetchone()["uses_count"]
         conn.execute("COMMIT")
     return {"awarded": CREDITS_PER_PUBLIC_USE, "uses_count": new_uses}
+
+
+def record_builtin_usage(db_path: str, template_id: str, client_doc_id: str) -> dict:
+    clean_doc_id = str(client_doc_id or "").strip()[:80]
+    if not clean_doc_id:
+        return {"uses_count": 0}
+    now = int(time.time())
+    with connect(db_path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        cur = conn.execute(
+            """
+            INSERT OR IGNORE INTO builtin_use_events (template_id, client_doc_id, created_at)
+            VALUES (?, ?, ?)
+            """,
+            (template_id, clean_doc_id, now),
+        )
+        if cur.rowcount == 1:
+            conn.execute(
+                """
+                INSERT INTO builtin_uses (template_id, uses_count) VALUES (?, 1)
+                ON CONFLICT(template_id) DO UPDATE SET uses_count = uses_count + 1
+                """,
+                (template_id,),
+            )
+        row = conn.execute(
+            "SELECT uses_count FROM builtin_uses WHERE template_id = ?",
+            (template_id,),
+        ).fetchone()
+        conn.execute("COMMIT")
+    return {"uses_count": row["uses_count"] if row else 0}
+
+
+def list_builtin_uses(db_path: str) -> dict[str, int]:
+    with connect(db_path) as conn:
+        rows = conn.execute("SELECT template_id, uses_count FROM builtin_uses").fetchall()
+    return {row["template_id"]: row["uses_count"] for row in rows}

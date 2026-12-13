@@ -38,11 +38,26 @@ def transcript_problem(transcript: str) -> JSONResponse | None:
     return None
 
 
+class UseDocRequest(BaseModel):
+    client_doc_id: str
+
+
 @router.get("")
-def list_documents(language: str):
+def list_documents(language: str, request: Request):
     if language not in documents.WORDING:
         return _error("bad_language", 422)
-    return documents.list_documents(language)
+    uses = db.list_builtin_uses(get_db_path(request))
+    return [
+        {**item, "uses_count": uses.get(item["id"], 0)}
+        for item in documents.list_documents(language)
+    ]
+
+
+@router.post("/{document_id}/use")
+def record_builtin_use(document_id: str, body: UseDocRequest, request: Request):
+    if document_id not in documents.STRUCTURES:
+        return _error("unknown_document", 404)
+    return db.record_builtin_usage(get_db_path(request), document_id, body.client_doc_id)
 
 
 @router.post("/export/docx")
