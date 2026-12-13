@@ -13,6 +13,7 @@ from app.documents_api import router as documents_router
 from app.flow import build_graph
 from app.safety import RateLimiter, SpendingCap, valid_access_code
 from app.sessions_api import router as sessions_router
+from app.templates_api import router as templates_router
 from app.transcribe_api import router as transcribe_router
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -23,7 +24,9 @@ def _estimated_cost_inr(method: str, path: str) -> float:
         return 0.0
     if path == "/api/transcribe":
         return 0.50
-    if path == "/api/correct" or path.endswith(("/extract", "/session", "/answer")):
+    if path in ("/api/correct", "/api/templates/draft") or path.endswith(
+        ("/extract", "/session", "/answer")
+    ):
         return 0.25
     return 0.0
 
@@ -44,6 +47,7 @@ app.include_router(transcribe_router)
 app.include_router(documents_router)
 app.include_router(sessions_router)
 app.include_router(correction_router)
+app.include_router(templates_router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 

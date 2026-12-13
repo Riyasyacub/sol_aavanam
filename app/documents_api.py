@@ -7,6 +7,7 @@ from app import documents
 from app.extraction import extract_and_check
 from app.grounding import source_sentences
 from app.sarvam_common import SpeechError
+from app.templates_api import validate_custom_structure
 
 # A 10-minute dictation is well under this.
 MAX_TRANSCRIPT_CHARS = 15_000
@@ -19,6 +20,8 @@ class ExtractRequest(BaseModel):
     transcript: str
     # Set when the transcript answers a follow-up question about these fields.
     only: list[str] | None = None
+    # Sent by the browser when extracting for a user-saved custom template.
+    template: dict | None = None
 
 
 def _error(code: str, http_status: int) -> JSONResponse:
@@ -51,9 +54,17 @@ def get_template(document_id: str, language: str):
 
 @router.post("/{document_id}/extract")
 async def extract(document_id: str, body: ExtractRequest, request: Request):
-    structure = documents.STRUCTURES.get(document_id)
-    if structure is None:
-        return _error("unknown_document", 404)
+    if document_id.startswith("custom_"):
+        if body.template is None:
+            return _error("unknown_document", 404)
+        try:
+            structure = validate_custom_structure(body.template)
+        except ValueError:
+            return _error("invalid_template", 422)
+    else:
+        structure = documents.STRUCTURES.get(document_id)
+        if structure is None:
+            return _error("unknown_document", 404)
     if body.language not in documents.WORDING:
         return _error("bad_language", 422)
     if body.only is not None:

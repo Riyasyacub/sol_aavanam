@@ -7,6 +7,7 @@ const AppApi = (() => {
   const STORAGE_KEYS = [
     "dictationDraft",
     "documentState",
+    "customTemplates",
     "grammarCorrection",
     "secondaryLanguage",
     "displayView",
@@ -88,6 +89,7 @@ async function start() {
   Printing.init();
   Documents.init();
   Dictation.init();
+  Templates.init();
   try {
     await I18n.init(byId("language-select"));
   } catch (error) {

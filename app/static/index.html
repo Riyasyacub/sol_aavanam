@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fonts load from Google when online; the system fonts are used otherwise. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Sans+Telugu:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Noto+Serif+Telugu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Kannada:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/static/styles.css?v=7">
+  <link rel="stylesheet" href="/static/styles.css?v=9">
 </head>
 <body>
   <!-- English is written here. The second language fills each data-i18n element. -->
@@ -63,6 +63,45 @@
       <button type="submit"><span data-i18n="accessCodeSave">Save</span></button>
     </form>
 
+    <!-- Custom template builder (paste sample -> review blanks -> save in browser) -->
+    <section id="template-builder" class="card template-builder" aria-labelledby="template-builder-title" hidden>
+      <h2 id="template-builder-title"><span data-i18n="templateBuilderTitle">Create template from a pasted document</span></h2>
+
+      <div id="template-step-paste">
+        <p class="hint"><span data-i18n="templatePasteHint">Paste an existing sample document below (up to 8,000 characters). The app finds the blanks without changing your wording.</span></p>
+        <textarea id="template-paste" rows="8" maxlength="8000" spellcheck="false"></textarea>
+        <p id="template-loading" class="hint" role="status" hidden>
+          <span data-i18n="templateDetecting">Finding blanks in your document…</span></p>
+        <div class="actions template-actions">
+          <button id="template-cancel" type="button" class="secondary">
+            <span data-i18n="cancelType">Cancel</span></button>
+          <button id="template-detect" type="button" class="primary" disabled>
+            <span data-i18n="templateDetect">Find blanks</span></button>
+        </div>
+      </div>
+
+      <div id="template-step-review" hidden>
+        <p id="template-repeat-warning" class="notice" hidden>
+          <span data-i18n="templateRepeatWarning">Some values appeared more than once. Check the {placeholders} below before saving.</span></p>
+        <div class="field">
+          <label for="template-name-input"><span data-i18n="templateNameLabel">Template name</span></label>
+          <input id="template-name-input" type="text" maxlength="80">
+        </div>
+        <h3><span data-i18n="templateFieldsTitle">Detected blanks</span></h3>
+        <div id="template-fields-review" class="template-fields-review"></div>
+        <h3><span data-i18n="templateTextTitle">Template wording (editable)</span></h3>
+        <div id="template-paragraphs" class="template-paragraphs"></div>
+        <div class="actions template-actions">
+          <button id="template-back-paste" type="button" class="secondary">
+            <span data-i18n="backToEditing">Back to editing</span></button>
+          <button id="template-save" type="button" class="primary">
+            <span data-i18n="templateSave">Save template</span></button>
+        </div>
+      </div>
+
+      <p id="template-error" class="bad-text" role="alert" hidden></p>
+    </section>
+
     <!-- Step 1: adaptive chat-first voice intake + sticky checklist sidebar. -->
     <div id="chat-workspace" class="chat-workspace">
     <section id="dictation-card" class="chat-shell" aria-label="Document chat">
@@ -87,7 +126,11 @@
             <span class="goal-kicker" data-i18n="chatGoalLabel">Selected template</span>
             <strong id="chat-goal-name" class="goal-title"></strong>
           </div>
-          <span id="chat-goal-count" class="goal-count"></span>
+          <div class="goal-meta">
+            <button id="delete-template-button" type="button" class="link goal-delete" hidden>
+              <span data-i18n="deleteTemplate">Delete</span></button>
+            <span id="chat-goal-count" class="goal-count"></span>
+          </div>
         </div>
         <div class="goal-bar" aria-hidden="true">
           <div id="chat-goal-fill" class="goal-fill"></div>
@@ -104,6 +147,10 @@
               <legend class="sr-only"><span data-i18n="chooseDocument">Which document are you creating?</span></legend>
               <div id="document-choices" class="choices"></div>
             </fieldset>
+            <div class="template-add-row">
+              <button id="add-template-button" type="button" class="link">
+                + <span data-i18n="addCustomTemplate">Paste your own format</span></button>
+            </div>
             <p id="choose-type-note" class="hint" role="status" hidden>
               <span data-i18n="chooseFirst">Choose a document at the top to continue.</span></p>
           </div>
@@ -307,13 +354,14 @@
   <script src="/static/textdiff.js?v=7"></script>
   <script src="/static/settings.js?v=7"></script>
   <script src="/static/review.js?v=7"></script>
-  <script src="/static/fielddictation.js?v=8"></script>
-  <script src="/static/dictation.js?v=8"></script>
-  <script src="/static/docrender.js?v=8"></script>
-  <script src="/static/followup.js?v=8"></script>
-  <script src="/static/documents.js?v=8"></script>
-  <script src="/static/guide.js?v=7"></script>
-  <script src="/static/printing.js?v=7"></script>
-  <script src="/static/app.js?v=7"></script>
+  <script src="/static/fielddictation.js?v=9"></script>
+  <script src="/static/dictation.js?v=9"></script>
+  <script src="/static/docrender.js?v=9"></script>
+  <script src="/static/followup.js?v=9"></script>
+  <script src="/static/documents.js?v=9"></script>
+  <script src="/static/templates.js?v=9"></script>
+  <script src="/static/guide.js?v=9"></script>
+  <script src="/static/printing.js?v=9"></script>
+  <script src="/static/app.js?v=9"></script>
 </body>
 </html>

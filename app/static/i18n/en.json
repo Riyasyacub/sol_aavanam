@@ -71,6 +71,9 @@
   "err_empty_transcript": "The transcript is empty.",
   "err_access_code_required": "Enter the access code at the top to continue.",
   "err_spending_cap_reached": "Today's usage limit has been reached. Please try again tomorrow.",
+  "err_template_too_long": "Pasted text is too long (maximum 8,000 characters).",
+  "err_template_draft_failed": "Could not detect blanks from that text. Please try again.",
+  "err_invalid_template": "This custom template could not be read.",
   "dictateField": "Dictate into this box",
   "fieldListening": "Listening. Press the same button again to stop.",
   "transcriptMicHint": "The microphone button beside the text adds your words at the cursor. Select words first to replace them.",
@@ -301,5 +304,17 @@
   "clearData": "Clear my data",
   "clearDataQuestion": "Clear all saved drafts and settings from this browser?",
   "accessCodePrompt": "Access code",
-  "accessCodeSave": "Save"
+  "accessCodeSave": "Save",
+  "addCustomTemplate": "Paste your own format",
+  "deleteTemplate": "Delete",
+  "deleteTemplateQuestion": "Delete this saved custom template from this browser?",
+  "templateBuilderTitle": "Create template from a pasted document",
+  "templatePasteHint": "Paste an existing sample document below (up to 8,000 characters). The app finds the blanks without changing your wording.",
+  "templateDetecting": "Finding blanks in your document…",
+  "templateDetect": "Find blanks",
+  "templateRepeatWarning": "Some values appeared more than once. Check the {placeholders} below before saving.",
+  "templateNameLabel": "Template name",
+  "templateFieldsTitle": "Detected blanks",
+  "templateTextTitle": "Template wording (editable)",
+  "templateSave": "Save template"
 }

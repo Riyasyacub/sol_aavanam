@@ -105,30 +105,56 @@ const Guide = (() => {
     return element;
   }
 
+  function customItems(fields) {
+    return (fields ?? []).map((f) => ({
+      key: f.key,
+      label: f.localLabel || f.label || f.key,
+    }));
+  }
+
   function render() {
     const type = Documents.chosen();
     const guide = GUIDES[type];
+    const customTemplate = !guide && type?.startsWith("custom_")
+      ? Documents.getCustomTemplate?.(type)
+      : null;
+    const hasGuide = Boolean(guide || customTemplate);
     const sidebar = $("guide-sidebar");
-    if (sidebar) sidebar.hidden = !guide;
-    $("chat-workspace")?.classList.toggle("has-sidebar", Boolean(guide));
-    if (type === shown) return;
+    if (sidebar) sidebar.hidden = !hasGuide;
+    $("chat-workspace")?.classList.toggle("has-sidebar", hasGuide);
+    if (type === shown && !customTemplate) return;
     shown = type;
-    $("guide-empty").hidden = Boolean(guide);
-    $("guide-content").hidden = !guide;
+    $("guide-empty").hidden = hasGuide;
+    $("guide-content").hidden = !hasGuide;
     // The microphone shrinks a little to make room for the checklist.
-    $("dictation-card").classList.toggle("has-guide", Boolean(guide));
-    if (!guide) return;
+    $("dictation-card").classList.toggle("has-guide", hasGuide);
+    if (!hasGuide) return;
 
-    $("guide-groups").replaceChildren(...guide.groups.map(([group, items]) =>
-      node("section", "guide-group",
-        words("h4", `group_${group}`),
-        node("ul", "", ...items.map(([item, keys]) => {
-          const li = words("li", `say_${item}`);
-          li.dataset.fields = keys.join(",");
-          return li;
-        })))));
-    $("guide-extras").replaceChildren(
-      ...guide.extras.map((item) => words("li", `say_${item}`)));
+    if (guide) {
+      $("guide-groups").replaceChildren(...guide.groups.map(([group, items]) =>
+        node("section", "guide-group",
+          words("h4", `group_${group}`),
+          node("ul", "", ...items.map(([item, keys]) => {
+            const li = words("li", `say_${item}`);
+            li.dataset.fields = keys.join(",");
+            return li;
+          })))));
+      $("guide-extras").replaceChildren(
+        ...guide.extras.map((item) => words("li", `say_${item}`)));
+      $("guide-extras").closest(".guide-more").hidden = false;
+    } else {
+      const items = customItems(customTemplate.fields);
+      $("guide-groups").replaceChildren(
+        node("section", "guide-group",
+          node("ul", "", ...items.map(({ key, label }) => {
+            const li = node("li", "", label);
+            li.dataset.fields = key;
+            return li;
+          }))));
+      $("guide-extras").replaceChildren();
+      const more = $("guide-extras").closest(".guide-more");
+      if (more) more.hidden = true;
+    }
     applyFilled();
   }
 
@@ -137,7 +163,7 @@ const Guide = (() => {
     document.addEventListener("language-changed", render);
   }
 
-  return { init, GUIDES, itemStatus, markFilled };
+  return { init, GUIDES, itemStatus, customItems, markFilled };
 })();
 
 if (typeof module !== "undefined") module.exports = Guide;

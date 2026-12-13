@@ -4,6 +4,7 @@
 // text creates it, and step 2 is for filling gaps and correcting.
 const Documents = (() => {
   const STATE_KEY = "documentState";
+  const CUSTOM_KEY = "customTemplates";
   const VOICE_TYPES = ["name", "text", "long", "number", "amount", "date"];
   const $ = (id) => document.getElementById(id);
   const cache = new Map();
@@ -16,6 +17,19 @@ const Documents = (() => {
   let listLanguage = null; // language the list of formats is showing
   let currentList = []; // documents in the current screen language
   let builtFor = null; // the document currently on screen
+
+  function loadCustomTemplates() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOM_KEY));
+      return Array.isArray(saved) ? saved : [];
+    } catch { return []; }
+  }
+  function saveCustomTemplates(list) {
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(list)); } catch { /* blocked */ }
+  }
+  function getCustomTemplate(id) {
+    return loadCustomTemplates().find((item) => item.id === id) ?? null;
+  }
 
   function load() {
     try {
@@ -48,7 +62,14 @@ const Documents = (() => {
     if (!cache.has(url)) cache.set(url, await request(url));
     return cache.get(url);
   }
-  const loadTemplate = (id, language) => cached(`/api/documents/${id}?language=${language}`);
+  async function loadTemplate(id, language) {
+    if (id.startsWith("custom_")) {
+      const custom = getCustomTemplate(id);
+      if (!custom) throw Object.assign(new Error("unknown_document"), { code: "unknown_document" });
+      return custom;
+    }
+    return cached(`/api/documents/${id}?language=${language}`);
+  }
 
   function element(tag, properties = {}, ...children) {
     const node = Object.assign(document.createElement(tag), properties);
@@ -67,8 +88,12 @@ const Documents = (() => {
     if (listLanguage === wanted) return;
     listLanguage = wanted;
     try {
-      const list = await cached(`/api/documents?language=${language}`);
+      const builtin = await cached(`/api/documents?language=${language}`);
       if (listLanguage !== wanted) return;
+      const custom = loadCustomTemplates()
+        .filter((tpl) => tpl.language === language)
+        .map((tpl) => ({ id: tpl.id, name: tpl.name, localName: tpl.name, custom: true }));
+      const list = [...builtin, ...custom];
       currentList = list;
       updateGoalBanner();
       $("document-choices").replaceChildren(...list.map((item) => {
@@ -83,7 +108,8 @@ const Documents = (() => {
           update();
           document.dispatchEvent(new Event("choice-changed"));
         });
-        return element("label", { className: `choice choice-${item.id}` }, input,
+        const kindClass = item.custom ? "choice-custom" : `choice-${item.id}`;
+        return element("label", { className: `choice ${kindClass}` }, input,
           element("span", { lang: I18n.screenCode() },
             I18n.showingRegional() ? item.localName : item.name));
       }));
@@ -107,6 +133,8 @@ const Documents = (() => {
     }
     nameNode.lang = I18n.screenCode();
     nameNode.textContent = I18n.showingRegional() ? item.localName : item.name;
+    const delBtn = $("delete-template-button");
+    if (delBtn) delBtn.hidden = !item.custom || hasChatTurns();
 
     const activeValues = state.chat?.type === item.id
       ? state.chat.values
@@ -184,6 +212,7 @@ const Documents = (() => {
       if (only === null || only.length > 0) {
         const body = { language, transcript: clean };
         if (only) body.only = only;
+        if (type.startsWith("custom_")) body.template = template;
         result = await request(`/api/documents/${type}/extract`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -345,14 +374,16 @@ const Documents = (() => {
           ? async (spoken) => {
             if (!FieldDictation.needsModelFormat(field.type, spoken)) return spoken;
             try {
+              const payload = {
+                language: doc.language,
+                transcript: spoken,
+                only: [field.key],
+              };
+              if (doc.type.startsWith("custom_")) payload.template = template;
               const result = await request(`/api/documents/${doc.type}/extract`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  language: doc.language,
-                  transcript: spoken,
-                  only: [field.key],
-                }),
+                body: JSON.stringify(payload),
               });
               return result.values?.[field.key] || spoken;
             } catch (error) {
@@ -500,10 +531,37 @@ const Documents = (() => {
     if (doc) showDocument().then(() => relabel(doc));
   }
 
+  function saveCustomTemplate(template) {
+    const existing = loadCustomTemplates().filter((t) => t.id !== template.id);
+    saveCustomTemplates([...existing, template]);
+    state.choice = template.id;
+    listLanguage = null;
+    save();
+    update();
+    document.dispatchEvent(new Event("choice-changed"));
+  }
+
+  function deleteCustomTemplate(id) {
+    if (!id?.startsWith("custom_")) return;
+    if (!window.confirm(I18n.plain("deleteTemplateQuestion"))) return;
+    saveCustomTemplates(loadCustomTemplates().filter((t) => t.id !== id));
+    if (state.choice === id) state.choice = null;
+    if (state.chat?.type === id) state.chat = null;
+    if (state.doc?.type === id) {
+      state.doc = null;
+      state.step2 = false;
+    }
+    listLanguage = null;
+    save();
+    update();
+    document.dispatchEvent(new Event("choice-changed"));
+  }
+
   // The chosen type, or null while none is chosen.
   const chosen = () => state.choice;
 
   function init() {
+    $("delete-template-button")?.addEventListener("click", () => deleteCustomTemplate(state.choice));
     $("followup-retry")?.addEventListener("click", () => {
       if (lastFailedTurn) submitChatTurn(lastFailedTurn.text, lastFailedTurn.language);
     });
@@ -535,5 +593,8 @@ const Documents = (() => {
     openDocument,
     backToChat,
     resetChat,
+    getCustomTemplate,
+    saveCustomTemplate,
+    deleteCustomTemplate,
   };
 })();

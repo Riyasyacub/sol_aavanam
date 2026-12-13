@@ -44,4 +44,39 @@ describe("DocRender.render with amount in words", () => {
 
     assert.equal(rendered, "மாத வாடகை ரூ. 8000/- (Rupees Eight Thousand only) ஆகும்.");
   });
+
+  it("renders a custom_ template created from pasted text", () => {
+    const customTemplate = {
+      id: "custom_ab12",
+      language: "ta",
+      name: "Shop rental",
+      legal: false,
+      optionalClauses: {},
+      fields: [
+        { key: "owner_name", label: "Owner name", localLabel: "Owner name", type: "name", required: true },
+        { key: "monthly_rent", label: "Monthly rent", localLabel: "Monthly rent", type: "amount", required: true },
+      ],
+      blocks: [
+        { type: "title", text: "custom_ab12.title" },
+        { type: "p", text: "p1" },
+      ],
+      text: {
+        "custom_ab12.title": "Shop rental",
+        p1: "உரிமையாளர் {owner_name}, வாடகை {monthly_rent}.",
+        "common.subject": "பொருள்",
+      },
+    };
+
+    const pieces = DocRender.render(customTemplate, {
+      owner_name: "முருகன்",
+      monthly_rent: "8000",
+    });
+
+    assert.equal(pieces[0].kind, "title");
+    assert.equal(pieces[0].lines[0][0].text, "Shop rental");
+    assert.equal(
+      pieces[1].lines[0].map((p) => p.text).join(""),
+      "உரிமையாளர் முருகன், வாடகை 8000 (Rupees Eight Thousand only).",
+    );
+  });
 });

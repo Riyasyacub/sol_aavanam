@@ -30,3 +30,17 @@ describe("Guide.itemStatus", () => {
     assert.equal(Guide.itemStatus(["monthly_rent"], {}), "missing");
   });
 });
+
+describe("Guide.customItems", () => {
+  it("builds checklist items from a custom template's fields", () => {
+    const items = Guide.customItems([
+      { key: "owner_name", label: "Owner name", localLabel: "Owner name" },
+      { key: "monthly_rent", label: "Monthly rent", localLabel: "Monthly rent" },
+    ]);
+
+    assert.deepEqual(items, [
+      { key: "owner_name", label: "Owner name" },
+      { key: "monthly_rent", label: "Monthly rent" },
+    ]);
+  });
+});
