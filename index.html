@@ -18,7 +18,7 @@
       </a>
       <nav class="nav">
         <a href="#prototype">Interactive Prototype</a>
-        <a href="./deck.html">Pitch Deck (8 Slides)</a>
+        <a href="./deck.html">Pitch Deck (10 Slides)</a>
         <a href="#rubric">4×25% Rubric</a>
         <a href="#downloads">PDF &amp; PPTX Downloads</a>
         <a href="https://github.com/Riyasyacub/sol_aavanam" target="_blank" rel="noopener">GitHub Repo ↗</a>
@@ -36,8 +36,8 @@
         for typing centres, e-Sevai operators, and citizens.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#prototype">Try Interactive Prototype ↓</a>
-        <a class="btn btn-secondary" href="./deck.html">Open Pitch Deck (Web Slides) →</a>
+        <a class="btn btn-primary" style="color:#fff;" href="#prototype">Try Interactive Prototype ↓</a>
+        <a class="btn btn-secondary" href="./deck.html">Open Pitch Deck (10 Slides) →</a>
         <a class="btn btn-secondary" href="./assets/Sol_Aavanam_Pitch_Deck.pdf" download>Download Deck (PDF)</a>
         <a class="btn btn-secondary" href="./assets/Sol_Aavanam_Pitch_Deck.pptx" download>Download PPT (.pptx)</a>
         <a class="btn btn-secondary" href="./assets/Sol_Aavanam_Evaluation_Brief.pdf" download>Judge Brief (PDF)</a>
@@ -49,7 +49,7 @@
           <span>Tamil, Telugu, Hindi, Kannada + pasted shop templates</span>
         </div>
         <div class="metric-box">
-          <strong>LangGraph + Sarvam AI</strong>
+          <strong>Sarvam AI + Multi-Turn UI</strong>
           <span>saaras:v4 STT, sarvam-105b extraction, bulbul:v3 Read Aloud</span>
         </div>
         <div class="metric-box">
@@ -68,7 +68,7 @@
     <div class="container">
       <h2>Interactive Prototype</h2>
       <p class="sub">
-        Test the core Sol Aavanam workflow right here in your browser: colloquial dictation → LangGraph follow-up question loop → grounded A4 document preview with <em>Check this</em> flags and print-ready PDF export.
+        Test the core Sol Aavanam workflow right here in your browser: colloquial dictation → targeted multi-turn follow-up (<code>only</code> missing fields) → grounded A4 document preview with <em>Check this</em> flags and print-ready PDF export.
       </p>
 
       <div class="studio">
@@ -94,7 +94,7 @@
             </div>
 
             <div id="demo-followup" class="followup-box" hidden>
-              <h4>2. LangGraph Follow-Up Question (Missing Required Fields)</h4>
+              <h4>2. Multi-Turn Follow-Up (Targeted <code>only</code> Extraction)</h4>
               <p id="demo-fq-text" style="margin:4px 0;font-weight:700;"></p>
               <p id="demo-fq-en" style="margin:0 0 8px;font-size:0.85rem;color:#475569;"></p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -149,11 +149,11 @@
 
         <article class="card top-dark">
           <span class="rubric-tag">25% · TECHNICAL DEPTH &amp; RELEVANCE</span>
-          <h3>Purpose-Built Voice, LangGraph &amp; Grounding Engine</h3>
+          <h3>Purpose-Built Voice, Multi-Turn &amp; Grounding Engine</h3>
           <p>Not an LLM prompt wrapper — engineered around real Indian-language speech, legal boilerplate safety, and arithmetic precision.</p>
           <ul>
             <li><strong>Audio &amp; STT:</strong> Silence compression to ~0.3s + auto quick (≤29s) / batch (&gt;29s) Sarvam routing.</li>
-            <li><strong>LangGraph flow:</strong> Stateful <code>interrupt()</code>/<code>resume</code> follow-ups + IST date &amp; <code>end_date</code> calculation.</li>
+            <li><strong>Multi-turn extraction:</strong> Live UI (<code>documents.js</code> + <code>followup.js</code>) calls stateless <code>/extract</code> with <code>only</code> missing fields + JS <code>end_date</code> math; backend also provides a compiled LangGraph <code>StateGraph</code> at <code>/session</code> &amp; <code>/answer</code>.</li>
             <li><strong>Grounding &amp; export:</strong> Restores split survey numbers (<code>112/3</code>), virama-aware <em>Check this</em> flags, pure-Python OOXML <code>.docx</code>, and <code>bulbul:v3</code> TTS.</li>
           </ul>
         </article>
@@ -179,12 +179,12 @@
       <div class="download-grid">
         <div class="card">
           <h3>Pitch Deck (PDF)</h3>
-          <p>8-slide 16:9 widescreen PDF covering Problem &amp; Market, Competitive Edge, Technical Depth, Risks, Live Demo &amp; Roadmap.</p>
+          <p>10-slide 16:9 widescreen PDF covering Mission, Problem &amp; Why Now, TAM/SAM/Target, Solution, Technical Depth, Competitive Edge, Risks &amp; Roadmap.</p>
           <a class="btn btn-primary btn-sm" href="./assets/Sol_Aavanam_Pitch_Deck.pdf" download>Download PDF</a>
         </div>
         <div class="card">
           <h3>PowerPoint Presentation (.pptx)</h3>
-          <p>Native editable 16:9 PowerPoint deck including presenter speaker notes for both 4-minute Round 1 and 6-minute Round 2 pitches.</p>
+          <p>Native editable 16:9 PowerPoint deck (10 slides) with presenter speaker notes for 4-minute Round 1 and 6-minute Round 2 pitches.</p>
           <a class="btn btn-outline btn-sm" href="./assets/Sol_Aavanam_Pitch_Deck.pptx" download>Download .pptx</a>
         </div>
         <div class="card">

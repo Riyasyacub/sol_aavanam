@@ -1,12 +1,12 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #f4f5fe;
   --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #cbd5e1;
-  --teal: #0f766e;
-  --teal-bright: #14b8a6;
-  --indigo: #4f46e5;
+  --ink: #0f1442;
+  --muted: #474d70;
+  --line: #d8daf0;
+  --teal: #6e63f5;
+  --teal-bright: #8a80ff;
+  --indigo: #584ce8;
   --amber: #b45309;
   --check-bg: #fef3c7;
   --check-border: #f59e0b;
@@ -47,10 +47,10 @@ body {
 .nav a:hover { color: #5eead4; }
 
 .hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0f3d3e 100%);
+  background: linear-gradient(135deg, #0f1442 0%, #1e245c 55%, #584ce8 100%);
   color: #fff;
   padding: 56px 0 48px;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid #3a428a;
 }
 .pill {
   display: inline-block;
